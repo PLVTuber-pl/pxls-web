@@ -40,7 +40,6 @@
             <div class="dropdown-menu dropdown-menu-right" id="navUserDropdown" aria-labelledby="btnNavUserDropdown">
                 <a href="/profile?action=details" class="dropdown-item">{{i18n 'My Profile'}}</a>
                 <a href="/profile?action=factions" class="dropdown-item">{{i18n 'My Factions'}}</a>
-                <a href="/profile?action=data" class="dropdown-item">{{i18n 'My Data'}}</a>
             </div>
         </div>
     </div>
@@ -156,9 +155,6 @@
                         {{/if}}
                         </tbody>
                     </table>
-                    <div class="d-block mt-4">
-                        {{{i18n 'View rankings and other stats <a href="/stats">here</a>.'}}}
-                    </div>
                     {{/unless}}
                 </div>
                 {{#if isSelf}}
@@ -302,7 +298,6 @@
                     {{else}}
                     <h3>{{i18n 'Log Keys'}}</h3>
                     <p><i class="fas fa-info-circle"></i> {{i18n 'Log keys can be used by those who have them to tell which pixels you placed on previous canvases.'}}</p>
-                    <p>{{{i18n 'You can see the public <a href="https://pxls.space/extra/logs/" target="_blank">Pxls Logs</a> to learn more.'}}}</p>
                     {{#if keys}}
                     <table class="inline-block table-border-between">
                         <thead>

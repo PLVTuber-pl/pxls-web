@@ -32,7 +32,7 @@ msgstr ""
 #. links to the homepage (the app itself)
 #: /views/error.handlebars
 msgid "Back to Pxls"
-msgstr "Powrót do Pxls"
+msgstr "Wróć na płótno"
 
 #. HTTP status code name
 #: /views/error.handlebars

@@ -29,6 +29,11 @@ app.use((req, res, next) => {
 // cached, so versioned URLs make every deploy (a fresh start) reach players at once.
 const ASSET_VERSION = Date.now().toString(36);
 
+// PLVTuber: dates on the server-rendered pages in Polish and Polish time (the server runs in UTC).
+function formatDate(time) {
+  return new Date(time).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' });
+}
+
 app.use(cookieParser());
 app.engine('handlebars', hbs.engine);
 app.set('view engine', 'handlebars');
@@ -99,9 +104,9 @@ app.use('/', async (req, res, next) => {
       ...data,
       user: {
         ...data.user,
-        signupTimeFormatted: new Date(data.user.signupTime).toLocaleString(),
-        banExpiryFormatted: new Date(data.user.banExpiry).toLocaleString(),
-        chatBanExpiryFormatted: new Date(data.user.chatBanExpiry).toLocaleString()
+        signupTimeFormatted: formatDate(data.user.signupTime),
+        banExpiryFormatted: formatDate(data.user.banExpiry),
+        chatBanExpiryFormatted: formatDate(data.user.chatBanExpiry)
       },
       isSelf: data.user.id === data.self.id,
       routeRoot: req.path,
@@ -130,15 +135,14 @@ async function sendErrorPage(req, res, code) {
   await proxyFetch(req, `http://${config.proxyTo}/whoami`)
     .then(res => res.json())
     .then(data => {
-      name = data.username;
+      // Signed-out visitors get {"username":"unauthed","id":-1}: show no account menu.
+      if (data.id > 0) name = data.username;
     })
     .catch(() => {});
 
   res.status(code).render('error', {
     title: config.title,
-    self: {
-      name
-    },
+    self: name ? { name } : null,
     err: code,
 
     helpers: handlebarsHelpers(poFile)

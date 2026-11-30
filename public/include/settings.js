@@ -357,7 +357,8 @@ module.exports.settings = (function() {
           }
         },
         stacking: {
-          enable: setting('ui.palette.stacking.enable', SettingType.TOGGLE, false, $('#setting-ui-palette-stacking-enable'))
+          // PLVTuber: 47 colours do not fit one row; wrap them so every colour is visible
+          enable: setting('ui.palette.stacking.enable', SettingType.TOGGLE, true, $('#setting-ui-palette-stacking-enable'))
         }
       },
       chat: {

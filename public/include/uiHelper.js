@@ -178,6 +178,15 @@ const uiHelper = (function() {
         document.querySelector('#palette').classList.toggle('thin-scrollbar', value);
       });
 
+      // PLVTuber: settings are saved on first visit, so the new "stacked" default would
+      // never reach existing browsers. Switch it on once; later choices are respected.
+      try {
+        if (!localStorage.getItem('plvtuber.paletteStackingDefault')) {
+          settings.ui.palette.stacking.enable.set(true);
+          localStorage.setItem('plvtuber.paletteStackingDefault', '1');
+        }
+      } catch (e) {}
+
       settings.ui.palette.stacking.enable.listen(function(value) {
         document.querySelector('#palette').classList.toggle('palette-stacking', value);
       });

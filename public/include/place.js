@@ -337,7 +337,17 @@ module.exports.place = (function() {
         analytics('send', 'event', 'Captcha', 'Sent');
       };
       self.elements.palette.on('wheel', e => {
-        if (settings.place.palette.scrolling.enable.get() !== true || !e.originalEvent.deltaY) return;
+        // PLVTuber: without "scroll to change colour", a plain wheel scrolls the palette sideways
+        if (settings.place.palette.scrolling.enable.get() !== true) {
+          const el = self.elements.palette[0];
+          const dy = e.originalEvent.deltaY;
+          if (dy && !e.originalEvent.shiftKey && el.scrollWidth > el.clientWidth) {
+            el.scrollLeft += dy;
+            e.preventDefault();
+          }
+          return;
+        }
+        if (!e.originalEvent.deltaY) return;
         const delta = e.originalEvent.deltaY * -40;
         const newVal = (self.color + ((delta > 0 ? 1 : -1) * (settings.place.palette.scrolling.invert.get() === true ? -1 : 1))) % self.palette.length;
         self.switch(newVal <= -1 ? self.palette.length - 1 : newVal);

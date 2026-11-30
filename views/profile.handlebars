@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
+    <link rel="icon" href="/favicon.ico?v={{assetVersion}}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/plvtuber/icon-32.png?v={{assetVersion}}">
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
@@ -9,6 +11,7 @@
     <link rel="stylesheet" href="/profile/css/theme-purple.min.css">
     <link rel="stylesheet" href="/fontawesome-all.min.css">
     <link rel="stylesheet" href="/profile/css/views/index.css">
+    <link rel="stylesheet" href="/plvtuber-pages.css?v={{assetVersion}}">
     <link rel="stylesheet" href="/SLIDEIN.css">
     <script src="/jquery-3.4.1.min.js"></script>
     <script src="/profile/js/bootstrap.bundle.min.js"></script>
@@ -21,30 +24,7 @@
     {{/if}}
 </head>
 <body data-palette="{{#if palette}}{{palette}}{{/if}}" data-faction-max-tag="{{maxFactionTagLength}}" data-faction-max-name="{{maxFactionNameLength}}">
-<nav class="navbar navbar-dark navbar-expand-md" role="nav">
-    <ul class="navbar-nav mr-auto">
-        <li class="nav-item">
-            <a href="/" class="nav-link">{{title}}</a>
-        </li>
-        <li class="nav-item active">
-            {{! eg "Alice's profile". Double singlequote is a java thing - needed if a replacement (such as this) contains a singlequote. }}
-            <a href="{{routeRoot}}" class="nav-link">{{i18n '{0}\'s Profile' user.name}}</a>
-        </li>
-    </ul>
-    {{#if self}}
-    <div class="my-2 my-lg-0">
-        <div class="dropdown">
-            <button class="navbar-text btn btn-link dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false" aria-haspopup="true" id="btnNavUserDropdown">
-                <i class="fas fa-user-alt mr-1"></i>{{self.name}}
-            </button>
-            <div class="dropdown-menu dropdown-menu-right" id="navUserDropdown" aria-labelledby="btnNavUserDropdown">
-                <a href="/profile?action=details" class="dropdown-item">{{i18n 'My Profile'}}</a>
-                <a href="/profile?action=factions" class="dropdown-item">{{i18n 'My Factions'}}</a>
-            </div>
-        </div>
-    </div>
-    {{/if}}
-</nav>
+{{> pagesNav}}
 <main role="main" class="mb-3">
     <div class="container">
         <h1>{{#with (displayedFaction)}}[{{tag}}] {{/with}}{{i18n '{0}\'s Profile' user.name}}</h1>
@@ -155,6 +135,9 @@
                         {{/if}}
                         </tbody>
                     </table>
+                    <div class="d-block mt-4">
+                        <a href="/stats">Rankingi i statystyki płótna</a>
+                    </div>
                     {{/unless}}
                 </div>
                 {{#if isSelf}}

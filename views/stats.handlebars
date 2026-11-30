@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statystyki - {{title}}</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico?v={{assetVersion}}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/plvtuber/icon-32.png?v={{assetVersion}}">
+    <link rel="stylesheet" href="/profile/css/theme-purple.min.css">
+    <link rel="stylesheet" href="/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/plvtuber-pages.css?v={{assetVersion}}">
+    <script src="/jquery-3.4.1.min.js"></script>
+    <script src="/profile/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+{{> pagesNav active="stats"}}
+<main role="main" class="mb-4">
+    <div class="container plvtuber-stats">
+        <h1>Statystyki płótna</h1>
+        <p class="lede">Odświeżane co minutę. Liczą się piksele graczy, które nie zostały cofnięte ani usunięte przez moderację.</p>
+
+        {{#if error}}
+        <div class="stats-card"><p class="empty mb-0">Statystyki są chwilowo niedostępne. Spróbuj ponownie za chwilę.</p></div>
+        {{else}}
+        <div class="stat-tiles">
+            <div class="stat-tile"><div class="v">{{totals.pixelsFmt}}</div><div class="l">Postawionych pikseli</div></div>
+            <div class="stat-tile"><div class="v">{{totals.playersFmt}}</div><div class="l">Graczy</div></div>
+            <div class="stat-tile"><div class="v">{{totals.changedPct}}%</div><div class="l">Zmienionego płótna ({{width}}×{{height}})</div></div>
+            <div class="stat-tile"><div class="v">{{totals.onlineFmt}}</div><div class="l">Aktywnych teraz</div></div>
+        </div>
+
+        <div class="stats-grid">
+            <section class="stats-card">
+                <h2>Ranking płótna</h2>
+                {{#if topCanvas.length}}
+                <table class="rank">
+                    {{#each topCanvas}}
+                    <tr{{#if me}} class="me"{{/if}}><td class="n">{{place}}.</td><td><a href="/profile/{{name}}">{{name}}</a></td><td class="c">{{pixelsFmt}}</td></tr>
+                    {{/each}}
+                </table>
+                {{else}}
+                <p class="empty mb-0">Nikt jeszcze nie postawił piksela.</p>
+                {{/if}}
+            </section>
+            <section class="stats-card">
+                <h2>Ranking wszech czasów</h2>
+                {{#if topAllTime.length}}
+                <table class="rank">
+                    {{#each topAllTime}}
+                    <tr{{#if me}} class="me"{{/if}}><td class="n">{{place}}.</td><td><a href="/profile/{{name}}">{{name}}</a></td><td class="c">{{pixelsFmt}}</td></tr>
+                    {{/each}}
+                </table>
+                {{else}}
+                <p class="empty mb-0">Nikt jeszcze nie postawił piksela.</p>
+                {{/if}}
+            </section>
+        </div>
+
+        <section class="stats-card mb-3">
+            <h2>Piksele dziennie</h2>
+            {{#if days.length}}
+            <div class="days" role="img" aria-label="Postawione piksele w kolejnych dniach">
+                {{#each days}}
+                <div class="d" style="height: {{height}}%" title="{{label}}: {{pixelsFmt}}"></div>
+                {{/each}}
+            </div>
+            <div class="days-axis"><span>{{firstDay}}</span><span>najwięcej: {{maxDayFmt}}</span><span>{{lastDay}}</span></div>
+            {{else}}
+            <p class="empty mb-0">Brak danych.</p>
+            {{/if}}
+        </section>
+
+        <section class="stats-card">
+            <h2>Najczęściej stawiane kolory</h2>
+            {{#if colors.length}}
+            <div class="bars">
+                {{#each colors}}
+                <div class="bar-row" title="{{name}}: postawiony {{placedFmt}} razy">
+                    <span class="sw" style="background: #{{value}}"></span>
+                    <span>{{name}}</span>
+                    <span class="track"><span class="fill d-block" style="width: {{width}}%; background: #{{value}}"></span></span>
+                    <span class="num">{{placedFmt}}</span>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <p class="empty mb-0">Brak danych.</p>
+            {{/if}}
+        </section>
+        {{/if}}
+    </div>
+</main>
+</body>
+</html>

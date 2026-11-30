@@ -1,0 +1,23 @@
+<nav class="navbar navbar-dark navbar-expand-md" role="nav">
+    <ul class="navbar-nav mr-auto align-items-center">
+        <li class="nav-item">
+            <a href="/" class="nav-link" title="Wróć na płótno"><span class="plvtuber-nav-brand" aria-label="PLVTuber Pixelki"></span></a>
+        </li>
+        <li class="nav-item{{#if (eq active 'stats')}} active{{/if}}">
+            <a href="/stats" class="nav-link">Statystyki</a>
+        </li>
+    </ul>
+    {{#if self}}
+    <div class="my-2 my-lg-0">
+        <div class="dropdown">
+            <button class="navbar-text btn btn-link dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false" aria-haspopup="true" id="btnNavUserDropdown">
+                <i class="fas fa-user-alt mr-1"></i>{{self.name}}
+            </button>
+            <div class="dropdown-menu dropdown-menu-right" id="navUserDropdown" aria-labelledby="btnNavUserDropdown">
+                <a href="/profile?action=details" class="dropdown-item">Mój profil</a>
+                <a href="/profile?action=factions" class="dropdown-item">Moje frakcje</a>
+            </div>
+        </div>
+    </div>
+    {{/if}}
+</nav>

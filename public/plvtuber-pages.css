@@ -1,0 +1,249 @@
+/*
+ * PLVTuber look for the server-rendered pages (profile, factions, reports, stats, errors).
+ * Loaded after upstream's dark purple Bootstrap 4 theme (profile/css/theme-purple.min.css)
+ * and turns it into the light plvtuber.pl look of the canvas skin (plvtuber.css).
+ */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/plvtuber/fonts/inter-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/plvtuber/fonts/inter-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --plvt-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --plvt-ink: #1a1a1b;
+    --plvt-ink-soft: #5f6368;
+    --plvt-muted: #787c7e;
+    --plvt-bg: #e9eaef;
+    --plvt-surface: #ffffff;
+    --plvt-surface-2: #f5f5f7;
+    --plvt-line: #e4e5ea;
+    --plvt-accent: #535bf2;
+    --plvt-accent-hover: #4148d8;
+    --plvt-accent-soft: #ecedfe;
+    --plvt-red: #d32f2f;
+    --plvt-green: #2e7d32;
+    --plvt-amber: #b26a00;
+    --plvt-radius: 12px;
+    --plvt-radius-sm: 8px;
+    --plvt-shadow: 0 6px 24px rgba(23, 24, 40, 0.10), 0 1px 3px rgba(23, 24, 40, 0.06);
+    --plvt-shadow-sm: 0 2px 8px rgba(23, 24, 40, 0.08);
+
+    --primary: var(--plvt-accent);
+    --info: var(--plvt-accent);
+    --success: var(--plvt-green);
+    --danger: var(--plvt-red);
+    --warning: var(--plvt-amber);
+    accent-color: var(--plvt-accent);
+}
+
+html, body {
+    background: var(--plvt-bg);
+    color: var(--plvt-ink);
+    font-family: var(--plvt-font);
+}
+body { font-size: 0.95rem; }
+h1, h2, h3, h4, h5, h6 { color: var(--plvt-ink); font-weight: 700; letter-spacing: -0.01em; }
+main h1 { font-size: 1.9rem; margin-top: 1.5rem; }
+hr { border-top-color: var(--plvt-line); }
+a { color: var(--plvt-accent); }
+a:hover { color: var(--plvt-accent-hover); }
+code { color: #b4235a; }
+:focus-visible { outline: 2px solid var(--plvt-accent); outline-offset: 2px; }
+
+/* upstream's text helpers were picked for a dark background */
+.text-light { color: var(--plvt-ink) !important; }
+.text-muted { color: var(--plvt-muted) !important; }
+.text-info { color: var(--plvt-accent) !important; }
+.text-success { color: var(--plvt-green) !important; }
+.text-danger { color: var(--plvt-red) !important; }
+.text-warning { color: var(--plvt-amber) !important; }
+
+/* --- top bar --------------------------------------------------------------- */
+.navbar, .navbar-dark {
+    background: var(--plvt-surface) !important;
+    border-bottom: 1px solid var(--plvt-line);
+    box-shadow: var(--plvt-shadow-sm);
+    padding: 0.5rem 1rem;
+}
+.navbar-dark .navbar-nav .nav-link, .navbar-dark .navbar-text, .navbar .btn-link {
+    color: var(--plvt-ink-soft);
+    font-weight: 600;
+}
+.navbar-dark .navbar-nav .nav-link:hover, .navbar .btn-link:hover,
+.navbar-dark .navbar-nav .active > .nav-link, .navbar-dark .navbar-nav .nav-link.active {
+    color: var(--plvt-ink);
+    text-decoration: none;
+}
+.plvtuber-nav-brand {
+    display: inline-block;
+    width: 78px;
+    height: 26px;
+    vertical-align: middle;
+    background: var(--plvt-ink);
+    -webkit-mask: url("/plvtuber/pixelki-logo-white.png") no-repeat center / contain;
+    mask: url("/plvtuber/pixelki-logo-white.png") no-repeat center / contain;
+}
+
+/* --- surfaces ---------------------------------------------------------------- */
+.card, .modal-content, .dropdown-menu {
+    background: var(--plvt-surface);
+    color: var(--plvt-ink);
+    border: 1px solid var(--plvt-line);
+    border-radius: var(--plvt-radius);
+    box-shadow: var(--plvt-shadow-sm);
+}
+.card-header, .modal-header, .modal-footer {
+    background: transparent;
+    border-color: var(--plvt-line);
+}
+.card-header { font-weight: 600; }
+.modal-content { box-shadow: var(--plvt-shadow); }
+.modal-backdrop.show { opacity: 0.35; }
+.close { color: var(--plvt-ink); text-shadow: none; }
+.dropdown-item { color: var(--plvt-ink); border-radius: 6px; }
+.dropdown-menu { padding: 6px; }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--plvt-accent-soft); color: var(--plvt-ink); }
+
+/* tab list on the left of the profile */
+.list-group { border-radius: var(--plvt-radius); box-shadow: var(--plvt-shadow-sm); }
+.list-group-item {
+    background: var(--plvt-surface);
+    color: var(--plvt-ink);
+    border-color: var(--plvt-line);
+    font-weight: 600;
+}
+.list-group-item:hover { background: var(--plvt-surface-2); }
+.list-group-item.active {
+    background: var(--plvt-accent);
+    border-color: var(--plvt-accent);
+    color: #fff !important;
+}
+.tab-content > .tab-pane {
+    background: var(--plvt-surface);
+    border: 1px solid var(--plvt-line);
+    border-radius: var(--plvt-radius);
+    box-shadow: var(--plvt-shadow-sm);
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+/* tables */
+.table, table { color: var(--plvt-ink); }
+.table td, .table th, .table thead th { border-color: var(--plvt-line); }
+.table-border-between td, .table-border-between th { border-color: var(--plvt-line) !important; }
+th { color: var(--plvt-ink-soft); font-weight: 600; }
+
+/* --- buttons and inputs ---------------------------------------------------- */
+.btn {
+    border-radius: var(--plvt-radius-sm);
+    font-weight: 600;
+}
+.btn-primary, .btn-info {
+    background: var(--plvt-accent);
+    border-color: var(--plvt-accent);
+    color: #fff !important;
+}
+.btn-primary:hover, .btn-info:hover, .btn-primary:focus, .btn-info:focus {
+    background: var(--plvt-accent-hover);
+    border-color: var(--plvt-accent-hover);
+}
+.btn-outline-info {
+    color: var(--plvt-accent);
+    border-color: var(--plvt-accent);
+}
+.btn-outline-info:hover { background: var(--plvt-accent); border-color: var(--plvt-accent); color: #fff; }
+.btn-secondary {
+    background: var(--plvt-surface-2);
+    border-color: var(--plvt-line);
+    color: var(--plvt-ink);
+}
+.btn-secondary:hover { background: var(--plvt-line); border-color: var(--plvt-line); color: var(--plvt-ink); }
+.btn-success { background: var(--plvt-green); border-color: var(--plvt-green); }
+.btn-danger { background: var(--plvt-red); border-color: var(--plvt-red); }
+.btn-link { color: var(--plvt-accent); }
+.form-control, .input-group-text, select.form-control {
+    background: var(--plvt-surface);
+    color: var(--plvt-ink);
+    border-color: var(--plvt-line);
+    border-radius: var(--plvt-radius-sm);
+}
+.form-control:focus {
+    background: var(--plvt-surface);
+    color: var(--plvt-ink);
+    border-color: var(--plvt-accent);
+    box-shadow: 0 0 0 3px var(--plvt-accent-soft);
+}
+.input-group-text { background: var(--plvt-surface-2); color: var(--plvt-ink-soft); }
+
+/* faction and member lists (profile/css/views/index.css made them for a dark page) */
+.media-text-icon {
+    background-color: var(--plvt-accent-soft);
+    color: var(--plvt-accent);
+    box-shadow: none;
+}
+.media:hover .media-text-icon { background-color: var(--plvt-accent); color: #fff; box-shadow: none; }
+
+/* --- stats page ----------------------------------------------------------- */
+.plvtuber-stats { max-width: 1040px; }
+.plvtuber-stats .lede { color: var(--plvt-ink-soft); margin-bottom: 1.5rem; }
+.stat-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+.stat-tile {
+    background: var(--plvt-surface);
+    border: 1px solid var(--plvt-line);
+    border-radius: var(--plvt-radius);
+    box-shadow: var(--plvt-shadow-sm);
+    padding: 14px 16px;
+}
+.stat-tile .v { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-tile .l { color: var(--plvt-muted); font-size: 0.85rem; }
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.stats-card {
+    background: var(--plvt-surface);
+    border: 1px solid var(--plvt-line);
+    border-radius: var(--plvt-radius);
+    box-shadow: var(--plvt-shadow-sm);
+    padding: 16px 18px;
+}
+.stats-card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.stats-card .empty { color: var(--plvt-muted); }
+.rank { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rank td { padding: 5px 4px; border-top: 1px solid var(--plvt-line); }
+.rank tr:first-child td { border-top: 0; }
+.rank .n { width: 2.2em; color: var(--plvt-muted); text-align: right; padding-right: 10px; }
+.rank .c { text-align: right; font-weight: 600; }
+.rank a { color: var(--plvt-ink); }
+.rank a:hover { color: var(--plvt-accent); }
+.rank tr.me td { background: var(--plvt-accent-soft); }
+.bars { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 22px minmax(90px, 140px) 1fr 64px; align-items: center; gap: 8px; font-size: 0.88rem; }
+.bar-row .sw { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(26, 26, 27, 0.2); }
+.bar-row .track { height: 10px; border-radius: 999px; background: var(--plvt-surface-2); overflow: hidden; }
+.bar-row .fill { height: 100%; border-radius: 999px; background: var(--plvt-accent); }
+.bar-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--plvt-ink-soft); }
+.days { display: flex; align-items: flex-end; gap: 3px; height: 140px; padding-top: 6px; }
+.days .d { flex: 1; min-width: 4px; background: var(--plvt-accent); border-radius: 4px 4px 0 0; position: relative; }
+.days .d:hover { background: var(--plvt-accent-hover); }
+.days-axis { display: flex; justify-content: space-between; color: var(--plvt-muted); font-size: 0.78rem; margin-top: 6px; }
+.stats-foot { color: var(--plvt-muted); font-size: 0.82rem; margin-top: 8px; }

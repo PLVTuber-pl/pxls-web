@@ -101,6 +101,7 @@ app.use('/', async (req, res, next) => {
     }
     res.render('profile', {
       title: config.title,
+      assetVersion: ASSET_VERSION,
       ...data,
       user: {
         ...data.user,
@@ -119,6 +120,8 @@ app.use('/', async (req, res, next) => {
         ...handlebarsHelpers(poFile)
       }
     });
+  } else if (req.path === '/stats') {
+    await renderStats(req, res);
   } else if (filesInDist.includes(relativePath)) {
     res.sendFile(filePath);
   } else if (req.path === '/ws') {
@@ -127,6 +130,77 @@ app.use('/', async (req, res, next) => {
     proxy(req, res, next);
   }
 });
+
+// PLVTuber: /stats, from the backend's /api/v1/stats (cached there for a minute).
+const plNumber = new Intl.NumberFormat('pl-PL');
+const plDay = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+async function whoamiName(req) {
+  try {
+    const data = await (await proxyFetch(req, `http://${config.proxyTo}/whoami`)).json();
+    return data.id > 0 ? data.username : '';
+  } catch (err) {
+    return '';
+  }
+}
+
+async function renderStats(req, res) {
+  const name = await whoamiName(req);
+  let stats = null;
+  try {
+    stats = await (await proxyFetch(req, `http://${config.proxyTo}/api/v1/stats`)).json();
+  } catch (err) {}
+
+  const view = {
+    title: config.title,
+    assetVersion: ASSET_VERSION,
+    self: name ? { name } : null,
+    helpers: handlebarsHelpers((await getLanguageData(req)).poFile)
+  };
+  if (!stats || !stats.totals) {
+    res.status(503).render('stats', { ...view, error: true });
+    return;
+  }
+
+  const ranking = (rows) => rows.map((row, i) => ({
+    ...row,
+    place: i + 1,
+    pixelsFmt: plNumber.format(row.pixels),
+    me: name !== '' && row.name === name
+  }));
+  const placedColors = stats.colors.filter(c => c.placed > 0).sort((a, b) => b.placed - a.placed);
+  const maxPlaced = Math.max(1, ...placedColors.map(c => c.placed));
+  const maxDay = Math.max(1, ...stats.days.map(d => d.pixels));
+  const dayLabel = (iso) => plDay.format(new Date(iso + 'T00:00:00Z'));
+  const t = stats.totals;
+
+  res.render('stats', {
+    ...view,
+    width: stats.width,
+    height: stats.height,
+    totals: {
+      pixelsFmt: plNumber.format(t.pixels),
+      playersFmt: plNumber.format(t.players),
+      onlineFmt: plNumber.format(t.online),
+      changedPct: (t.cells ? (100 * t.changedCells / t.cells) : 0).toLocaleString('pl-PL', { maximumFractionDigits: 1 })
+    },
+    topCanvas: ranking(stats.topCanvas),
+    topAllTime: ranking(stats.topAllTime),
+    colors: placedColors.map(c => ({
+      ...c,
+      placedFmt: plNumber.format(c.placed),
+      width: Math.max(1, Math.round(100 * c.placed / maxPlaced))
+    })),
+    days: stats.days.map(d => ({
+      label: dayLabel(d.date),
+      pixelsFmt: plNumber.format(d.pixels),
+      height: Math.max(2, Math.round(100 * d.pixels / maxDay))
+    })),
+    firstDay: stats.days.length ? dayLabel(stats.days[0].date) : '',
+    lastDay: stats.days.length ? dayLabel(stats.days[stats.days.length - 1].date) : '',
+    maxDayFmt: plNumber.format(stats.days.length ? maxDay : 0)
+  });
+}
 
 async function sendErrorPage(req, res, code) {
   const { poFile } = await getLanguageData(req);
@@ -142,6 +216,7 @@ async function sendErrorPage(req, res, code) {
 
   res.status(code).render('error', {
     title: config.title,
+    assetVersion: ASSET_VERSION,
     self: name ? { name } : null,
     err: code,
 

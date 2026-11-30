@@ -25,6 +25,10 @@ app.use((req, res, next) => {
   next();
 });
 
+// Cloudflare tells browsers to keep static files for hours; the page itself is not
+// cached, so versioned URLs make every deploy (a fresh start) reach players at once.
+const ASSET_VERSION = Date.now().toString(36);
+
 app.use(cookieParser());
 app.engine('handlebars', hbs.engine);
 app.set('view engine', 'handlebars');
@@ -67,6 +71,7 @@ app.use('/', async (req, res, next) => {
   if (req.path === '/') {
     res.render('index', {
       title: config.title,
+      assetVersion: ASSET_VERSION,
       lang: langCode,
       scriptLang: langCode === 'en' ? '' : '_' + langCode,
 

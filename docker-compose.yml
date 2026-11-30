@@ -4,7 +4,7 @@ services:
             context: .
             dockerfile: Dockerfile
         container_name: pxls-web-frontend
-        # nginx (pxls.plvtuber.pl) proxies to this; host :3000 is taken on roshi-server.
+        # nginx (pixelki.plvtuber.pl) proxies to this; host :3000 is taken on roshi-server.
         ports:
             - "127.0.0.1:4011:3000"
         restart: unless-stopped

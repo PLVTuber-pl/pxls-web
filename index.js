@@ -182,7 +182,14 @@ async function renderStats(req, res) {
       pixelsFmt: plNumber.format(t.pixels),
       playersFmt: plNumber.format(t.players),
       onlineFmt: plNumber.format(t.online),
-      changedPct: (t.cells ? (100 * t.changedCells / t.cells) : 0).toLocaleString('pl-PL', { maximumFractionDigits: 1 })
+      // small shares keep two significant digits, so 46 of 250 000 shows as 0,018% rather than 0%
+      changedPct: (() => {
+        const pct = t.cells ? (100 * t.changedCells / t.cells) : 0;
+        if (pct === 0) return '0';
+        return pct >= 10
+          ? pct.toLocaleString('pl-PL', { maximumFractionDigits: 1 })
+          : pct.toLocaleString('pl-PL', { maximumSignificantDigits: 2 });
+      })()
     },
     topCanvas: ranking(stats.topCanvas),
     topAllTime: ranking(stats.topAllTime),

@@ -397,6 +397,11 @@ module.exports.settings = (function() {
       lock: {
         enable: setting('board.lock.enable', SettingType.TOGGLE, false, $('#setting-board-lock-enable'))
       },
+      // PLVTuber: live cursors (cursors.js)
+      cursors: {
+        show: setting('board.cursors.show', SettingType.TOGGLE, true, $('#setting-board-cursors-show')),
+        share: setting('board.cursors.share', SettingType.TOGGLE, true, $('#setting-board-cursors-share'))
+      },
       zoom: {
         sensitivity: setting('board.zoom.sensitivity', SettingType.RANGE, 1.5, $('#setting-board-zoom-sensitivity')),
         limit: {

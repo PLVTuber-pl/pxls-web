@@ -354,3 +354,50 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
     padding: 0 12px;
     border-radius: var(--plvt-radius-sm);
 }
+
+/* live cursors of other players (include/cursors.js) */
+#cursor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+#cursor-layer.hidden {
+    display: none;
+}
+.remote-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+}
+.remote-cursor-dot {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cursor-color);
+    box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.remote-cursor-name {
+    position: absolute;
+    left: 9px;
+    top: 7px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--cursor-color);
+    color: #fff;
+    font: 600 11px/1.3 var(--plvt-font, sans-serif);
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+/* zoomed far out: just the dots, so a busy canvas stays readable */
+.remote-cursor.far .remote-cursor-name {
+    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .remote-cursor { will-change: auto; }
+}

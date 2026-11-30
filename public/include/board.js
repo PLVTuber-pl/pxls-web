@@ -11,6 +11,7 @@ const { grid } = require('./grid');
 const { ls } = require('./storage');
 const { coords } = require('./coords');
 const { eventBanner } = require('./eventBanner');
+const { cursors } = require('./cursors');
 let query;
 
 const { flags, createImageData, binaryAjax } = require('./helpers');
@@ -493,6 +494,7 @@ const board = (function() {
         chat.webinit(data);
         uiHelper.initBanner(data.chatBannerText);
         eventBanner.webinit(data);
+        cursors.webinit();
         uiHelper.initSpecialChatColors(data.chatGradients);
         chromeOffsetWorkaround.update();
         if (data.captchaKey) {

@@ -112,10 +112,26 @@ exports.loadPO = loadPO;
  * @param options The fetch options.
  * @returns {Promise<Response>} A promise that resolves to the response.
  */
+// Connection-level headers belong to the browser's hop, not ours. nginx sends
+// "Connection: upgrade" on every request (for the websocket), and Node's fetch refuses
+// that and the others, so forwarding them failed every profile and factions page.
+const HOP_BY_HOP_HEADERS = new Set([
+  'connection', 'keep-alive', 'upgrade', 'transfer-encoding', 'te', 'trailer',
+  'expect', 'proxy-connection', 'proxy-authenticate', 'proxy-authorization', 'content-length'
+]);
+
+function forwardableHeaders(headers) {
+  const result = {};
+  for (const [name, value] of Object.entries(headers)) {
+    if (!HOP_BY_HOP_HEADERS.has(name.toLowerCase())) result[name] = value;
+  }
+  return result;
+}
+
 function proxyFetch(req, url, options = {}) {
   return new Promise((resolve, reject) => fetch(url, {
     ...options,
-    headers: req.headers
+    headers: forwardableHeaders(req.headers)
   })
     .then(res => res.ok ? resolve(res) : reject(res))
     .catch(reject));

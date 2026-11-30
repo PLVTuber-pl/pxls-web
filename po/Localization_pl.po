@@ -56,9 +56,8 @@ msgid ""
 "The action you attempted to perform is not allowed or resulted in an error. "
 "Please ensure you have access to the endpoint and try again later."
 msgstr ""
-"Działanie, które próbowałeś wykonać, jest niedozwolone lub zakończyło się "
-"błędem. Upewnij się, że masz dostęp do tego zasobu i spróbuj ponownie "
-"później."
+"Tego działania nie można wykonać albo zakończyło się błędem. Upewnij się, "
+"że masz dostęp do tego zasobu i spróbuj ponownie później."
 
 #: /views/index.handlebars
 msgid "Place pixels with people to create art"
@@ -1614,8 +1613,8 @@ msgid ""
 "If you believe you have been falsely banned you may contact a moderator or "
 "administrator."
 msgstr ""
-"Jeśli uważasz, że zostałeś fałszywie zbanowany, możesz skontaktować się z "
-"moderatorem lub administratorem."
+"Jeśli blokada wydaje się niesłuszna, skontaktuj się z moderatorem lub "
+"administratorem."
 
 #: /views/partials/info.handlebars
 msgid "Chat Rules"
@@ -1841,7 +1840,7 @@ msgid ""
 "You are canvas banned and cannot create new factions. If you believe this is "
 "an error, please contact a moderator."
 msgstr ""
-"Zostałeś zbanowany i nie możesz tworzyć nowych frakcji. Jeśli uważasz, że to "
+"Konto ma blokadę płótna, więc nie można tworzyć nowych frakcji. Jeśli to "
 "błąd, skontaktuj się z moderatorem."
 
 #: /views/profile.handlebars
@@ -2160,7 +2159,7 @@ msgstr "Niestandardowa długość bana: "
 #. Admin check. Example: type = 'username', arg = 'pxlsuser94'
 #: /public/admin/admin.js
 msgid "${type} ${arg} not found."
-msgstr "${type} ${arg} nie znaleźiony."
+msgstr "Nie znaleziono: ${type} ${arg}."
 
 #: /public/admin/admin.js
 msgid "Unban Reason:"
@@ -2716,7 +2715,7 @@ msgstr "Ostrzeżenie o przekierowaniu"
 
 #: /public/include/uiHelper.js
 msgid "Are you sure you want to redirect to the following URL?"
-msgstr "Jesteś pewnien, że chcesz użyć linku?"
+msgstr "Na pewno otworzyć ten link?"
 
 #: /public/include/uiHelper.js
 msgid "Drag and dropped file must be a valid image."
@@ -2742,13 +2741,13 @@ msgstr "Czy na pewno chcesz się wylogować?"
 
 #: /public/include/user.js
 msgid "You are permanently banned."
-msgstr "Jesteś bezterminowo zablokowany."
+msgstr "Konto jest zablokowane bezterminowo."
 
 #: /public/include/user.js
 msgid ""
 "You are temporarily banned and will not be allowed to place until $"
 "{timestamp}"
-msgstr "Jesteś czasowo zablokowany, nie możesz umieszczać do ${timestamp}"
+msgstr "Konto jest czasowo zablokowane. Stawianie pikseli będzie możliwe od ${timestamp}"
 
 #: /public/include/user.js
 msgid "You can contact us using one of the links in the info menu."

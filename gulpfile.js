@@ -25,6 +25,7 @@ function copy() {
     'public/admin/**/*',
     'public/themes/**/*',
     'public/webfonts/**/*',
+    'public/plvtuber/**/*',
     'public/*.wav',
     'public/favicon.ico',
     // TODO: minify profile

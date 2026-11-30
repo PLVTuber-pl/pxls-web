@@ -44,8 +44,7 @@ msgid ""
 "You must be logged in to access this data. Please go back to pxls and go "
 "through the authentication process."
 msgstr ""
-"Musisz być zalogowany, aby uzyskać dostęp do tych danych. Wróć do Pxls i "
-"przejdź proces uwierzytelniania."
+"Te dane wymagają zalogowania. Wróć na płótno i zaloguj się."
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -112,7 +111,7 @@ msgstr "Cofnij"
 
 #: /views/index.handlebars
 msgid "You are not signed in."
-msgstr "Nie jesteś zalogowany."
+msgstr "Nie zalogowano."
 
 #: /views/index.handlebars
 msgid "Sign in"
@@ -1747,7 +1746,7 @@ msgstr "Dane"
 
 #: /views/profile.handlebars
 msgid "You must be logged in to view your profile."
-msgstr "Musisz być zalogowany, aby wyświetlić swój profil."
+msgstr "Zaloguj się, aby wyświetlić swój profil."
 
 #: /views/profile.handlebars
 msgid "Registration Date"
@@ -1792,7 +1791,7 @@ msgstr ""
 
 #: /views/profile.handlebars
 msgid "You must be logged in to view your reports."
-msgstr "Musisz być zalogowany, aby przeglądać zgłoszenia."
+msgstr "Zaloguj się, aby przeglądać zgłoszenia."
 
 #: /views/profile.handlebars
 msgid "Canvas Reports ({0}/{1} open)"
@@ -1827,7 +1826,7 @@ msgstr "Brak raportów czatu do wyświetlenia."
 
 #: /views/profile.handlebars
 msgid "You must be logged in to manage your factions."
-msgstr "Musisz być zalogowany, aby zarządzać swoimi frakcjami."
+msgstr "Zaloguj się, aby zarządzać swoimi frakcjami."
 
 #: /views/profile.handlebars
 msgid ""
@@ -1902,7 +1901,7 @@ msgstr "Nie jesteś jeszcze w żadnej frakcji!"
 
 #: /views/profile.handlebars
 msgid "You must be logged in to view your data."
-msgstr "Musisz być zalogowany, aby przeglądać swoje dane."
+msgstr "Zaloguj się, aby przeglądać swoje dane."
 
 #: /views/profile.handlebars
 msgid "Log Keys"
@@ -2262,7 +2261,7 @@ msgstr " pikseli by wysyłać linki."
 
 #: /public/include/chat.js
 msgid "You must be logged in to chat."
-msgstr "Musisz być zalogowany, aby czatować."
+msgstr "Zaloguj się, aby pisać na czacie."
 
 #: /public/include/chat.js
 msgid "No Results"
@@ -2599,8 +2598,8 @@ msgid ""
 "An error occurred, either you aren't logged in or you may be attempting to "
 "look up users too fast. Please try again in 60 seconds"
 msgstr ""
-"Wystąpił błąd, albo nie jesteś zalogowany, albo próbujesz wyszukać "
-"użytkowników zbyt szybko. Spróbuj ponownie za 60 sekund"
+"Wystąpił błąd: brak zalogowania albo zbyt szybkie wyszukiwanie "
+"użytkowników. Spróbuj ponownie za 60 sekund"
 
 #: /public/include/lookup.js
 msgid "Coords"

@@ -1,0 +1,347 @@
+/*
+ * PLVTuber skin for Pixelki: the look of plvtuber.pl (Inter, white rounded surfaces,
+ * soft borders, indigo accent) on top of upstream style.css. Kept in its own file so
+ * upstream updates merge cleanly. Loaded after style.css and before the selectable
+ * themes, which still override these variables.
+ */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("plvtuber/fonts/inter-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("plvtuber/fonts/inter-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html {
+    /* PLVTuber tokens (plvtuber.pl light palette) */
+    --plvt-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --plvt-ink: #1a1a1b;
+    --plvt-ink-soft: #5f6368;
+    --plvt-muted: #787c7e;
+    --plvt-surface: #ffffff;
+    --plvt-surface-2: #f5f5f7;
+    --plvt-line: #e4e5ea;
+    --plvt-accent: #535bf2;
+    --plvt-accent-ink: #ffffff;
+    --plvt-accent-soft: #ecedfe;
+    --plvt-red: #d32f2f;
+    --plvt-radius: 12px;
+    --plvt-radius-sm: 8px;
+    --plvt-shadow: 0 6px 24px rgba(23, 24, 40, 0.12), 0 1px 3px rgba(23, 24, 40, 0.08);
+    --plvt-shadow-sm: 0 2px 8px rgba(23, 24, 40, 0.10);
+
+    /* upstream variables mapped onto the tokens */
+    --general-text-color: var(--plvt-ink);
+    --general-background: #e9eaef;
+
+    --kbd-background: var(--plvt-surface-2);
+    --kbd-border-color: var(--plvt-line);
+    --kbd-text-color: var(--plvt-ink);
+
+    --button-background: var(--plvt-surface-2);
+    --button-border-color: var(--plvt-line);
+    --button-text-color: var(--plvt-ink);
+    --button-text-color-hover: var(--plvt-accent-ink);
+    --button-border-color-hover: var(--plvt-accent);
+    --button-background-hover: var(--plvt-accent);
+    --dangerous-button-background: var(--plvt-red);
+    --dangerous-button-background-hover: #b71c1c;
+
+    --floating-panel-border-color: var(--plvt-line);
+    --floating-panel-background: var(--plvt-surface);
+
+    --bubble-background: rgba(255, 255, 255, 0.94);
+    --bubble-text-color: var(--plvt-ink);
+    --bubble-border-color: var(--plvt-line);
+    --bubble-button-background-hover: var(--plvt-accent-soft);
+
+    --palette-background: rgba(255, 255, 255, 0.94);
+    --palette-item-border-color: rgba(26, 26, 27, 0.22);
+    --palette-overlay-background: rgba(255, 255, 255, 0.92);
+    --palette-overlay-text-color: var(--plvt-ink);
+    --palette-number-text-color: var(--plvt-ink);
+    --palette-number-background-color: var(--plvt-surface);
+
+    --input-text-color: var(--plvt-ink);
+    --input-background: var(--plvt-surface);
+    --input-border-color: var(--plvt-line);
+    --input-placeholder-text-color: var(--plvt-muted);
+
+    --text-muted-color: var(--plvt-muted);
+    --text-red-color: var(--plvt-red);
+    --error-color: var(--plvt-red);
+
+    --panel-background: var(--plvt-surface);
+    --panel-border-color: var(--plvt-line);
+    --panel-header-text-color: var(--plvt-ink);
+    --panel-header-background: var(--plvt-surface);
+    --panel-footer-text-color: var(--plvt-muted);
+    --panel-footer-background: var(--plvt-surface-2);
+    --panel-close-button-color: var(--plvt-ink-soft);
+    --panel-close-button-color-hover: var(--plvt-red);
+
+    --panel-article-background: var(--plvt-surface-2);
+    --panel-article-border-color: var(--plvt-line);
+    --panel-article-header-background: transparent;
+
+    --chat-separator-color: var(--plvt-line);
+    --chat-odd-background: var(--plvt-surface-2);
+    --chat-badge-background: var(--plvt-accent-soft);
+    --chat-badge-text-color: var(--plvt-accent);
+    --chat-tobottom-background: var(--plvt-accent);
+    --chat-tobottom-background-hover: #4148d8;
+    --chat-typeahead-menu-background: var(--plvt-surface);
+    --chat-typeahead-item-background: var(--plvt-surface);
+    --chat-typeahead-item-background-hover: var(--plvt-surface-2);
+    --chat-typeahead-item-background-active: var(--plvt-accent-soft);
+
+    --emoji-picker-tab-icon-color-selected: var(--plvt-accent);
+    --emoji-picker-search-input-border-color-focus: var(--plvt-accent);
+
+    accent-color: var(--plvt-accent);
+}
+
+/* --- type ------------------------------------------------------------------ */
+html, body, button, input, select, textarea, kbd {
+    font-family: var(--plvt-font);
+}
+a, a:hover, a:visited, a:active {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+:focus-visible {
+    outline: 2px solid var(--plvt-accent);
+    outline-offset: 2px;
+}
+
+/* --- corner controls: round buttons instead of outlined 40px icons --------- */
+header.controls {
+    margin-top: 10px;
+    padding: 0 12px;
+    align-items: center;
+}
+header.controls > .left, header.controls > .right {
+    display: flex;
+    gap: 8px;
+}
+.panel-trigger {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--general-text-color);
+    background: var(--panel-background);
+    border: 1px solid var(--panel-border-color);
+    border-radius: 50%;
+    box-shadow: var(--plvt-shadow-sm);
+    text-shadow: none;
+    transition: transform 0.12s ease, color 0.12s ease;
+}
+.panel-trigger:hover, #lock-button:hover {
+    color: var(--plvt-accent);
+    transform: translateY(-1px);
+}
+.panel-trigger:active {
+    transform: translateY(0);
+}
+.panel-trigger .ping-counter {
+    font-size: 0.55rem;
+}
+
+/* --- brand: Pixelki logo in the middle of the top bar ------------------------- */
+.plvtuber-brand {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--panel-background);
+    border: 1px solid var(--panel-border-color);
+    box-shadow: var(--plvt-shadow-sm);
+}
+.plvtuber-brand > span {
+    display: block;
+    width: 84px;
+    height: 30px;
+    /* drawn in the current text colour, so it stays readable under every theme */
+    background: var(--general-text-color);
+    -webkit-mask: url("plvtuber/pixelki-logo-white.png") no-repeat center / contain;
+    mask: url("plvtuber/pixelki-logo-white.png") no-repeat center / contain;
+}
+@media (max-width: 520px) {
+    .plvtuber-brand { padding: 0 10px; }
+    .plvtuber-brand > span { width: 64px; }
+}
+
+/* --- side panels ------------------------------------------------------------ */
+.panel {
+    box-shadow: var(--plvt-shadow);
+}
+aside.panel.left {
+    border-right: 1px solid var(--panel-border-color);
+}
+aside.panel.right {
+    border-left: 1px solid var(--panel-border-color);
+}
+.panel-header {
+    height: 3.25rem;
+    line-height: 3.25rem;
+    padding: 0 0.5rem;
+    border-bottom: 1px solid var(--panel-border-color);
+}
+.panel-header h1, .panel-header h2, .panel-header h3,
+.panel-header h4, .panel-header h5, .panel-header h6 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.panel-header button {
+    font-size: 1.4rem;
+}
+.panel-body {
+    padding: 0 0.75rem;
+    line-height: 1.5;
+    font-size: 0.94rem;
+}
+.panel-body article:not(.naked) {
+    border-radius: var(--plvt-radius);
+    overflow: hidden;
+}
+.panel-body article:not(.naked) > header {
+    border-bottom: 1px solid var(--panel-article-border-color);
+}
+.panel-body article > header h1, .panel-body article > header h2,
+.panel-body article > header h3, .panel-body article > header h4,
+.panel-body article > header h5, .panel-body article > header h6 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+}
+.panel-body article .pad-wrapper {
+    padding: 0.6rem 0.9rem 0.8rem;
+}
+.panel-body article ul, .panel-body article ol {
+    padding-left: 1.2rem;
+}
+.panel-body article li + li {
+    margin-top: 0.35rem;
+}
+.panel-body dt {
+    font-weight: 700;
+    margin-top: 0.8rem;
+}
+.panel-body dd {
+    margin: 0.2rem 0 0;
+    color: var(--plvt-ink-soft);
+}
+
+/* --- buttons and inputs ----------------------------------------------------- */
+button.text-button {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--plvt-radius-sm);
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+input[type="text"], input[type="search"], input[type="number"], textarea, select {
+    border-radius: var(--plvt-radius-sm);
+    padding: 4px 8px;
+}
+
+/* --- status bubble (online count, coordinates, pixels) ------------------------ */
+#ui .bubble {
+    border-radius: var(--plvt-radius);
+    outline: 0;
+    border: 1px solid var(--bubble-border-color);
+    box-shadow: var(--plvt-shadow-sm);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* --- palette: floating bar with rounded colours -------------------------------- */
+#palette {
+    border-top: 1px solid var(--panel-border-color);
+    box-shadow: 0 -4px 18px rgba(23, 24, 40, 0.08);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.palette-button {
+    margin: 4px 3px;
+}
+.palette-color {
+    min-width: 30px;
+    min-height: 30px;
+    border: 1px solid var(--palette-item-border-color);
+    border-radius: 7px;
+    transition: bottom 0.1s ease, box-shadow 0.1s ease;
+}
+.palette-button.active > .palette-color {
+    box-shadow: 0 0 0 2px var(--panel-background), 0 0 0 4px var(--plvt-accent);
+}
+.palette-number {
+    border-color: var(--palette-item-border-color);
+    font-weight: 600;
+}
+
+/* sign-in prompt over the palette */
+#login-overlay {
+    font-weight: 600;
+}
+#login-overlay #sign-in-with a {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--plvt-accent);
+    color: var(--plvt-accent-ink);
+    text-decoration: none;
+    box-shadow: var(--plvt-shadow-sm);
+}
+#login-overlay #sign-in-with a:hover {
+    background: #4148d8;
+}
+
+/* event countdown / ended notice (eventBanner.js) */
+#event-banner {
+    margin-top: 62px;
+    border-radius: var(--plvt-radius);
+    background: var(--plvt-ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: var(--plvt-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-trigger, .palette-color, button.text-button { transition: none; }
+}
+
+/* canvas: a soft frame so the white board stands off the light background */
+#board {
+    box-shadow: 0 2px 14px rgba(23, 24, 40, 0.14);
+}
+
+/* chat: "log in to chat" / rate-limit overlay */
+.chat-ratelimit-overlay {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--plvt-ink);
+    text-shadow: none;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0 12px;
+    border-radius: var(--plvt-radius-sm);
+}

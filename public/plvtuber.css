@@ -2,7 +2,7 @@
  * PLVTuber skin for Pixelki: the look of plvtuber.pl (Inter, white rounded surfaces,
  * soft borders, indigo accent) on top of upstream style.css. Kept in its own file so
  * upstream updates merge cleanly. Loaded after style.css and before the selectable
- * themes, which still override these variables.
+ * themes. Only the default theme gets the light colours; the others keep their own.
  */
 
 @font-face {
@@ -40,6 +40,16 @@ html {
     --plvt-shadow: 0 6px 24px rgba(23, 24, 40, 0.12), 0 1px 3px rgba(23, 24, 40, 0.08);
     --plvt-shadow-sm: 0 2px 8px rgba(23, 24, 40, 0.10);
 
+    accent-color: var(--plvt-accent);
+}
+
+/*
+ * The light plvtuber.pl colours replace upstream's defaults only for the default theme
+ * (uiHelper.enableTheme sets data-plvtuber-theme). The selectable themes set just part of
+ * these variables and count on upstream's defaults for the rest, so applying the light
+ * values under them left light boxes with white text.
+ */
+html:not([data-plvtuber-theme]), html[data-plvtuber-theme="-1"] {
     /* upstream variables mapped onto the tokens */
     --general-text-color: var(--plvt-ink);
     --general-background: #e9eaef;
@@ -108,7 +118,6 @@ html {
     --emoji-picker-tab-icon-color-selected: var(--plvt-accent);
     --emoji-picker-search-input-border-color-focus: var(--plvt-accent);
 
-    accent-color: var(--plvt-accent);
 }
 
 /* --- type ------------------------------------------------------------------ */
@@ -246,7 +255,7 @@ aside.panel.right {
 }
 .panel-body dd {
     margin: 0.2rem 0 0;
-    color: var(--plvt-ink-soft);
+    opacity: 0.8;
 }
 
 /* --- buttons and inputs ----------------------------------------------------- */
@@ -337,8 +346,8 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
 
 /* chat: "log in to chat" / rate-limit overlay */
 .chat-ratelimit-overlay {
-    background-color: rgba(255, 255, 255, 0.9);
-    color: var(--plvt-ink);
+    background-color: color-mix(in srgb, var(--panel-background, #fff) 90%, transparent);
+    color: var(--general-text-color);
     text-shadow: none;
     font-size: 1rem;
     font-weight: 600;

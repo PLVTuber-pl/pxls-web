@@ -747,9 +747,11 @@ const uiHelper = (function() {
       }
     },
     enableTheme: (index) => {
+      // PLVTuber: plvtuber.css scopes its light colours to the default theme by this attribute.
+      document.documentElement.setAttribute('data-plvtuber-theme', String(index));
       // If theme is -1, the user selected the default theme.
       if (index === -1) {
-        self.elements.themeColorMeta.attr('content', null);
+        self.elements.themeColorMeta.attr('content', '#e9eaef');
       } else {
         if (!(index in self.themes)) {
           return console.warn(`Tried to enable invalid theme "${index}"`);

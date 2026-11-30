@@ -10,6 +10,7 @@ const { socket } = require('./socket');
 const { grid } = require('./grid');
 const { ls } = require('./storage');
 const { coords } = require('./coords');
+const { eventBanner } = require('./eventBanner');
 let query;
 
 const { flags, createImageData, binaryAjax } = require('./helpers');
@@ -491,6 +492,7 @@ const board = (function() {
         uiHelper.setMax(data.maxStacked);
         chat.webinit(data);
         uiHelper.initBanner(data.chatBannerText);
+        eventBanner.webinit(data);
         uiHelper.initSpecialChatColors(data.chatGradients);
         chromeOffsetWorkaround.update();
         if (data.captchaKey) {

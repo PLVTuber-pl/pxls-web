@@ -17,6 +17,14 @@ const hbs = create({
   partialsDir: path.join(__dirname, 'views', 'partials')
 });
 
+// The canvas is embedded on the PLVTuber site; nobody else may frame it (clickjacking).
+// noindex: the canvas is reached through the site, not search results.
+app.use((req, res, next) => {
+  res.set('Content-Security-Policy', `frame-ancestors 'self' ${config.embedOrigin || ''}`.trim());
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
 app.use(cookieParser());
 app.engine('handlebars', hbs.engine);
 app.set('view engine', 'handlebars');
@@ -26,7 +34,8 @@ const filesInDist = listFiles(path.join('dist')).map(file => file.replace('dist/
 
 const proxy = createProxyMiddleware({
   target: 'http://' + config.proxyTo,
-  changeOrigin: true,
+  // Keep the public Host: pac4j derives cookie domains from it (pxls-backend would be rejected)
+  changeOrigin: false,
   selfHandleResponse: true,
   logLevel: 'error',
   onProxyRes: async function (proxyRes, req, res) {
@@ -42,7 +51,8 @@ const proxy = createProxyMiddleware({
 
 const wsProxy = createProxyMiddleware({
   target: `ws://${config.proxyTo}/ws`,
-  changeOrigin: true,
+  // Keep the public Host: pac4j derives cookie domains from it (pxls-backend would be rejected)
+  changeOrigin: false,
   ws: true,
   logLevel: 'error'
 });

@@ -1,37 +1,35 @@
+{{!-- PLVTuber Pixelki FAQ (Polish only, like the event). Answers follow docker-pxls.conf:
+      activity cooldown, 1.6x for painting over placed pixels, up to 6 stacked pixels, 5 s undo. --}}
 <article>
     <header>
-        <h3>{{{i18n 'FAQ'}}}</h3>
+        <h3>Najczęstsze pytania</h3>
     </header>
     <div class="pad-wrapper">
         <dl>
-            <dt>{{{i18n 'Why is the cooldown as long as it is?'}}}</dt>
-            <dd>{{{i18n 'The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online.'}}}</dd>
-            <dt>{{{i18n 'Why does it say 0/6 pixels?'}}}</dt>
-            <dd>{{{i18n 'This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 "stacked" pixels to place at once.'}}}</dd>
-            <dt>{{{i18n 'Why does it take so long to "stack" pixels?'}}}</dt>
-            <dd>{{{i18n 'This is by design. It is better to place a pixel as soon as you get one. Pixel "stacking" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible.'}}}</dd>
-            <dt>{{{i18n 'How do I appeal a ban?'}}}</dt>
-            <dd>{{{i18n 'Contact us on <a href="https://pxls.space/discord" target="_blank">Discord</a> or send an appeal to our <a href="https://pxls.space/appeal" target="_blank">Google form</a> after reading the rules in the site\'s info panel.'}}}</dd>
-            <dt>{{{i18n 'How do I make a template?'}}}</dt>
-            <dd>{{{i18n 'A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href="https://discord.gg/5MVDCq53vC" target="blank">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href="https://www.piskelapp.com/p/create" target="_blank">Piskel</a> to create art to put into Clueless.'}}}</dd>
-            <dt>{{{i18n 'How do I move a template?'}}}</dt>
-            <dd>{{{i18n 'Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click "Move Template Here" in the pop-up.'}}}</dd>
-            <dt>{{{i18n 'Does the canvas reset? When?'}}}</dt>
-            <dd>{{{i18n 'Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href="https://pxls.space/discord" target="_blank">Discord server</a> when a reset date is set.'}}}</dd>
-            <dt>{{{i18n 'Where can I see the past canvases?'}}}</dt>
-            <dd>{{{i18n 'The past canvases are featured on our <a href="https://pxls.space/discord" target="_blank">Discord server</a>, or the <a href="https://archives.pxls.space" target="_blank">archives</a>, which records timelapses and a lot of useful information on each canvas.'}}}</dd>
-            <dt>{{{i18n 'How do I see who placed a pixel?'}}}</dt>
-            <dd>{{{i18n 'By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it.'}}}</dd>
-            <dt>{{{i18n 'How do I report someone?'}}}</dt>
-            <dd>{{{i18n 'Shift-click (or tap and hold on mobile) on a pixel, and click the Report button.'}}}</dd>
-            <dt>{{{i18n 'How do I change the color of my name in the chat?'}}}</dt>
-            <dd>{{{i18n 'There is a "Username Color" option near the bottom of the settings panel.'}}}</dd>
-            <dt>{{{i18n 'What is a "virginmap"?'}}}</dt>
-            <dd>{{{i18n 'The virginmap shows which pixels have not yet been placed on (or “virgin” pixels).'}}}</dd>
-            <dt>{{{i18n 'How do I report bugs?'}}}</dt>
-            <dd>{{{i18n 'Submit bugs to the #dev-and-bugs forum in the <a href="https://pxls.space/discord" target="_blank">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs) or open a modmail by DMing pxls.mail#8384.'}}}</dd>
-            <dt>{{{i18n 'How do I get more info or contact staff?'}}}</dt>
-            <dd>{{{i18n 'Check the info panel (the icon on the top left) for more details and links, or join our <a href="https://pxls.space/discord" target="_blank">Discord server</a>, where a staff member will gladly respond.'}}}</dd>
+            <dt>Dlaczego trzeba tyle czekać na piksel?</dt>
+            <dd>Czas odnowienia zależy od liczby osób na płótnie: im więcej graczy online, tym dłużej. Dzięki temu nikt nie zapełni płótna sam w kilka minut.</dd>
+            <dt>Dlaczego czas odnowienia raz jest krótszy, a raz dłuższy?</dt>
+            <dd>Postawienie piksela na miejscu, gdzie ktoś już coś postawił, wydłuża odnowienie około 1,6 raza. Stawianie na pustym, białym polu jest najszybsze. Do tego czas rośnie i maleje razem z liczbą osób online. Serwer działa poprawnie.</dd>
+            <dt>Co znaczy 0/6 pikseli?</dt>
+            <dd>Trwa odnawianie kolejnego piksela. Podczas przerwy piksele się kumulują, maksymalnie 6 naraz.</dd>
+            <dt>Czemu kumulowanie pikseli trwa tak długo?</dt>
+            <dd>Tak ma być. Najwięcej da się postawić, stawiając każdy piksel zaraz po odnowieniu. Zapas ma tylko trochę pomóc po krótkiej przerwie.</dd>
+            <dt>Czy wolno zamalować czyjś art?</dt>
+            <dd>Tak. Płótno jest wspólne i każdy piksel można zamalować. Zakazane są tylko treści z zasad płótna (obraźliwe, NSFW), multikonta i boty.</dd>
+            <dt>Jak zrobić szablon?</dt>
+            <dd>Wklej link do obrazka w ustawieniach, w sekcji Szablon. Obrazek pojawi się na płótnie jako podgląd. Najlepiej przygotować go od razu w kolorach palety, a pixel art można narysować np. w <a href="https://www.piskelapp.com/p/create" target="_blank" rel="noopener">Piskel</a>.</dd>
+            <dt>Jak przesunąć szablon?</dt>
+            <dd>Przytrzymaj <kbd>Ctrl</kbd> (na macOS <kbd>Option</kbd>) i przeciągnij szablon. Na telefonie przytrzymaj miejsce docelowe i wybierz "Przenieś szablon tutaj".</dd>
+            <dt>Jak sprawdzić, kto postawił piksel?</dt>
+            <dd>Kliknij piksel z wciśniętym <kbd>Shift</kbd> (na telefonie: przytrzymaj piksel).</dd>
+            <dt>Jak zgłosić naruszenie?</dt>
+            <dd>Kliknij piksel z wciśniętym <kbd>Shift</kbd> (na telefonie: przytrzymaj go) i wybierz Zgłoś.</dd>
+            <dt>Jak wyłączyć dźwięk odnowienia piksela?</dt>
+            <dd>W ustawieniach (ikona zębatki), w sekcji "Ustawienia dźwięku i powiadomień": można go ściszyć albo wyłączyć.</dd>
+            <dt>Jak długo trwa event i co potem?</dt>
+            <dd>Daty startu i końca są na stronie Pixelek na PLVTuber.pl. Po zakończeniu płótno zostaje do oglądania.</dd>
+            <dt>Jak odwołać się od bana albo zgłosić błąd?</dt>
+            <dd>Napisz do moderacji na <a href="https://discord.gg/plvtuber" target="_blank" rel="noopener">Discordzie PLVTuber</a>.</dd>
         </dl>
     </div>
 </article>

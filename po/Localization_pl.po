@@ -1,0 +1,3299 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: pxls\n"
+"POT-Creation-Date: 2026-10-20T21:04:19.851Z\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEditor.com\n"
+
+#: /views/error.handlebars /views/profile.handlebars /public/include/user.js
+msgid "My Profile"
+msgstr "Mój profil"
+
+#: /views/error.handlebars /views/profile.handlebars
+msgid "My Factions"
+msgstr "Moje frakcje"
+
+#. HTTP status code name
+#: /views/error.handlebars
+msgid "Not Found"
+msgstr "Nie znaleziono"
+
+#: /views/error.handlebars
+msgid ""
+"The content you requested could not be found at this URL. If you believe "
+"this is an error, please contact a developer."
+msgstr ""
+"Żądana treść nie została znaleziona pod tym adresem URL. Jeśli uważasz, że "
+"to błąd, skontaktuj się z deweloperem."
+
+#. links to the homepage (the app itself)
+#: /views/error.handlebars
+msgid "Back to Pxls"
+msgstr "Powrót do Pxls"
+
+#. HTTP status code name
+#: /views/error.handlebars
+msgid "Not Authenticated"
+msgstr "Nie uwierzytelniono"
+
+#: /views/error.handlebars
+msgid ""
+"You must be logged in to access this data. Please go back to pxls and go "
+"through the authentication process."
+msgstr ""
+"Musisz być zalogowany, aby uzyskać dostęp do tych danych. Wróć do Pxls i "
+"przejdź proces uwierzytelniania."
+
+#. HTTP status code name
+#: /views/error.handlebars
+msgid "Not Allowed"
+msgstr "Brak uprawnień"
+
+#: /views/error.handlebars
+msgid ""
+"The action you attempted to perform is not allowed or resulted in an error. "
+"Please ensure you have access to the endpoint and try again later."
+msgstr ""
+"Działanie, które próbowałeś wykonać, jest niedozwolone lub zakończyło się "
+"błędem. Upewnij się, że masz dostęp do tego zasobu i spróbuj ponownie "
+"później."
+
+#: /views/index.handlebars
+msgid "Place pixels with people to create art"
+msgstr "Umieszczaj piksele z ludźmi, by tworzyć sztukę"
+
+#: /views/index.handlebars
+msgid "Lost connection to server, reconnecting..."
+msgstr "Utracono połączenie z serwerem, ponowne połączenie..."
+
+#: /views/index.handlebars
+msgid "Loading Heatmap (press <kbd>H</kbd> to cancel)"
+msgstr "Ładowanie Mapy Aktywności (naciśnij <kbd>H</kbd>, aby anulować)"
+
+#: /views/index.handlebars
+msgid "Loading Virginmap (press <kbd>X</kbd> to cancel)"
+msgstr ""
+"Ładowanie Mapy nietkniętych pikseli (naciśnij <kbd>X</kbd>, aby anulować)"
+
+#: /views/index.handlebars
+msgid "Logout"
+msgstr "Wyloguj"
+
+#: /views/index.handlebars
+msgid "Canvas:"
+msgstr "Płótno:"
+
+#: /views/index.handlebars
+msgid "N/A"
+msgstr "NIE DOTYCZY"
+
+#: /views/index.handlebars
+msgid "All Time:"
+msgstr "Całkowity czas:"
+
+#: /views/index.handlebars
+msgid "Online:"
+msgstr "Online:"
+
+#: /views/index.handlebars
+msgid "Loading online user count&hellip;"
+msgstr "Ładowanie liczby użytkowników;"
+
+#: /views/index.handlebars /public/admin/admin.js /public/include/lookup.js
+msgid "Pixels"
+msgstr "Piksele"
+
+#: /views/index.handlebars
+msgid "Undo"
+msgstr "Cofnij"
+
+#: /views/index.handlebars
+msgid "You are not signed in."
+msgstr "Nie jesteś zalogowany."
+
+#: /views/index.handlebars
+msgid "Sign in"
+msgstr "Zaloguj się"
+
+#: /views/index.handlebars
+msgid "Loading..."
+msgstr "Ładowanie..."
+
+#: /views/index.handlebars
+msgid "Drag and drop template image"
+msgstr "Przeciągnij i upuść obraz szablonu"
+
+#: /views/index.handlebars
+msgid "Exit"
+msgstr "Wyjście"
+
+#: /views/index.handlebars /views/profile.handlebars
+msgid "Info"
+msgstr "Informacja"
+
+#: /views/index.handlebars
+msgid "Close Panel"
+msgstr "Zamknij panel"
+
+#: /views/index.handlebars /public/include/chat.js
+msgid "Chat"
+msgstr "Czat"
+
+#: /views/index.handlebars
+msgid "Pings"
+msgstr "Pingi"
+
+#: /views/index.handlebars
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: /views/index.handlebars
+msgid "Jump To Bottom"
+msgstr "Skocz do dołu"
+
+#: /views/index.handlebars
+msgid "Replying to"
+msgstr "Odpowiadając na"
+
+#: /views/index.handlebars /public/include/chat.js
+msgid "On"
+msgstr "Na"
+
+#: /views/index.handlebars
+msgid "Emoji"
+msgstr "Emoji"
+
+#: /views/index.handlebars
+msgid "Search"
+msgstr "Wyszukiwanie"
+
+#: /views/index.handlebars
+msgid "keybinds;keys;keyboard;hotkeys"
+msgstr "przypisania;klawisze;klawiatura;skróty"
+
+#: /views/index.handlebars
+msgid "Keybinds"
+msgstr "Skróty klawiszowe"
+
+#: /views/index.handlebars
+msgid "general"
+msgstr "ogólne"
+
+#: /views/index.handlebars
+msgid "General"
+msgstr "Ogólne"
+
+#: /views/index.handlebars
+msgid "move;moving;panning;drag"
+msgstr "poruszanie;przesuwanie;przeciąganie;drag"
+
+#: /views/index.handlebars
+msgid "Mouse/arrows/wasd to pan"
+msgstr "Mysz/strzałki/wasd do przesuwania"
+
+#: /views/index.handlebars
+msgid "mousewheel;zooming"
+msgstr "kółko myszy;powiększanie"
+
+#: /views/index.handlebars
+msgid "Scroll/pinch to zoom"
+msgstr "Przewiń/uszczypnij aby powiększyć"
+
+#: /views/index.handlebars
+msgid "scroll;zooming"
+msgstr "przewijanie;powiększanie"
+
+#: /views/index.handlebars
+msgid "<kbd>+</kbd>/<kbd>-</kbd> or <kbd>Q</kbd>/<kbd>E</kbd> to zoom"
+msgstr ""
+"<kbd>+</kbd>/<kbd>-</kbd> lub <kbd>Q</kbd>/<kbd>E</kbd> do powiększania"
+
+#: /views/index.handlebars
+msgid "lookups"
+msgstr "wyszukiwanie"
+
+#: /views/index.handlebars
+msgid "<kbd>Shift</kbd> + Click/Hold touch to lookup pixel"
+msgstr "<kbd>Shift</kbd> + Kliknij/Przytrzymaj dotyk aby sprawdzić piksel"
+
+#: /views/index.handlebars
+msgid "overlays;alignment;grid hidden;grid shown;hide grid;show grid"
+msgstr ""
+"nakładki;wyrównanie;siatka ukryta;siatka widoczna;ukryj siatkę;pokaż siatkę"
+
+#: /views/index.handlebars
+msgid "<kbd>G</kbd> to toggle grid"
+msgstr "<kbd>G</kbd> aby przełączyć siatkę"
+
+#: /views/index.handlebars
+msgid ""
+"close;information shown;information hidden;info shown;info hidden;hide "
+"information;show information"
+msgstr ""
+"zamknij;informacje widoczne;informacje ukryte;info widoczne;info "
+"ukryte;ukryj informacje;pokaż informacje"
+
+#: /views/index.handlebars
+msgid "<kbd>I</kbd> to open info"
+msgstr "<kbd>I</kbd> aby otworzyć informacje"
+
+#: /views/index.handlebars
+msgid "close;settings hidden;settings shown;hide settings;show settings"
+msgstr ""
+"zamknij;ustawienia ukryte;ustawienia widoczne;ukryj ustawienia;pokaż "
+"ustawienia"
+
+#: /views/index.handlebars
+msgid "<kbd>T</kbd> to open settings"
+msgstr "<kbd>T</kbd> aby otworzyć ustawienia"
+
+#: /views/index.handlebars
+msgid "close;chat hidden;chat shown;hide chat;show chat"
+msgstr "zamknij;czat ukryty;czat widoczny;ukryj czat;pokaż czat"
+
+#: /views/index.handlebars
+msgid "<kbd>B</kbd> to open chat"
+msgstr "<kbd>B</kbd> aby otworzyć czat"
+
+#: /views/index.handlebars
+msgid "canvas locked;move;moving;zoom;zooming"
+msgstr "płótno zablokowane;poruszanie;przesuwanie;powiększanie;zoom"
+
+#: /views/index.handlebars
+msgid "<kbd>L</kbd> to toggle locking panning of the canvas"
+msgstr "<kbd>L</kbd> aby zablokować ruch płótna"
+
+#: /views/index.handlebars
+msgid "take screenshot;image;download;picture;canvas"
+msgstr "zrób zrzut ekranu;obraz;pobierz;obraz;płótno"
+
+#: /views/index.handlebars
+msgid "<kbd>P</kbd> to take a snapshot"
+msgstr "<kbd>P</kbd> aby zachować"
+
+#: /views/index.handlebars
+msgid ""
+"overlays;user activity;pixels placed pixels;heatmap hidden;heatmap "
+"shown;hide heatmap;show heatmap"
+msgstr ""
+"nakładki;aktywność użytkownika;pixele położone pixele;mapa aktywności "
+"ukryta;mapa aktywności widoczna;pokaż mape aktywności;schowaj mape aktywności"
+
+#: /views/index.handlebars
+msgid "<kbd>H</kbd> to toggle heatmap"
+msgstr "<kbd>H</kbd> aby uruchomić mapę aktywności"
+
+#: /views/index.handlebars
+msgid ""
+"overlays;user activity;pixels unplaced pixels;virginmap hidden;virginmap "
+"shown;hide virginmap;show virginmap"
+msgstr ""
+"nakładki;aktywność użytkownika;kolboracje pixele nie położone pixele;mapa "
+"niewykorzystywana ukryta;mapa nietkniętych pikseli widoczna;pokaż mapę "
+"nietkniętych pikseli;schowaj mape niewykorzystywaną"
+
+#: /views/index.handlebars
+msgid "<kbd>X</kbd> to toggle virginmap"
+msgstr "<kbd>X</kbd> aby uruchomić mapę nietkniętych pikseli"
+
+#: /views/index.handlebars
+msgid "overlays;user activity;pixels placed pixels;wipe;clean;"
+msgstr "nakładki;aktywność użytkownika;pixele położone pixele;wyczyść;usuń;"
+
+#: /views/index.handlebars
+msgid "<kbd>O</kbd> to clear heatmap"
+msgstr "<kbd>O</kbd> aby wyczyścić mapę aktywności"
+
+#: /views/index.handlebars
+msgid "overlays;user activity;pixels unplaced pixels;wipe;clean;"
+msgstr ""
+"nakładki;aktywność użytkowników;pixele nie położone pixele;wyczyść;usuń;"
+
+#: /views/index.handlebars
+msgid "<kbd>U</kbd> to clear virginmap"
+msgstr "<kbd>U</kbd> aby wyczyścić mapę nietkniętych piksel"
+
+#: /views/index.handlebars
+msgid "next color;previous color"
+msgstr "następny kolor;poprzedni kolor"
+
+#: /views/index.handlebars
+msgid "<kbd>J</kbd>/<kbd>K</kbd> to cycle through palette colors"
+msgstr "<kbd>J</kbd>/<kbd>K</kbd> do przełączania kolorów palety"
+
+#: /views/index.handlebars
+msgid "current coordinates;coords"
+msgstr "bieżące współrzędne;współrzędne"
+
+#: /views/index.handlebars
+msgid "<kbd>C</kbd> to copy link of moused-over coordinates"
+msgstr "<kbd>C</kbd> aby skopiować koordynaty kursora"
+
+#: /views/index.handlebars
+msgid "cancel selection"
+msgstr "anuluj wybór"
+
+#: /views/index.handlebars
+msgid "<kbd>ESC</kbd> to deselect current pixel"
+msgstr "<kbd>ESC</kbd> aby odznaczyć akrualny piksel"
+
+#: /views/index.handlebars
+msgid "recenter;jump;center on template;guides;focus"
+msgstr "wycentruj;skocz do;wycentruj szablon;przewodnik;skoncentruj"
+
+#: /views/index.handlebars
+msgid "<kbd>R</kbd> to center the board on the current template"
+msgstr "<kbd>R</kbd> aby wyśrodkować na aktualnym szablonie"
+
+#: /views/index.handlebars
+msgid "templates;guides"
+msgstr "szablony;przewodniki"
+
+#: /views/index.handlebars
+msgid "Template"
+msgstr "Szablon"
+
+#: /views/index.handlebars
+msgid "transparency"
+msgstr "przezroczystość"
+
+#: /views/index.handlebars
+msgid "<kbd>Page Up</kbd> to increase opacity"
+msgstr "<kbd>Page Up</kbd> aby zwiększyć krycie"
+
+#: /views/index.handlebars
+msgid "<kbd>Page Down</kbd> to decrease opacity"
+msgstr "<kbd>Page Up</kbd> aby zmniejszyć krycie"
+
+#: /views/index.handlebars
+msgid "hidden;shown;hide;show"
+msgstr "ukryty;widoczny;ukryj;pokaż"
+
+#: /views/index.handlebars
+msgid "<kbd>V</kbd> to toggle visibility"
+msgstr "<kbd>V</kbd> aby przełączyć widoczność"
+
+#: /views/index.handlebars
+msgid ""
+"Note: These values are based on QWERTY keyboards. For other layouts, use the "
+"keys corresponding to the same position on a QWERTY keyboard."
+msgstr ""
+"Notka: Wartości te są oparte na klawiaturach QWERTY. W przypadku innych "
+"układów należy użyć klawiszy odpowiadających tej samej pozycji na "
+"klawiaturze QWERTY."
+
+#: /views/index.handlebars
+msgid "templates;overlays;guides"
+msgstr "szablony;nakładki;przewodniki"
+
+#: /views/index.handlebars
+msgid "templates;overlays;image;pixel art"
+msgstr "szablony;nakładki;obraz;pixel art"
+
+#: /views/index.handlebars
+msgid ""
+"template enabled;template disabled;show template;hide template;template "
+"shown;template hidden"
+msgstr ""
+"szablon włącz;szablon wyłącz;pokaż szablon;ukryj szablon;widoczny "
+"szablon;ukryty szablon"
+
+#: /views/index.handlebars
+msgid "Use template"
+msgstr "Użyj szablonu"
+
+#: /views/index.handlebars
+msgid ""
+"Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template "
+"around"
+msgstr ""
+"Przytrzymaj <kbd>Ctrl</kbd> (albo<kbd>Option</kbd> na mac'u) by przesuwać "
+"szablon po płótnie"
+
+#: /views/index.handlebars
+msgid "template title;template name;tab name;tab title;title="
+msgstr "tytuł szablonu;nazwa szablonu;nazwa tabeli;tytuł tabeli;tytuł="
+
+#: /views/index.handlebars
+msgid "Title:"
+msgstr "Tytuł:"
+
+#: /views/index.handlebars
+msgid "template location source;template source URL;template URL;template="
+msgstr ""
+"miejsce lokalizacji szablonu;URL lokalizacji szablonu;URL szablonu;szablon="
+
+#: /views/index.handlebars
+msgid "URL:"
+msgstr "URL:"
+
+#: /views/index.handlebars
+msgid ""
+"template position;template x;template y;template location; template "
+"vertical; template horizontal;ox=;oy="
+msgstr ""
+"pozycja szablonu;x szablonu;y szablonu,lokalizacja szablonu;pion "
+"szablonu;poziom szablonu;ox=;oy="
+
+#: /views/index.handlebars
+msgid "Horizontal position:"
+msgstr "Pozycja w poziomie:"
+
+#: /views/index.handlebars
+msgid "Vertical position:"
+msgstr "Pozycja w pionie:"
+
+#: /views/index.handlebars
+msgid "template width;tw="
+msgstr "szerokość szablonu;ss="
+
+#: /views/index.handlebars
+msgid "Width:"
+msgstr "Szerokość:"
+
+#: /views/index.handlebars
+msgid "Reset"
+msgstr "Reset"
+
+#: /views/index.handlebars
+msgid "template style;custom template"
+msgstr "styl szablonu;niestandardowy szablon"
+
+#: /views/index.handlebars
+msgid "Style:"
+msgstr "styl:"
+
+#: /views/index.handlebars
+msgid "Use Source Style"
+msgstr "Użyj stylu źródłowego"
+
+#: /views/index.handlebars
+msgid "1-to-1"
+msgstr "1 do 1"
+
+#: /views/index.handlebars
+msgid "1-to-1 (keep incorrect colors)"
+msgstr "1 do 1 (zachowaj niezgodne kolory)"
+
+#: /views/index.handlebars
+msgid "Dotted (Small, 1:2)"
+msgstr "Punktowy (mały, 1:2)"
+
+#: /views/index.handlebars
+msgid "Dotted (Big, 2:2)"
+msgstr "Punktowy (Duży, 2:2)"
+
+#: /views/index.handlebars
+msgid "Symbols"
+msgstr "Symbole"
+
+#: /views/index.handlebars
+msgid "Numbers"
+msgstr "Liczby"
+
+#: /views/index.handlebars
+msgid "Custom…"
+msgstr "Personalizowany..."
+
+#: /views/index.handlebars
+msgid ""
+"template style source;template style URL;custom style URL;custom template"
+msgstr ""
+"Styl źródłowy szablonu;URL stylu szablonu;URL niestandarowego "
+"stylu;niestandarowy szablon"
+
+#: /views/index.handlebars
+msgid "Custom style URL:"
+msgstr "URL niestandarowego stylu:"
+
+#: /views/index.handlebars
+msgid "template conversion;template palette conversion;convert to palette"
+msgstr "konwersja szablonu;paleta konwersji szablonu;konwersuj do palety"
+
+#: /views/index.handlebars
+msgid "Color Conversion Mode:"
+msgstr "Tryb konwersji kolorów:"
+
+#: /views/index.handlebars
+msgid "Unconverted"
+msgstr "Cofnij Konwertowanie"
+
+#: /views/index.handlebars
+msgid "Nearest Custom"
+msgstr "Najbliższy "
+
+#: /views/index.handlebars
+msgid "template transparency;template opacity;oo="
+msgstr "Przeźroczystość szablonu;Widoczność szablonu;wo="
+
+#: /views/index.handlebars
+msgid "Opacity:"
+msgstr "Widoczność:"
+
+#: /views/index.handlebars
+msgid "ui;interface"
+msgstr "ui;interface"
+
+#: /views/index.handlebars
+msgid "UI Settings"
+msgstr "Ustawienia UI"
+
+#: /views/index.handlebars
+msgid "language override;text"
+msgstr "nadpisanie języka; tekst"
+
+#: /views/index.handlebars
+msgid "Language override:"
+msgstr "Nadpisanie języka:"
+
+#: /views/index.handlebars
+msgid "Use Browser Language"
+msgstr "Użyj języka przeglądarki"
+
+#: /views/index.handlebars
+msgid "English"
+msgstr "Angielski"
+
+#: /views/index.handlebars
+msgid "Bulgarian"
+msgstr "Bułgarski"
+
+#: /views/index.handlebars
+msgid "French"
+msgstr "Francuski"
+
+#: /views/index.handlebars
+msgid "German"
+msgstr "Niemiecki"
+
+#: /views/index.handlebars
+msgid "Russian"
+msgstr "Rosyjski"
+
+#: /views/index.handlebars
+msgid "Swedish"
+msgstr "Szwedzki"
+
+#: /views/index.handlebars
+msgid "Finnish"
+msgstr "Fiński"
+
+#: /views/index.handlebars
+msgid "Toki Pona"
+msgstr "Toki Pona"
+
+#: /views/index.handlebars
+msgid "themes;look;stylesheets;visuals"
+msgstr "motyw;wygląd;arkusz;wizualizacja"
+
+#: /views/index.handlebars
+msgid "Theme:"
+msgstr "Motyw:"
+
+#: /views/index.handlebars
+msgid "Default"
+msgstr "Domyślny"
+
+#: /views/index.handlebars
+msgid ""
+"hide reticule;hide reticle;reticule shown reticle shown;reticule "
+"hidden;reticle hidden"
+msgstr ""
+"schowaj kratki;showaj kratki;pokaż kratki pokaż kratki;kratki "
+"schowane;kratki showane"
+
+#: /views/index.handlebars
+msgid "Show reticule"
+msgstr "Pokaż kratki"
+
+#: /views/index.handlebars
+msgid "hide cursor;cursor shown;cursor hidden"
+msgstr "ukryj kursor;kursos widoczny;kursor ukryty"
+
+#: /views/index.handlebars
+msgid "Show cursor"
+msgstr "Pokaż kursor"
+
+#: /views/index.handlebars
+msgid "darkness filter"
+msgstr "Filtr ciemności"
+
+#: /views/index.handlebars
+msgid "Enable color brightness"
+msgstr "Dopuść jasność kolorów"
+
+#: /views/index.handlebars
+msgid "Warning: Known to cause fuzziness in Chrome on some Mac/Linux installs"
+msgstr ""
+"Ostrzeżenie: Wiadomo, że powoduje problemy w przeglądarce Chrome na "
+"niektórych komputerach Mac/Linux"
+
+#: /views/index.handlebars
+msgid "Color brightness:"
+msgstr "Jasność kolorów:"
+
+#: /views/index.handlebars
+msgid "keep current selected;keep curent color;place"
+msgstr "zatrzymaj aktualnie zaznaczone;zatrzymaj aktualny kolor;postaw"
+
+#: /views/index.handlebars
+msgid "Deselect color after placing"
+msgstr "Odznacz kolor po ułożeniu pixela"
+
+#: /views/index.handlebars
+msgid "mousewheel;palette scrolling"
+msgstr "przycisk scroll'a;scroll'owanie palety kolorów"
+
+#: /views/index.handlebars
+msgid "Enable scrolling on the palette to switch colors"
+msgstr "Dopuść scroll'owanie palety kolorów w celu przełączania kolorów"
+
+#: /views/index.handlebars
+msgid ""
+"reverse scrolling;mousewheel;palette scrolling;enable scrolling on the "
+"palette to switch colors"
+msgstr "scroll'owanie do siebie;przycisk scrolowania;"
+
+#: /views/index.handlebars
+msgid "Invert scroll direction"
+msgstr "Odwróć kierunek scrollowania"
+
+#: /views/index.handlebars
+msgid "indexed colors;palette indicies"
+msgstr "indeks kolorów;wskaźnik palety"
+
+#: /views/index.handlebars
+msgid "Add numbers to palette entries"
+msgstr "Przypisz numery do poszczególnych kolorów"
+
+#: /views/index.handlebars
+msgid "scrollbar;palette scrolling"
+msgstr "pasek przewijania;scroll'owanie palety"
+
+#: /views/index.handlebars
+msgid "Enable thin scrollbar"
+msgstr "Włącz cienki pasek przewijania"
+
+#: /views/index.handlebars
+msgid "scrollbar;palette scrolling;palette stack"
+msgstr "pasek przewijania;scroll'owanie palety;łączenie palet"
+
+#: /views/index.handlebars
+msgid "Enable palette stacking"
+msgstr "Dopuść łączenie kolorów"
+
+#: /views/index.handlebars
+msgid "floating bubble location"
+msgstr "lokalizacja pływającego bąbelka"
+
+#: /views/index.handlebars
+msgid "Bubble position:"
+msgstr "Pozycja bąbelka:"
+
+#: /views/index.handlebars
+msgid "Top left"
+msgstr "Lewy górny"
+
+#: /views/index.handlebars
+msgid "Top right"
+msgstr "Prawy górny"
+
+#: /views/index.handlebars
+msgid "Bottom left"
+msgstr "Lewy dół"
+
+#: /views/index.handlebars
+msgid "Bottom right"
+msgstr "Prawy dół"
+
+#: /views/index.handlebars
+msgid "floating bubble animation"
+msgstr "animacja pływającego dymka"
+
+#: /views/index.handlebars
+msgid "Bubble animation:"
+msgstr "Animacja dymka:"
+
+#: /views/index.handlebars /views/profile.handlebars
+msgid "None"
+msgstr "Brak"
+
+#: /views/index.handlebars
+msgid "Plusone"
+msgstr "Plus jeden"
+
+#: /views/index.handlebars
+msgid "Shake"
+msgstr "Potrząśnięcie"
+
+#: /views/index.handlebars
+msgid "Shake & Plusone"
+msgstr "Potrząśnięcie i plus jeden"
+
+#: /views/index.handlebars
+msgid "Bump"
+msgstr "Podskok"
+
+#: /views/index.handlebars
+msgid "Bump & Plusone"
+msgstr "Podskok i plus jeden"
+
+#: /views/index.handlebars
+msgid "Pulse"
+msgstr "Puls"
+
+#: /views/index.handlebars
+msgid "Pulse & Plusone"
+msgstr "Puls i plus jeden"
+
+#: /views/index.handlebars
+msgid "Pulse & Shake"
+msgstr "Puls i potrząśnięcie"
+
+#: /views/index.handlebars
+msgid "Pulse & Bump"
+msgstr "Puls i podskok"
+
+#: /views/index.handlebars
+msgid "broken;offset workaround"
+msgstr "uszkodzone;obejście przesunięcia"
+
+#: /views/index.handlebars
+msgid "Attempt to fix canvas displacement bug in Chrome 78+"
+msgstr "Próba naprawienia błędu przesunięcia płótna w Chrome 78+"
+
+#: /views/index.handlebars
+msgid "personal account"
+msgstr "Konto personalne"
+
+#: /views/index.handlebars
+msgid "Account Settings"
+msgstr "Ustawienia konta"
+
+#: /views/index.handlebars
+msgid "Visible Connected Accounts"
+msgstr "Widoczne połączone konta"
+
+#: /views/index.handlebars
+msgid "chat;message;ping sound"
+msgstr "czat;wiadomość;dźwięk pingu"
+
+#: /views/index.handlebars
+msgid "Chat Settings"
+msgstr "Ustawienia czatu"
+
+#: /views/index.handlebars
+msgid "username;color;colour"
+msgstr "nazwa użytkownika;kolor;kolor"
+
+#: /views/index.handlebars
+msgid "Username Color:"
+msgstr "Kolor nazwy użytkownika:"
+
+#: /views/index.handlebars
+msgid "chat message;chat ui"
+msgstr "wiadomość czatu;ui czatu"
+
+#: /views/index.handlebars
+msgid "Interface"
+msgstr "Interface"
+
+#: /views/index.handlebars
+msgid "enable;disable"
+msgstr "włącz;wyłącz"
+
+#: /views/index.handlebars
+msgid "Enable chat"
+msgstr "Włącz czat"
+
+#: /views/index.handlebars
+msgid "Page must be reloaded after changing"
+msgstr "Strona musi zostać przeładowana po zmianie"
+
+#: /views/index.handlebars
+msgid "chat size;chat font"
+msgstr "rozmiar czatu;czcionka czatu"
+
+#: /views/index.handlebars
+msgid "Font Size:"
+msgstr "Rozmiar czcionki:"
+
+#: /views/index.handlebars
+msgid "time;timestamps"
+msgstr "czas;znacznik czasowy"
+
+#: /views/index.handlebars
+msgid "24 Hour Timestamps"
+msgstr "24-godzinny znacznik czasowy"
+
+#: /views/index.handlebars
+msgid "badges;pixel count;pixels placed"
+msgstr "odznaki;liczba pikseli;umieszczono pikseli"
+
+#: /views/index.handlebars
+msgid "Show pixel-placed badges"
+msgstr "Pokaż odznaki umieszczone w pikselach"
+
+#: /views/index.handlebars
+msgid "badges;factions"
+msgstr "odznaki;frakcje"
+
+#: /views/index.handlebars
+msgid "Show faction tags"
+msgstr "Pokaż tagi frakcji"
+
+#: /views/index.handlebars
+msgid "template urls;template links;template name"
+msgstr "adresy URL szablonów; linki szablonów; nazwa szablonu"
+
+#: /views/index.handlebars
+msgid "Replace template titles with URLs in chat where applicable"
+msgstr "W razie potrzeby zastąp tytuły szablonów adresami URL w czacie"
+
+#: /views/index.handlebars
+msgid "chat orientation;chat position"
+msgstr "orientacja czatu;pozycja czatu"
+
+#: /views/index.handlebars
+msgid "Enable horizontal chat"
+msgstr "Włącz czat poziomy"
+
+#: /views/index.handlebars
+msgid "banner;animation"
+msgstr "banner;animacja"
+
+#: /views/index.handlebars
+msgid "Enable the rotating banner under chat"
+msgstr "Włącz obrotowy baner pod czatem"
+
+#: /views/index.handlebars
+msgid "max;messages;truncate"
+msgstr "max;wiadomość;długość"
+
+#: /views/index.handlebars
+msgid "Maximum amount of chat messages:"
+msgstr "Maksymalna ilość wiadomości na czacie:"
+
+#: /views/index.handlebars
+msgid "link;url;behaviour"
+msgstr "link;url;zachowanie"
+
+#: /views/index.handlebars
+msgid "Default internal link action click:"
+msgstr "Domyślna akcja kliknięcia linku wewnętrznego:"
+
+#: /views/index.handlebars
+msgid "link;url;behaviour;external;bypass;skip"
+msgstr "link;url;zachowanie;zewnętrzne;obejście;pomiń"
+
+#: /views/index.handlebars
+msgid "Skip external link popup"
+msgstr "Pomiń linki zewnętrzne"
+
+#: /views/index.handlebars
+msgid "Note: Has no effect if external link popups are disabled by the server."
+msgstr ""
+"Notka: Nie ma wpływu, jeśli wyskakujące okienka linków zewnętrznych są "
+"wyłączone przez serwer."
+
+#: /views/index.handlebars
+msgid "chat icon;chat notifications;chat ping"
+msgstr "ikona czatu;powiadomienia czatu;ping czatu"
+
+#: /views/index.handlebars
+msgid "Chat icon badge mode:"
+msgstr "Tryb odznaki ikony czatu:"
+
+#: /views/index.handlebars
+msgid "Show on unread ping"
+msgstr "Pokaż nie przeczytane pingi"
+
+#: /views/index.handlebars
+msgid "Show on unread message"
+msgstr "Pokaż nie przeczytane wiadomości"
+
+#: /views/index.handlebars
+msgid "Never show"
+msgstr "Nigdy nie pokazuj"
+
+#: /views/index.handlebars
+msgid "chat icon;chat notifications;chat message"
+msgstr "ikona czatu;powiadomienia czatu;wiadomość czatu"
+
+#: /views/index.handlebars
+msgid "Chat icon highlight mode:"
+msgstr "Tryb wyróżnienia ikony czatu:"
+
+#: /views/index.handlebars
+msgid "ignored;ignores;unignore;blocked;blocking;unblock"
+msgstr ""
+"zignorowano;ignoruje;przestań ignorować;zablokowano;blokowanie;odblokowano"
+
+#: /views/index.handlebars
+msgid "Ignores"
+msgstr "Ignoruje"
+
+#: /views/index.handlebars
+msgid "unignore;unblock"
+msgstr "przestań ingnorować;odblokuj"
+
+#: /views/index.handlebars
+msgid "Unignore"
+msgstr "Przestań ignorować"
+
+#: /views/index.handlebars
+msgid "overlays;virginmap;heatmap;grid"
+msgstr "nakładki;mapa nietkniętych pikseli;mapa aktywności;siatka"
+
+#: /views/index.handlebars
+msgid "Overlay Settings"
+msgstr "Ustawienia nakładki"
+
+#: /views/index.handlebars
+msgid "heatmap;heatmap opacity;clear heatmap"
+msgstr "mapa aktywności;vidoczność mapy aktywności;wyczyść mapę aktywności"
+
+#: /views/index.handlebars
+msgid "Heatmap"
+msgstr "Mapa aktywności"
+
+#: /views/index.handlebars
+msgid "Turn on heatmap"
+msgstr "Włącz mapę aktywności"
+
+#: /views/index.handlebars
+msgid "(toggle with <kbd>H</kbd>)"
+msgstr "(przełączanie za pomocą <kbd>H</kbd>)"
+
+#: /views/index.handlebars
+msgid "overlays;activity;pixels placed pixels;wipe;clean"
+msgstr "makładki;aktywność;kolaboracje"
+
+#: /views/index.handlebars
+msgid "Clear heatmap"
+msgstr "Wyczyść mapę aktywności"
+
+#: /views/index.handlebars
+msgid "(hotkey: <kbd>O</kbd>)"
+msgstr "(skrót klawiszowy: <kbd>O</kbd>)"
+
+#: /views/index.handlebars
+msgid "overlays;user activity;pixels placed pixels;transparency"
+msgstr ""
+"nakładki;aktywność użytkownika;piksele umieszczone piksele;przezroczystość"
+
+#: /views/index.handlebars
+msgid "Heatmap background opacity:"
+msgstr "Krycie tła mapy aktywności:"
+
+#: /views/index.handlebars
+msgid "virginmap;virginmap opacity;clear virginmap"
+msgstr "mapa nieużywana;widoczność mapy nieużuwanej;wyczyść mapę nieużywaną"
+
+#: /views/index.handlebars
+msgid "Virginmap"
+msgstr "Mapa nietkniętych pikseli"
+
+#: /views/index.handlebars
+msgid "Turn on virginmap"
+msgstr "Włącz mapę nietkniętych pikseli"
+
+#: /views/index.handlebars
+msgid "(toggle with <kbd>X</kbd>)"
+msgstr "(przełączanie za pomocą <kbd>X</kbd>)"
+
+#: /views/index.handlebars
+msgid "overlays;user activity;pixels unplaced pixels;transparency"
+msgstr ""
+"nakładki;aktywność użytkownika;piksele nieumieszczone piksele;przezroczystość"
+
+#: /views/index.handlebars
+msgid "Virginmap background opacity:"
+msgstr "Krycie tła mapy nieużywanej:"
+
+#: /views/index.handlebars
+msgid "overlays;activity;pixels unplaced pixels;wipe;clean"
+msgstr ""
+"nakładki;aktywność;piksele nieumieszczone piksele;wycieranie;czyszczenie"
+
+#: /views/index.handlebars
+msgid "Clear virginmap"
+msgstr "Wyczyść mapę nietkniętych pikseli"
+
+#: /views/index.handlebars
+msgid "(hotkey: <kbd>U</kbd>)"
+msgstr "(skrót klawiszowy: <kbd>U</kbd>)"
+
+#: /views/index.handlebars
+msgid "Layer template underneath heatmap"
+msgstr "Szablon warstwy pod mapą cieplną"
+
+#: /views/index.handlebars
+msgid "grid;toggle grid"
+msgstr "siatka;przełącz siatkę"
+
+#: /views/index.handlebars
+msgid "Grid"
+msgstr "Siatka"
+
+#: /views/index.handlebars
+msgid "Turn on grid"
+msgstr "Włączyć siatkę"
+
+#: /views/index.handlebars
+msgid "(toggle with <kbd>G</kbd>)"
+msgstr "(przełączanie za pomocą <kbd>G</kbd>)"
+
+#: /views/index.handlebars
+msgid "controls;zooming;panning;movement"
+msgstr "elementy sterujące;powiększanie;przesuwanie;ruch"
+
+#: /views/index.handlebars
+msgid "Control Settings"
+msgstr "Ustawienia sterowania"
+
+#: /views/index.handlebars
+msgid "zooming;scrolling;scale;scaling"
+msgstr "przybliżanie;scroll'owanie;skala;skalowanie"
+
+#: /views/index.handlebars
+msgid "Zooming"
+msgstr "Przybliżanie"
+
+#: /views/index.handlebars
+msgid "scrolling sensitivity;zooming sensitivity;mousewheel sensitivity"
+msgstr "czułość scroll'owania;czułość przybliżania;czułość scroll'a"
+
+#: /views/index.handlebars
+msgid "Zoom sensitivity:"
+msgstr "Czułość zoomu:"
+
+#: /views/index.handlebars
+msgid ""
+"zooming limit;scrolling limit;mousewheel;zooming minimum;zooming maximum"
+msgstr ""
+"limit przybliżenia;limit scrollowania;scroll;minimalne "
+"przybliżenie;maksymalne przybliżenie"
+
+#: /views/index.handlebars
+msgid "Minimum scale:"
+msgstr "Mininalna skala:"
+
+#: /views/index.handlebars
+msgid "Maximum scale:"
+msgstr "Maksymalna skala:"
+
+#: /views/index.handlebars
+msgid "rounding;zooming;scrolling;mousewheel;integer;decimal"
+msgstr ""
+"zaokrąglanie;powiększanie;przewijanie;kółko myszy;liczba całkowita;liczba "
+"dziesiętna"
+
+#: /views/index.handlebars
+msgid "Round zoom values to nearest whole number"
+msgstr "Zaokrąglanie wartości powiększenia do najbliższej liczby całkowitej"
+
+#: /views/index.handlebars
+msgid "controls;miscellaneous"
+msgstr "elementy sterujące;różne"
+
+#: /views/index.handlebars
+msgid "Lock the canvas (disallow canvas drag/zoom with mouse/fingers)"
+msgstr ""
+"Zablokuj płótno (zabroń przeciągania/powiększania płótna za pomocą myszy/"
+"palców)"
+
+#: /views/index.handlebars
+msgid "MMB picker;mouse picker;selection;palette picker"
+msgstr "selektor MMB; selektor myszy; wybór; selektor palety"
+
+#: /views/index.handlebars
+msgid "Enable middle mouse button selecting color from board"
+msgstr "Włącz środkowy przycisk myszy wybierając kolor z planszy"
+
+#: /views/index.handlebars
+msgid "right click action"
+msgstr "działanie po kliknięciu prawym przyciskiem myszy"
+
+#: /views/index.handlebars
+msgid "Right-click action:"
+msgstr "Akcja prawego przycisku myszy:"
+
+#: /views/index.handlebars
+msgid "Nothing"
+msgstr "Nic"
+
+#: /views/index.handlebars
+msgid "Clear color"
+msgstr "Wyczyść kolor"
+
+#: /views/index.handlebars
+msgid "Copy color"
+msgstr "Skopiuj kolor"
+
+#: /views/index.handlebars
+msgid "Lookup"
+msgstr "Spójrz w górę"
+
+#: /views/index.handlebars
+msgid "Clear color + Lookup"
+msgstr "Wyczyść kolor + wyszukiwanie"
+
+#: /views/index.handlebars
+msgid "snapshots;screenshot;download;picture;canvas"
+msgstr "migawki;zrzut ekranu;pobierz;obraz;płótno"
+
+#: /views/index.handlebars
+msgid "Snapshot Settings"
+msgstr "Ustawienia Migawki"
+
+#: /views/index.handlebars
+msgid "screenshot;snapshot;download;board;canvas"
+msgstr "zrzut ekranu;migawka;pobierz;tablica;płótno"
+
+#: /views/index.handlebars
+msgid "take screenshot;image;download format;picture;canvas;board"
+msgstr "zrób zrzut ekranu;obraz;format pobierania;obrazek;płótno;tablica"
+
+#: /views/index.handlebars
+msgid "Snapshot image format:"
+msgstr "Format obrazu migawki:"
+
+#: /views/index.handlebars
+msgid "PNG"
+msgstr "PNG"
+
+#: /views/index.handlebars
+msgid "JPEG"
+msgstr "JPEG"
+
+#: /views/index.handlebars
+msgid "WEBP (Chrome only)"
+msgstr "WEBP (tylko Chrome)"
+
+#: /views/index.handlebars
+msgid "sound;notification;alert;notify;ping"
+msgstr "dźwięk;powiadomienie;alert;powiadomienie;ping"
+
+#: /views/index.handlebars
+msgid "Sound and Notification Settings"
+msgstr "Ustawienia dźwięku i powiadomień"
+
+#: /views/index.handlebars
+msgid "audio;mute;noise;volume"
+msgstr "audio;wyciszenie;hałas;głośność"
+
+#: /views/index.handlebars
+msgid "Enable sound"
+msgstr "Włącz dźwięk"
+
+#: /views/index.handlebars
+msgid "notifs;notify;pixel notification"
+msgstr "powiadamia;powiadomienie;powiadomienie pikselowe"
+
+#: /views/index.handlebars
+msgid "Enable pixel available notification"
+msgstr "Włącz powiadomienie o dostępności piksela"
+
+#: /views/index.handlebars
+msgid "notification;pixel ready;alert"
+msgstr "powiadomienie;pixel gotów;alert"
+
+#: /views/index.handlebars
+msgid "Pixel Ready Notification"
+msgstr "Powiadomienie o gotowości piksela"
+
+#: /views/index.handlebars
+msgid ""
+"alert source;notify url;notify source;notification url;notification source"
+msgstr ""
+"źródło alertu;url powiadomienia;źródło powiadomienia;url powiadomień;źródło "
+"powiadomień"
+
+#: /views/index.handlebars
+msgid "Alert URL:"
+msgstr "URL alertu:"
+
+#: /views/index.handlebars
+msgid "Update"
+msgstr "Aktualizacja"
+
+#: /views/index.handlebars
+msgid "Test"
+msgstr "Test"
+
+#: /views/index.handlebars
+msgid "sound level;audio level;mute audio;mute sound"
+msgstr "poziom dźwięku;poziom dźwięku;wycisz dźwięk;wycisz dźwięk"
+
+#: /views/index.handlebars
+msgid "Volume:"
+msgstr "Głośność:"
+
+#: /views/index.handlebars
+msgid ""
+"alert forewarning;alert delay; notification delay; notification forewarning"
+msgstr ""
+"ostrzeżenie o alercie; opóźnienie alertu; opóźnienie powiadomienia; "
+"ostrzeżenie o powiadomieniu"
+
+#: /views/index.handlebars
+msgid "Delay (seconds):"
+msgstr "Opóźnienie (sekundy):"
+
+#: /views/index.handlebars
+msgid "chat mentions;chat pings;chat sound"
+msgstr "wzmianki na czacie; pingi czatu; dźwięk czatu"
+
+#: /views/index.handlebars
+msgid "Chat Pings"
+msgstr "Pingi czatu"
+
+#: /views/index.handlebars
+msgid "Enable pings"
+msgstr "Włącz pingi"
+
+#: /views/index.handlebars
+msgid "mention sound"
+msgstr "Dźwięk wspomnienia"
+
+#: /views/index.handlebars
+msgid "Play sound on ping:"
+msgstr "Odtwórz dźwięk przy pingowaniu:"
+
+#: /views/index.handlebars /public/include/chat.js
+msgid "Off"
+msgstr "Wyłączony"
+
+#: /views/index.handlebars
+msgid "Only when necessary"
+msgstr "Tylko w razie potrzeby"
+
+#: /views/index.handlebars
+msgid "Always"
+msgstr "Zawsze"
+
+#: /views/index.handlebars
+msgid "mention sound volume"
+msgstr "Głośność dźwięku przy wspomnieniu"
+
+#: /views/index.handlebars
+msgid "Ping sound volume:"
+msgstr "Głośność dzwięku pinga:"
+
+#: /views/index.handlebars
+msgid "Help"
+msgstr "Pomoc"
+
+#: /views/index.handlebars
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+#: /views/partials/faq.handlebars
+msgid "FAQ"
+msgstr "FAQ"
+
+#: /views/partials/faq.handlebars
+msgid "Why is the cooldown as long as it is?"
+msgstr "Dlaczego odnowienie jest takie długie?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"The time it takes to get a pixel is dynamic, and changes based on how many "
+"people are online. The cooldown time is longer when more users are online."
+msgstr ""
+"Czas potrzebny na odzyskanie piksela jest dynamiczny i zmienia się w "
+"zależności od liczby osób online. Czas odnowienia jest dłuższy, gdy więcej "
+"użytkowników jest online."
+
+#: /views/partials/faq.handlebars
+msgid "Why does it say 0/6 pixels?"
+msgstr "Dlaczego jest napisane 0/6 pikseli?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"This means that you are waiting for your next pixel. When you place a pixel, "
+"there is a cooldown for when you can place the next one. Over time, you can "
+"gain up to 6 \"stacked\" pixels to place at once."
+msgstr ""
+"Oznacza to, że czekasz na następny piksel. Po umieszczeniu piksela następuje "
+"czas odnowienia, po którym można umieścić następny. Z czasem można uzyskać "
+"do 6 \"skumulowanych\" pikseli do umieszczenia jednocześnie."
+
+#: /views/partials/faq.handlebars
+msgid "Why does it take so long to \"stack\" pixels?"
+msgstr "Dlaczego \"kumulowanie\" pikseli trwa tak długo?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"This is by design. It is better to place a pixel as soon as you get one. "
+"Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It "
+"takes around 20-30 minutes to get a full 6/6 pixels, but it only takes "
+"around 3 minutes to place 6 pixels if you place them as soon as possible."
+msgstr ""
+"Tak ma być. Najlepiej stawiać piksel od razu, gdy się pojawi. "
+"\"Kumulowanie\" pikseli ma tylko trochę pomóc po krótkiej przerwie. Zebranie "
+"pełnych 6/6 pikseli trwa około 20-30 minut, a postawienie 6 pikseli na "
+"bieżąco, każdego zaraz po odnowieniu, zajmuje tylko około 3 minut."
+
+#: /views/partials/faq.handlebars
+msgid "How do I appeal a ban?"
+msgstr "Jak odwołać się od bana?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Contact us on <a href=\"https://pxls.space/discord\" "
+"target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://"
+"pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the "
+"rules in the site's info panel."
+msgstr ""
+"Skontaktuj się z nami na <a href=\"https://discord.gg/HYdYnGqfgd\" "
+"target=\"_blank\">Discord</a> lub wyślij odwołanie na naszym <a "
+"href=\"https://twitter.com/plvtuberpl\" target=\"_blank\">X'sie</a> po "
+"przeczytaniu zasad w panelu informacyjnym witryny."
+
+#: /views/partials/faq.handlebars
+msgid "How do I make a template?"
+msgstr "Jak utworzyć szablon?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"A template is an image link that is posted in the template textbox in the "
+"settings panel so you can place over it on the canvas. You may use a regular "
+"image link to your pixel art, but many people use 3rd party tools like <a "
+"href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn "
+"pixel art into a fancier link. If you need to make pixel art yourself, you "
+"can use <a href=\"https://www.piskelapp.com/p/create\" "
+"target=\"_blank\">Piskel</a> to create art to put into Clueless."
+msgstr ""
+
+#: /views/partials/faq.handlebars
+msgid "How do I move a template?"
+msgstr "Jak przesunąć szablon?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to "
+"move it around. On mobile, you can tap and hold where you want to move the "
+"template and click \"Move Template Here\" in the pop-up."
+msgstr ""
+"Przytrzymaj klawisz <kbd>CTRL</kbd> (lub <kbd>OPTION</kbd> na macOS), a "
+"następnie kliknij i przeciągnij, aby ją przesunąć. Na urządzeniach mobilnych "
+"możesz dotknąć i przytrzymać miejsce, w którym chcesz przenieść szablon, a "
+"następnie kliknąć \"Przenieś szablon tutaj\" w wyskakującym okienku."
+
+#: /views/partials/faq.handlebars
+msgid "Does the canvas reset? When?"
+msgstr "Czy płótno jest resetowane? Kiedy?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Yes. The canvas resets when it is completely full. A reset date is not "
+"usually decided until the canvas is full, but the average canvas life-span "
+"is around 1 month. Updates are posted in our <a href=\"https://pxls.space/"
+"discord\" target=\"_blank\">Discord server</a> when a reset date is set."
+msgstr ""
+"Tak, płótno jest resetowane po całkowitym zapełnieniu. Data resetowania nie "
+"jest zwykle ustalana, dopóki płótno nie zostanie zapełnione, ale średnia "
+"żywotność płótna wynosi około 2 tygodnie."
+
+#: /views/partials/faq.handlebars
+msgid "Where can I see the past canvases?"
+msgstr "Gdzie mogę zobaczyć poprzednie płótna?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"The past canvases are featured on our <a href=\"https://pxls.space/discord\" "
+"target=\"_blank\">Discord server</a>, or the <a href=\"https://"
+"archives.pxls.space\" target=\"_blank\">archives</a>, which records "
+"timelapses and a lot of useful information on each canvas."
+msgstr ""
+
+#: /views/partials/faq.handlebars
+msgid "How do I see who placed a pixel?"
+msgstr "Jak sprawdzić, kto umieścił piksel?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"By shift-clicking (or tap and hold on mobile) a pixel, you can see who "
+"placed a pixel, how many pixels they have placed, and when they placed it."
+msgstr ""
+"Klikając z wciśniętym klawiszem Shift (lub dotykając i przytrzymując na "
+"urządzeniu mobilnym) piksel, można zobaczyć, kto umieścił piksel, ile "
+"pikseli umieścił i kiedy go umieścił."
+
+#: /views/partials/faq.handlebars
+msgid "How do I report someone?"
+msgstr "Jak zgłosić kogoś?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Shift-click (or tap and hold on mobile) on a pixel, and click the Report "
+"button."
+msgstr ""
+"Kliknij piksel z wciśniętym klawiszem Shift (lub dotknij i przytrzymaj na "
+"urządzeniu mobilnym) i kliknij przycisk Zgłoś."
+
+#: /views/partials/faq.handlebars
+msgid "How do I change the color of my name in the chat?"
+msgstr "Jak zmienić kolor mojej nazwy na czacie?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"There is a \"Username Color\" option near the bottom of the settings panel."
+msgstr ""
+"W dolnej części panelu ustawień znajduje się opcja \"Kolor nazwy "
+"użytkownika\"."
+
+#: /views/partials/faq.handlebars
+msgid "What is a \"virginmap\"?"
+msgstr "Co to jest mapa nietkniętych pikseli?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"The virginmap shows which pixels have not yet been placed on (or “virgin” "
+"pixels)."
+msgstr ""
+"Mapa nietkniętych pokazuje piksele, które nie zostały jeszcze umieszczone "
+"(lub piksele których nikt jeszcze nie dotykał)."
+
+#: /views/partials/faq.handlebars
+msgid "How do I report bugs?"
+msgstr "Jak zgłosić błędy?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/"
+"discord\" target=\"_blank\">Discord server</a>. If you have found an "
+"exploit, please message one of the staff members privately (through DMs) or "
+"open a modmail by DMing pxls.mail#8384."
+msgstr ""
+
+#: /views/partials/faq.handlebars
+msgid "How do I get more info or contact staff?"
+msgstr "Jak uzyskać więcej informacji lub skontaktować się z personelem?"
+
+#: /views/partials/faq.handlebars
+msgid ""
+"Check the info panel (the icon on the top left) for more details and links, "
+"or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord "
+"server</a>, where a staff member will gladly respond."
+msgstr ""
+"Sprawdź panel informacyjny (ikona w lewym górnym rogu), aby uzyskać więcej "
+"szczegółów i linków, lub dołącz do naszego <a href=\"https://discord.gg/"
+"HYdYnGqfgd\" target=\"_blank\">serwera Discord</a>, gdzie członek personelu "
+"chętnie odpowie."
+
+#: /views/partials/info.handlebars
+msgid "Welcome!"
+msgstr "Witamy!"
+
+#: /views/partials/info.handlebars
+msgid ""
+"Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas "
+"based on Reddit's <a href=\"https://www.reddit.com/r/place\" "
+"target=\"_blank\">r/place</a> event from 2017 that allows you to create "
+"anything you can imagine, one pixel at a time. Join hundreds of other "
+"players in the Pxls community and create amazing works of art together as a "
+"team, or solo."
+msgstr ""
+"Witamy na pxls.space! Pxls to wieloosobowe płotna oparta na wydarzeniu "
+"Reddit'a <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/"
+"place</a> z 2017 roku, która pozwala tworzyć wszystko, co możesz sobie "
+"wyobrazić, jeden piksel na raz. Dołącz do setek innych graczy w społeczności "
+"Pxls i twórz niesamowite dzieła sztuki razem jako zespół lub solo."
+
+#: /views/partials/info.handlebars
+msgid "The best place to reach staff and fellow community is in the discord!"
+msgstr ""
+"Najlepszym miejscem do kontaktu z personelem i innymi członkami społeczności "
+"jest discord!"
+
+#: /views/partials/info.handlebars
+msgid ""
+"Check out our social media pages, and please take the time to read the rules "
+"below. Have fun creating (or changing) art!"
+msgstr ""
+"Sprawdź nasze strony w mediach społecznościowych i zapoznaj się z poniższymi "
+"zasadami. Miłego tworzenia (lub zmieniania) dzieł sztuki!"
+
+#: /views/partials/info.handlebars
+msgid "Canvas Rules"
+msgstr "Zasady płótna"
+
+#: /views/partials/info.handlebars
+msgid ""
+"We pride ourselves on trying to keep an open canvas for all free from "
+"outside interference on our end, and especially censorship. However, for the "
+"good of the community and on accounts of our own beliefs, please acknowledge "
+"and obey the following guidelines:"
+msgstr ""
+"Jesteśmy dumni z tego, że staramy się zachować otwartą przestrzeń dla "
+"wszystkich, wolną od ingerencji z zewnątrz, a zwłaszcza cenzury. Jednakże, "
+"dla dobra społeczności i ze względu na nasze własne przekonania, prosimy o "
+"przyjęcie do wiadomości i przestrzeganie poniższych wytycznych:"
+
+#: /views/partials/info.handlebars
+msgid ""
+"No hateful imagery or derogatory speech. This includes but is not limited to "
+"words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, "
+"Hammer and Sickle, and any symbols of terrorism."
+msgstr ""
+"Zakaz nienawistnych obrazów lub obraźliwych wypowiedzi. Obejmuje to między "
+"innymi słowa takie jak <i>c**l</i>, <i>n****r</i> itp., a także swastykę, "
+"młot i sierp oraz wszelkie symbole terroryzmu."
+
+#: /views/partials/info.handlebars
+msgid "No NSFW or NSFL content."
+msgstr "Zakaz treści NSFW lub NSFL."
+
+#: /views/partials/info.handlebars
+msgid "No nudity or otherwise sexually explicit content"
+msgstr "Zakaz nagości lub treści o charakterze jednoznacznie seksualnym"
+
+#: /views/partials/info.handlebars
+msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
+msgstr ""
+"Zakaz kobiecych sutków/obnażonych piersi, genitaliów, płynów seksualnych"
+
+#: /views/partials/info.handlebars
+msgid "No sexual imagery/erotica"
+msgstr "Zakaz obrazowania seksualnego/erotyki"
+
+#: /views/partials/info.handlebars
+msgid "No excessive blood or otherwise obscene/shocking content"
+msgstr ""
+"Zakaz nadmiernej ilości krwi lub innych nieprzyzwoitych/szokujących treści."
+
+#: /views/partials/info.handlebars
+msgid ""
+"No more than <b>one</b> account per user, no exceptions. Multiple account "
+"users will be banned from creating art on the canvas."
+msgstr ""
+"Zakaz multikont. Tylko <b>jedno</b> konto na użytkownika, bez wyjątków."
+
+#: /views/partials/info.handlebars
+msgid ""
+"No auto-placement tools of any kind, you must place the pixels manually."
+msgstr ""
+"Zakaz używania jakichkolwiek narzędzi do automatycznego umieszczania "
+"pikseli, piksele należy umieszczać ręcznie."
+
+#: /views/partials/info.handlebars
+msgid ""
+"Do not abuse site functionality, such as reports or lookups. (e.g. automated "
+"reporting/lookups, etc.)"
+msgstr ""
+"Nie nadużywaj funkcji witryny, takich jak zgłoszenia lub wyszukiwania. (np. "
+"automatyczne zgłoszenia/wyszukiwanie itp.)."
+
+#: /views/partials/info.handlebars
+msgid ""
+"Any automated aggregation of data from user lookups is not allowed, and will "
+"result in a ban."
+msgstr ""
+"Jakiekolwiek automatyczne zbieranie danych pochodzących z wyszukiwań "
+"użytkowników jest niedozwolone i będzie skutkować zablokowaniem konta."
+
+#: /views/partials/info.handlebars
+msgid "Staff have final say in any rule disputes"
+msgstr ""
+"Ostatnie słowo w przypadku sporów dotyczących zasad należy do moderacji."
+
+#: /views/partials/info.handlebars
+msgid ""
+"If you feel a moderator has acted inappropriately, please report it to an "
+"administrator."
+msgstr ""
+"Jeśli uważasz, że moderator postąpił niewłaściwie, zgłoś to administratorowi."
+
+#: /views/partials/info.handlebars
+msgid ""
+"If you believe you have been falsely banned you may contact a moderator or "
+"administrator."
+msgstr ""
+"Jeśli uważasz, że zostałeś fałszywie zbanowany, możesz skontaktować się z "
+"moderatorem lub administratorem."
+
+#: /views/partials/info.handlebars
+msgid "Chat Rules"
+msgstr "Zasady czatu"
+
+#: /views/partials/info.handlebars
+msgid ""
+"Keep chat civil. No harassment or homophobic/transphobic/disablist language."
+msgstr "Zachowaj porządek na czacie. Zakaz nękania."
+
+#: /views/partials/info.handlebars
+msgid "No hate speech. This includes emoji/symbols/ASCII art."
+msgstr "Zakaz mowy nienawiści, obejmuje to emoji/symbole/arty ASCII."
+
+#: /views/partials/info.handlebars
+msgid "Normal swearing/etc is allowed"
+msgstr "Zwykłe przekleństwa/etc są dozwolone"
+
+#: /views/partials/info.handlebars
+msgid "No spamming"
+msgstr "Zakaz spamowania"
+
+#: /views/partials/info.handlebars
+msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
+msgstr "Obejmuje to nadmierną ilość grafiki ASCII/emojis/symboli/spacji."
+
+#: /views/partials/info.handlebars
+msgid "No \"copy pasta\"s"
+msgstr "Zakaz \"copy past\""
+
+#: /views/partials/info.handlebars
+msgid ""
+"No links to sites that actively break the canvas or chat rules (e.g. porn "
+"sites)"
+msgstr "Zakaz linków do stron, które aktywnie łamią zasady płótna lub czatu."
+
+#: /views/partials/info.handlebars
+msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
+msgstr "Zakaz symboliki łamiącej zasady płótna lub czatu (np. NSFW ASCII art)"
+
+#: /views/partials/info.handlebars
+msgid "No personal information"
+msgstr "Zakaz danych personalnych"
+
+#: /views/partials/info.handlebars
+msgid "Links"
+msgstr "Linki"
+
+#: /views/partials/info.handlebars
+msgid "Terms of Service"
+msgstr "Warunki świadczenia usług"
+
+#: /views/partials/info.handlebars
+msgid "Privacy Policy"
+msgstr "Polityka prywatności"
+
+#: /views/partials/info.handlebars
+msgid "Discord (main hub)"
+msgstr "Discord"
+
+#: /views/partials/info.handlebars
+msgid "Twitter"
+msgstr "Twitter"
+
+#: /views/partials/info.handlebars
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: /views/partials/info.handlebars
+msgid "GitHub (back end)"
+msgstr "GitHub (back end)"
+
+#: /views/partials/info.handlebars
+msgid "GitHub (front end)"
+msgstr "GitHub (front end)"
+
+#: /views/partials/info.handlebars
+msgid "Single-player mode"
+msgstr "Tryb dla jednego gracza"
+
+#: /views/partials/info.handlebars
+msgid "Statistics"
+msgstr "Statystyki"
+
+#: /views/partials/info.handlebars
+msgid "Profile (user info, factions, etc.)"
+msgstr "Profil (informacje o użytkowniku, frakcje itp.)"
+
+#: /views/partials/info.handlebars
+msgid "Wiki"
+msgstr "Wiki"
+
+#: /views/partials/info.handlebars
+msgid "Archives"
+msgstr "Archiwum"
+
+#: /views/partials/info.handlebars
+msgid "Donate"
+msgstr "Creadits"
+
+#: /views/partials/info.handlebars
+msgid ""
+"Donations are not accepted at this time, but this panel will be updated when "
+"they're open again!"
+msgstr ""
+"Pomysłodawca trybu: Shiruba_sama.Tryb został stworzony w oparciu o https://"
+"github.com/pxlsspace/pxls-web"
+
+#: /views/profile.handlebars
+msgid "{0}'s Profile"
+msgstr "Profil {0}"
+
+#: /views/profile.handlebars
+msgid "My Data"
+msgstr "Moje Dane"
+
+#: /views/profile.handlebars
+msgid "Reports"
+msgstr "Zgłoszenia"
+
+#: /views/profile.handlebars
+msgid "Factions"
+msgstr "Frakcje"
+
+#: /views/profile.handlebars
+msgid "Data"
+msgstr "Dane"
+
+#: /views/profile.handlebars
+msgid "You must be logged in to view your profile."
+msgstr "Musisz być zalogowany, aby wyświetlić swój profil."
+
+#: /views/profile.handlebars
+msgid "Registration Date"
+msgstr "Data rejestracji"
+
+#: /views/profile.handlebars /public/include/lookup.js
+msgid "Alltime Pixels"
+msgstr "Wszystkie piksele"
+
+#: /views/profile.handlebars
+msgid "Current Canvas Pixels"
+msgstr "Aktualne piksele płotna"
+
+#: /views/profile.handlebars /public/include/lookup.js
+msgid "Connected Accounts"
+msgstr "Połączone konta"
+
+#: /views/profile.handlebars /public/include/lookup.js
+msgid "Faction"
+msgstr "Frakcja"
+
+#: /views/profile.handlebars /public/admin/admin.js
+msgid "Roles"
+msgstr "Role"
+
+#: /views/profile.handlebars
+msgid "Canvas Ban Expiry"
+msgstr "Wygaśniecie banu płotna"
+
+#: /views/profile.handlebars
+msgid "Never"
+msgstr "Nigdy"
+
+#: /views/profile.handlebars
+msgid "Chat Ban Expiry"
+msgstr "Wygaśnięcie bana czatu"
+
+#: /views/profile.handlebars
+msgid "View rankings and other stats <a href=\"/stats\">here</a>."
+msgstr ""
+"Rankingi i inne statystyki możesz zobaczyć <a href=\"/stats\">tutaj</a>."
+
+#: /views/profile.handlebars
+msgid "You must be logged in to view your reports."
+msgstr "Musisz być zalogowany, aby przeglądać zgłoszenia."
+
+#: /views/profile.handlebars
+msgid "Canvas Reports ({0}/{1} open)"
+msgstr "Zgłoszenia płócien ({0}/{1} otwarte)"
+
+#. eg "Report on Bob (closed)
+#: /views/profile.handlebars
+msgid "Report on {0} (closed)"
+msgstr "Zgłoszenie na {0} (zamknięte)"
+
+#. eg "Report on Bob (open)
+#: /views/profile.handlebars
+msgid "Report on {0} (open)"
+msgstr "Zgłoszenie na {0} (otwarte)"
+
+#. eg "Reported Bob on Jan 1, 1970, 00:00:00 AM (UTC)
+#: /views/profile.handlebars
+msgid "Reported {0} on {1}"
+msgstr "Zgłoszono {0} w dniu {1}"
+
+#: /views/profile.handlebars
+msgid "There are no canvas reports to show."
+msgstr "Brak raportów płutna do wyświetlenia."
+
+#: /views/profile.handlebars
+msgid "Chat Reports ({0}/{1} open)"
+msgstr "Raporty czatu ({0}/{1} otwarte)"
+
+#: /views/profile.handlebars
+msgid "There are no chat reports to show."
+msgstr "Brak raportów czatu do wyświetlenia."
+
+#: /views/profile.handlebars
+msgid "You must be logged in to manage your factions."
+msgstr "Musisz być zalogowany, aby zarządzać swoimi frakcjami."
+
+#: /views/profile.handlebars
+msgid ""
+"You are faction restricted and cannot create new factions. If you believe "
+"this is an error, please contact a moderator."
+msgstr ""
+"Jesteś objęty blokadą frakcji i nie możesz tworzyć nowych frakcji. Jeśli "
+"uważasz, że to błąd, skontaktuj się z moderatorem."
+
+#: /views/profile.handlebars
+msgid ""
+"You are canvas banned and cannot create new factions. If you believe this is "
+"an error, please contact a moderator."
+msgstr ""
+"Zostałeś zbanowany i nie możesz tworzyć nowych frakcji. Jeśli uważasz, że to "
+"błąd, skontaktuj się z moderatorem."
+
+#: /views/profile.handlebars
+msgid "You must have at least {0} all-time pixels to create a faction."
+msgstr "Aby utworzyć frakcję, musisz umieścić co najmniej {0} pikseli."
+
+#: /views/profile.handlebars
+msgid "Create"
+msgstr "Utwórz"
+
+#: /views/profile.handlebars
+msgid "Join"
+msgstr "Dołącz"
+
+#: /views/profile.handlebars
+msgid "This is your currently displayed faction."
+msgstr "To jest Twoja aktualnie wyświetlana frakcja."
+
+#. eg "Pixelers (members: 100, ID: 1)"
+#: /views/profile.handlebars
+msgid "{0} (members: {1}, ID: {2})"
+msgstr "{0} (członkowie: {1}, identyfikator: {2})"
+
+#: /views/profile.handlebars
+msgid "Owner: {0}"
+msgstr "Właściciel: {0}"
+
+#. makes the faction no longer the one displayed for the current user
+#: /views/profile.handlebars
+msgid "Remove Displayed"
+msgstr "Usuń wyświetlane"
+
+#. makes the faction the one displayed for the current user
+#: /views/profile.handlebars
+msgid "Set Displayed"
+msgstr "Ustaw wyświetlane"
+
+#: /views/profile.handlebars
+msgid "Members"
+msgstr "Członkowie"
+
+#: /views/profile.handlebars
+msgid "Edit"
+msgstr "Zmień"
+
+#: /views/profile.handlebars /public/include/chat.js
+msgid "Delete"
+msgstr "Usuń"
+
+#: /views/profile.handlebars
+msgid "Leave"
+msgstr "Opuść"
+
+#: /views/profile.handlebars
+msgid "You are not in any factions yet!"
+msgstr "Nie jesteś jeszcze w żadnej frakcji!"
+
+#: /views/profile.handlebars
+msgid "You must be logged in to view your data."
+msgstr "Musisz być zalogowany, aby przeglądać swoje dane."
+
+#: /views/profile.handlebars
+msgid "Log Keys"
+msgstr "Log Keys"
+
+#: /views/profile.handlebars
+msgid ""
+"Log keys can be used by those who have them to tell which pixels you placed "
+"on previous canvases."
+msgstr ""
+"Log Keys mogą być używane przez osoby je posiadające w celu sprawdzenia, "
+"które piksele zostały umieszczone na poprzednich płótnach."
+
+#: /views/profile.handlebars
+msgid ""
+"You can see the public <a href=\"https://pxls.space/extra/logs/\" "
+"target=\"_blank\">Pxls Logs</a> to learn more."
+msgstr ""
+
+#: /views/profile.handlebars
+msgid "Canvas Code"
+msgstr "Kod płótna"
+
+#: /views/profile.handlebars
+msgid "Log Key"
+msgstr "Log Key"
+
+#: /views/profile.handlebars
+msgid "You have no log keys yet!"
+msgstr "Nie masz jeszcze kluczy logowania!"
+
+#: /views/profile.handlebars
+msgid "Log keys should show up here after a canvas you have placed on ends."
+msgstr "Log Keys powinny się tutaj pojawić po umieszczeniu płótna na końcach"
+
+#: /views/profile.handlebars
+msgid "Members of {0} ([{1}])"
+msgstr "Członkowie {0} ([{1}])"
+
+#: /views/profile.handlebars /public/admin/admin.js /public/include/lookup.js
+msgid "Close"
+msgstr "Zamknij"
+
+#: /views/profile.handlebars
+msgid "Faction Members"
+msgstr "Członkowie frakcji"
+
+#. This loop only fires when on our own profile. We can't leave a faction we own, we can only transfer ownership, so no point in showing ourselves in the member list.
+#. since we can't leave the faction until we transfer, if there's only one member in the list it's assumed to be the owner. we don't want to show ourself in the list
+#: /views/profile.handlebars
+msgid "Transfer Ownership"
+msgstr "Przenieś własność"
+
+#. bans a user from the faction
+#: /views/profile.handlebars /public/include/chat.js
+msgid "Ban"
+msgstr "Ban"
+
+#: /views/profile.handlebars
+msgid "Nothing to see here!"
+msgstr "Nie ma tu nic do oglądania!"
+
+#: /views/profile.handlebars
+msgid "Faction Bans"
+msgstr "Bany frakcyjne"
+
+#: /views/profile.handlebars /public/admin/admin.js /public/include/chat.js
+msgid "Unban"
+msgstr "Odblokuj"
+
+#: /views/profile.handlebars
+msgid "Find A Faction"
+msgstr "Znajdź frakcję"
+
+#: /views/profile.handlebars
+msgid "Search:"
+msgstr "Wyszukiwanie:"
+
+#: /views/profile.handlebars
+msgid "Enter a search term to get started."
+msgstr "Wprowadź termin wyszukiwania, aby rozpocząć."
+
+#: /views/profile.handlebars
+msgid "Load More"
+msgstr "Załaduj więcej"
+
+#: /public/admin/admin.js
+msgid "Send alert..."
+msgstr "Wyślij powiadomienie..."
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Rule #1: Hateful/derogatory speech or symbols"
+msgstr "Zasada nr 1: Nienawistne/obrażliwe wypowiedzi lub symbole"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Rule #2: Nudity, genitalia, or non-PG-13 content"
+msgstr "Zasada nr 2: Nagość, genitalia lub treści nieodpowiednie dla młodzieży"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Rule #3: Multi-account"
+msgstr "Zasada nr 3: Multikonta"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Rule #4: Botting"
+msgstr "Zasada nr 4: Botowanie"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Other (specify below)"
+msgstr "Inne (określ poniżej)"
+
+#: /public/admin/admin.js /public/include/chat.js /public/include/lookup.js
+msgid "Additional information (if applicable)"
+msgstr "Informacje dodatkowe (jeśli są)"
+
+#. "Revert pixels of the last *n* hours", part before 'n'
+#: /public/admin/admin.js
+msgid "Revert pixels of the last "
+msgstr "Przywróć piksele z ostatnich"
+
+#. "Revert pixels of the last *n* hours", part after 'n'
+#: /public/admin/admin.js
+msgid " hours"
+msgstr " godzin"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "You must specify the details."
+msgstr "Musisz określić szczegóły."
+
+#: /public/admin/admin.js
+msgid "Something went wrong! Perhaps insufficient permissions?"
+msgstr "Coś poszło nie tak! Być może niewystarczające uprawnienia?"
+
+#: /public/admin/admin.js
+msgid "Shadowban user"
+msgstr "Shadowban użytkownika"
+
+#: /public/admin/admin.js
+msgid "Shadowbanned user"
+msgstr "Shadowbanned użytkownicy"
+
+#: /public/admin/admin.js
+msgid "Permaban user"
+msgstr "Permaban użytkowk"
+
+#: /public/admin/admin.js
+msgid "Permabanned user"
+msgstr "Permazbanowani użytkownicy"
+
+#: /public/admin/admin.js
+msgid "Ban user"
+msgstr "Zbanuj użytkownika"
+
+#: /public/admin/admin.js
+msgid "Banned user"
+msgstr "Zbanowani uzytkownicy"
+
+#: /public/admin/admin.js
+msgid "Unbanned user ${username}"
+msgstr "Odblokuj użytkownika ${username}"
+
+#. Context: ban type
+#: /public/admin/admin.js
+msgid "shadow"
+msgstr "shadow"
+
+#: /public/admin/admin.js
+msgid "never"
+msgstr "nigdy"
+
+#: /public/admin/admin.js
+msgid "permanent"
+msgstr "za zawsze"
+
+#: /public/admin/admin.js /public/include/chat.js /public/include/uiHelper.js
+#: /public/include/user.js
+msgid "Yes"
+msgstr "Tak"
+
+#: /public/admin/admin.js /public/include/chat.js /public/include/uiHelper.js
+#: /public/include/user.js
+msgid "No"
+msgstr "Nie"
+
+#: /public/admin/admin.js
+msgid "Yes (permanent)"
+msgstr "Tak(na zawsze)"
+
+#: /public/admin/admin.js /public/include/lookup.js
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+#: /public/admin/admin.js /public/include/chat.js
+msgid "Profile"
+msgstr "Profil"
+
+#: /public/admin/admin.js
+msgid "Logins"
+msgstr "Logowania"
+
+#: /public/admin/admin.js
+msgid "All Time Pixels"
+msgstr "Wszystkie umieszczone piksele"
+
+#: /public/admin/admin.js /public/include/user.js
+msgid "Rename Requested"
+msgstr "Zażądano zmianę nazwy"
+
+#: /public/admin/admin.js /public/include/user.js
+msgid "Banned"
+msgstr "Zbanowani"
+
+#: /public/admin/admin.js
+msgid "Chatbanned"
+msgstr "Zbanowany czat"
+
+#: /public/admin/admin.js
+msgid "Ban Reason"
+msgstr "Powód banu"
+
+#: /public/admin/admin.js
+msgid "Ban Expiracy"
+msgstr "Wygaśnięcie banu"
+
+#: /public/admin/admin.js
+msgid "Chatban Reason"
+msgstr "Powód banu czatu"
+
+#: /public/admin/admin.js
+msgid "(canvas ban)"
+msgstr "(ban płótna)"
+
+#: /public/admin/admin.js
+msgid "when canvas ban ends"
+msgstr "Kiedy kończy się zakaz ban na płótnie"
+
+#: /public/admin/admin.js
+msgid "Chatban Expires"
+msgstr "Wygaśniecie banu czatu"
+
+#: /public/admin/admin.js
+msgid "Ban (24h)"
+msgstr "Ban (24h)"
+
+#: /public/admin/admin.js
+msgid "Permaban"
+msgstr "Zpermabanowani"
+
+#: /public/admin/admin.js
+msgid "Shadowban"
+msgstr "Zshadowbanowani"
+
+#: /public/admin/admin.js
+msgid "Custom ban length: "
+msgstr "Niestandardowa długość bana: "
+
+#. Admin check. Example: type = 'username', arg = 'pxlsuser94'
+#: /public/admin/admin.js
+msgid "${type} ${arg} not found."
+msgstr "${type} ${arg} nie znaleźiony."
+
+#: /public/admin/admin.js
+msgid "Unban Reason:"
+msgstr "Uzasadnienie odblokowania:"
+
+#: /public/admin/admin.js
+msgid "Unbanning ${username}"
+msgstr "Odblokowanie użytkownika ${username}"
+
+#: /public/admin/admin.js /public/include/chat.js /public/include/lookup.js
+msgid "Cancel"
+msgstr "Anuluj"
+
+#. Moderator panel label
+#: /public/admin/admin.js
+msgid "MOD"
+msgstr "MOD"
+
+#: /public/admin/admin.js
+msgid "Ignore cooldown"
+msgstr "Ignoruj cooldown"
+
+#: /public/admin/admin.js
+msgid "Place any color"
+msgstr "Umieść dowolny kolor"
+
+#: /public/admin/admin.js
+msgid "Ignore placemap"
+msgstr "Ignoruj ​​mapę miejsc"
+
+#: /public/admin/admin.js
+msgid "Ban user (24h)"
+msgstr "Zbanuj użytkownika (24h)"
+
+#: /public/admin/admin.js
+msgid "Unban user"
+msgstr "Odblokuj użytkownika"
+
+#: /public/admin/admin.js
+msgid "Check user"
+msgstr "Sprawdź usera"
+
+#: /public/admin/admin.js
+msgid "profile"
+msgstr "Profil"
+
+#: /public/admin/admin.js
+msgid "User Agent"
+msgstr "Agent użytkownika"
+
+#: /public/admin/admin.js
+msgid "Send Alert"
+msgstr "Wyślij powiadomienie"
+
+#: /public/admin/admin.js
+msgid "Mod Actions"
+msgstr "Działania moda"
+
+#: /public/admin/admin.js
+msgid "More..."
+msgstr "Więcej..."
+
+#. Snapshot save name
+#: /public/include/board.js
+msgid "pxls canvas"
+msgstr "płótno pxls"
+
+#. template link action
+#: /public/include/chat.js
+msgid "Ask"
+msgstr "Zapytaj"
+
+#: /public/include/chat.js
+msgid "Open in a new tab"
+msgstr "Otwórz w nowej karcie"
+
+#: /public/include/chat.js
+msgid "Open in current tab (replacing template)"
+msgstr "Otwórz w bieżącej karcie (zastępując szablon)"
+
+#: /public/include/chat.js
+msgid "Jump to coordinates without replacing template"
+msgstr "Skocz do współrzędnych bez zamiany szablonu"
+
+#: /public/include/chat.js
+msgid "Please upload your template image to a third-party image host."
+msgstr ""
+"Prześlij obraz szablonu do zewnętrznego usługodawcy zajmującego się "
+"przechowywaniem obrazów."
+
+#: /public/include/chat.js
+msgid "You must have at least "
+msgstr "Musisz mieć co najmniej "
+
+#: /public/include/chat.js
+msgid " pixels to send links."
+msgstr " pikseli by wysyłać linki."
+
+#: /public/include/chat.js
+msgid "You must be logged in to chat."
+msgstr "Musisz być zalogowany, aby czatować."
+
+#: /public/include/chat.js
+msgid "No Results"
+msgstr "Brak wyników"
+
+#: /public/include/chat.js
+msgid "Reply"
+msgstr "Odpowiedź"
+
+#: /public/include/chat.js
+msgid "none provided"
+msgstr "nie podano"
+
+#: /public/include/chat.js
+msgid "Purged by ${purge.initiator} with reason: ${reason}"
+msgstr "Oczyścił(a) ${purge.initiator} z powodu: ${reason}"
+
+#: /public/include/chat.js
+msgid "External Link"
+msgstr "Link zewnętrzny"
+
+#: /public/include/chat.js
+msgid "This link is taking you to the following website:"
+msgstr "Ten link przeniesie Cię do następującej witryny:"
+
+#: /public/include/chat.js
+msgid ""
+"The operators of this website have no responsibility or control over the "
+"contents hosted at {0}. Are you sure you want to go there?"
+msgstr ""
+"Operatorzy tej strony nie ponoszą odpowiedzialności ani nie mają kontroli "
+"nad zawartością hostowaną na {0}. Jesteś pewien, że chcesz tam iść?"
+
+#: /public/include/chat.js
+msgid "Note: You can disable this popup in settings."
+msgstr "Notka: To wyskakujące okienko można wyłączyć w ustawieniach."
+
+#: /public/include/chat.js
+msgid "Visit Site"
+msgstr "Odwiedź witrynę"
+
+#: /public/include/chat.js
+msgid "template:"
+msgstr "szablon:"
+
+#: /public/include/chat.js
+msgid "Open Failed"
+msgstr "Otwarcie nie powiodło się"
+
+#: /public/include/chat.js
+msgid "Failed to automatically open in a new tab"
+msgstr "Nie udało się automatycznie otworzyć w nowej karty"
+
+#: /public/include/chat.js
+msgid "Click here to open in a new tab instead"
+msgstr "Kliknij tutaj, aby otworzyć w nowej karcie"
+
+#: /public/include/chat.js
+msgid "Open Template"
+msgstr "Otwórz szablon"
+
+#: /public/include/chat.js
+msgid ""
+"This link will overwrite your current template. What would you like to do?"
+msgstr "Ten link nadpisze Twój obecny szablon. Co chcesz zrobić?"
+
+#: /public/include/chat.js
+msgid ""
+"Note: You can set a default action in the settings menu which bypasses this "
+"popup completely."
+msgstr ""
+"Notka: W ustawieniach można zmienić domyślną akcję, która całkowicie pomija "
+"to wyskakujące okienko."
+
+#: /public/include/chat.js
+msgid "OK"
+msgstr "OK"
+
+#: /public/include/chat.js /public/include/lookup.js
+msgid "Report"
+msgstr "Zgłoś"
+
+#: /public/include/chat.js
+msgid "Mention"
+msgstr "Wspomnij"
+
+#: /public/include/chat.js
+msgid "Ignore"
+msgstr "Ignoruj"
+
+#: /public/include/chat.js
+msgid "Chat (un)ban"
+msgstr "(Od)banowanie czatu"
+
+#: /public/include/chat.js
+msgid "Purge User"
+msgstr "Wyczyść użytkownika"
+
+#: /public/include/chat.js
+msgid "Mod Lookup"
+msgstr "Widok Moda"
+
+#: /public/include/chat.js
+msgid "Chat Lookup"
+msgstr "Wyszukiwanie czatu"
+
+#: /public/include/chat.js
+msgid "Enter a reason for your report"
+msgstr "Wprowadź powód zgłoszenia"
+
+#: /public/include/chat.js
+msgid "You are reporting a chat message from ${reportTarget} with the content:"
+msgstr "Zgłaszasz wiadomość na czacie od ${reportTarget} o treści:"
+
+#: /public/include/chat.js /public/include/lookup.js
+msgid "Sent report!"
+msgstr "Wysłano zgłoszenie!"
+
+#: /public/include/chat.js /public/include/lookup.js
+msgid "Error sending report."
+msgstr "Błąd wysyłania zgłoszenia."
+
+#: /public/include/chat.js
+msgid "Report User"
+msgstr "Zgłoś użytkownika"
+
+#: /public/include/chat.js
+msgid "User ignored. You can unignore from chat settings."
+msgstr ""
+"Użytkownik zignorowany. Możesz anulować ignorowanie w ustawieniach czatu."
+
+#: /public/include/chat.js
+msgid ""
+"Failed to ignore user. Either they\\'re already ignored, or an error "
+"occurred. If the problem persists, contact a developer."
+msgstr ""
+"Nie udało się zignorować użytkownika. Albo jest już ignorowany, albo "
+"wystąpił błąd. Jeśli problem będzie się powtarzał, skontaktuj się z "
+"deweloperem."
+
+#: /public/include/chat.js
+msgid "Permanent"
+msgstr "Na stałe"
+
+#: /public/include/chat.js
+msgid "Temporary"
+msgstr "Tymczasowo"
+
+#: /public/include/chat.js
+msgid "Rule 3: Spam"
+msgstr "3: Spam"
+
+#: /public/include/chat.js
+msgid "Rule 1: Chat civility"
+msgstr "1: Uprzejmość na czacie"
+
+#: /public/include/chat.js
+msgid "Rule 2: Hate Speech"
+msgstr "2: Mowa nienawiści"
+
+#: /public/include/chat.js
+msgid "Rule 5: NSFW"
+msgstr "5. NSFW"
+
+#: /public/include/chat.js
+msgid "Custom"
+msgstr "Niestandardowy"
+
+#: /public/include/chat.js
+msgid "Banning:"
+msgstr "Banowanie:"
+
+#: /public/include/chat.js
+msgid "Message:"
+msgstr "Wiadomość:"
+
+#: /public/include/chat.js
+msgid "Ban Length"
+msgstr "Długość banu"
+
+#: /public/include/chat.js
+msgid "Reason"
+msgstr "Powód"
+
+#: /public/include/chat.js
+msgid "Purge Messages"
+msgstr "Oczyść wiadomości"
+
+#: /public/include/chat.js
+msgid "Purging all messages is disabled during snip mode"
+msgstr "W trybie wycinania czyszczenie wszystkich wiadomości jest wyłączone"
+
+#: /public/include/chat.js
+msgid "Silent (no purge message)"
+msgstr "Cichy (brak komunikatu o czyszczeniu)"
+
+#: /public/include/chat.js
+msgid "Custom reason"
+msgstr "Niestandardowy powód"
+
+#: /public/include/chat.js
+msgid "Additional information:"
+msgstr "Dodatkowe informacje:"
+
+#: /public/include/chat.js
+msgid "Chatban initiated"
+msgstr "Rozpoczęto chatban"
+
+#: /public/include/chat.js
+msgid "Error occurred while chatbanning"
+msgstr "Wystąpił błąd podczas blokowania czatu"
+
+#: /public/include/chat.js
+msgid "Chatban"
+msgstr "Ban czatu"
+
+#: /public/include/chat.js
+msgid "Failed to delete"
+msgstr "Nie udało się usunąć"
+
+#: /public/include/chat.js
+msgid "ID: "
+msgstr "ID: "
+
+#: /public/include/chat.js
+msgid "User: "
+msgstr "Użytkownik: "
+
+#: /public/include/chat.js
+msgid "Message: "
+msgstr "Wiadomość: "
+
+#: /public/include/chat.js
+msgid "Reason: "
+msgstr "Powód: "
+
+#: /public/include/chat.js
+msgid "Delete Message"
+msgstr "Usuń wiadomość"
+
+#: /public/include/chat.js
+msgid "Purge"
+msgstr "Wyczyść"
+
+#: /public/include/chat.js
+msgid "Selected Message"
+msgstr "zaznaczona wiadomość"
+
+#: /public/include/chat.js
+msgid "Purge Reason"
+msgstr "Powód wyczyszczenia"
+
+#: /public/include/chat.js
+msgid "User purged"
+msgstr "Użytkownik usunięty"
+
+#: /public/include/chat.js
+msgid "Error sending purge."
+msgstr "Błąd podczas wysyłania oczyszczania."
+
+#: /public/include/chat.js
+msgid "Set"
+msgstr "Ustaw"
+
+#: /public/include/chat.js
+msgid "Toggle Rename Request"
+msgstr "Przełącz prośbę zmiany nazwy"
+
+#: /public/include/chat.js
+msgid ""
+"Select one of the options below to set the current rename request state."
+msgstr ""
+"Wybierz jedną z poniższych opcji, aby ustawić bieżący stan prośby zmiany "
+"nazwy."
+
+#: /public/include/chat.js
+msgid "Rename request updated"
+msgstr "Zaktualizowano prośbę o zmianę nazwy"
+
+#: /public/include/chat.js
+msgid "An unknown error occurred. Please contact a developer"
+msgstr "Wystąpił nieznany błąd. Prosimy o kontakt z deweloperem"
+
+#: /public/include/chat.js
+msgid "New Name: "
+msgstr "Nowa nazwa: "
+
+#: /public/include/chat.js
+msgid ""
+"Enter the new name for the user below. Please note that if you\\'re trying "
+"to change the caps, you\\'ll have to rename to something else first."
+msgstr ""
+"Wprowadź nową nazwę użytkownika poniżej. Pamiętaj, że jeśli próbujesz "
+"zmienić wielkie litery, musisz najpierw zmienić nazwę na coś innego."
+
+#: /public/include/chat.js
+msgid "User renamed"
+msgstr "Nazwa zmieniona"
+
+#: /public/include/chat.js
+msgid "Force Rename"
+msgstr "Wymuś zmianę nazwy"
+
+#: /public/include/chat.js
+msgid "You cannot use chat while canvas banned."
+msgstr "Nie możesz używać czatu podczas blokady."
+
+#: /public/include/lookup.js
+msgid "Sending..."
+msgstr "Wysyłanie..."
+
+#: /public/include/lookup.js
+msgid "additional information:"
+msgstr "dodatkowe informacje:"
+
+#: /public/include/lookup.js
+msgid "Report Pixel"
+msgstr "Zgłoś piksel"
+
+#: /public/include/lookup.js
+msgid "This pixel is background (was not placed by a user)."
+msgstr "Ten piksel jest tłem (nie został umieszczony przez użytkownika)."
+
+#: /public/include/lookup.js
+msgid "Hide sensitive information"
+msgstr "Ukryj wrażliwe informacje"
+
+#: /public/include/lookup.js
+msgid "Move Template Here"
+msgstr "Przenieś szablon tutaj"
+
+#: /public/include/lookup.js
+msgid ""
+"An error occurred, either you aren't logged in or you may be attempting to "
+"look up users too fast. Please try again in 60 seconds"
+msgstr ""
+"Wystąpił błąd, albo nie jesteś zalogowany, albo próbujesz wyszukać "
+"użytkowników zbyt szybko. Spróbuj ponownie za 60 sekund"
+
+#: /public/include/lookup.js
+msgid "Coords"
+msgstr "Współrzędne"
+
+#: /public/include/lookup.js
+msgid "View Profile"
+msgstr "Wyświetl profil"
+
+#: /public/include/lookup.js
+msgid "Origin"
+msgstr "Źródło"
+
+#: /public/include/lookup.js
+msgid "Part of a nuke"
+msgstr "Część nuke'a"
+
+#: /public/include/lookup.js
+msgid "Placed by a staff member using placement overrides"
+msgstr ""
+"Umieszczone przez członka personelu za pomocą nadpisywania umieszczenia"
+
+#: /public/include/lookup.js
+msgid "Time"
+msgstr "Czas"
+
+#: /public/include/lookup.js
+msgid "just now"
+msgstr "W tej chwili"
+
+#: /public/include/lookup.js
+msgid "${hoursStr}:${minuteStr}:${secsStr} ago"
+msgstr "${hoursStr}:${minuteStr}:${secsStr} temu"
+
+#: /public/include/notifications.js
+msgid "Posted by ${notification.who}"
+msgstr "Wysłano przez ${notification.who}"
+
+#: /public/include/notifications.js
+msgid "Expires ${expiry}"
+msgstr "Wygasa ${expiry}"
+
+#: /public/include/template.js
+msgid "There was an error getting the image"
+msgstr "Wystąpił błąd przy pobieraniu obrazka"
+
+#: /public/include/timer.js
+msgid "ex"
+msgstr "np."
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Dark"
+msgstr "Ciemny"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Darker"
+msgstr "Ciemniejszy"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Blue"
+msgstr "Niebieski"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Purple"
+msgstr "Fioletowy"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Green"
+msgstr "Zielony"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Matte"
+msgstr "Matowy"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Terminal"
+msgstr "Terminal"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Red"
+msgstr "Czerwony"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Synthwave"
+msgstr "Synthwave"
+
+#. theme name
+#: /public/include/uiHelper.js
+msgid "Pink"
+msgstr "Różowy"
+
+#: /public/include/uiHelper.js
+msgid "A new ${type} report has been received."
+msgstr "Otrzymano nowe zgłoszenie typu ${type}."
+
+#: /public/include/uiHelper.js
+msgid "Cannot fetch local files. Use the file selector in template settings."
+msgstr ""
+"Nie można pobrać plików lokalnych. Użyj selektora plików w ustawieniach "
+"szablonu."
+
+#: /public/include/uiHelper.js
+msgid "Redirect Warning"
+msgstr "Ostrzeżenie o przekierowaniu"
+
+#: /public/include/uiHelper.js
+msgid "Are you sure you want to redirect to the following URL?"
+msgstr "Jesteś pewnien, że chcesz użyć linku?"
+
+#: /public/include/uiHelper.js
+msgid "Drag and dropped file must be a valid image."
+msgstr "Plik musi być obrazkiem."
+
+#: /public/include/user.js
+msgid ""
+"By logging in or registering, you agree to the <a href=\"{0}\" "
+"target=\"_blank\">terms of use</a> and <a href=\"{1}\" "
+"target=\"_blank\">privacy policy</a>."
+msgstr ""
+"Logując się lub rejestrując, wyrażasz zgodę na <a href=\"{0}\" "
+"target=\"_blank\">warunki użytkowania</a> i <a href=\"{1}\" "
+"target=\"_blank\">politykę prywatności</a>."
+
+#: /public/include/user.js
+msgid "Sign Out"
+msgstr "Wyloguj"
+
+#: /public/include/user.js
+msgid "Are you sure you want to sign out?"
+msgstr "Czy na pewno chcesz się wylogować?"
+
+#: /public/include/user.js
+msgid "You are permanently banned."
+msgstr "Jesteś bezterminowo zablokowany."
+
+#: /public/include/user.js
+msgid ""
+"You are temporarily banned and will not be allowed to place until $"
+"{timestamp}"
+msgstr "Jesteś czasowo zablokowany, nie możesz umieszczać do ${timestamp}"
+
+#: /public/include/user.js
+msgid "You can contact us using one of the links in the info menu."
+msgstr "Możesz się skontaktować używając linków w panelu informacyjnym."
+
+#: /public/include/user.js
+msgid ""
+"If you think this was an error, please contact us using one of the links in "
+"the info tab."
+msgstr ""
+"Jeśli uważasz, że to błąd, skontaktuj się korzystając z linków w panelu "
+"informacyjnym"
+
+#: /public/include/user.js
+msgid "Ban reason:"
+msgstr "Powód banu:"
+
+#: /public/include/user.js
+msgid "An unknown error occurred. Please contact staff on discord"
+msgstr "Wystąpił nieznany błąd. Skontaktuj się poprzez Discorda."
+
+#: /public/include/user.js
+msgid "You may now change your username."
+msgstr "Teraz można zmienić nazwę użytkownika."
+
+#: /public/include/user.js
+msgid ""
+"If you just signed up, this is because your preferred name was taken "
+"already. You have been assigned a new username with a number added to your "
+"desired username. You may enter that username to keep it."
+msgstr ""
+"Jeśli konto zostało właśnie utworzone, to wybrana nazwa była już zajęta i "
+"dostała dopisany numer. Można wpisać tę nazwę, żeby ją zachować, albo wybrać "
+"inną."
+
+#: /public/include/user.js
+msgid ""
+"If you did not immediately get this message on signing up and did not "
+"request a rename manually, then your username breaks our rules. Please "
+"choose a new one."
+msgstr ""
+"Jeśli ta wiadomość nie pojawiła się zaraz po utworzeniu konta, a zmiana "
+"nazwy nie była zgłaszana ręcznie, to nazwa użytkownika łamie zasady. Prosimy "
+"wybrać nową."
+
+#: /public/include/user.js
+msgid "If you disagree, please contact us on Discord (link in the info panel)."
+msgstr ""
+"Jeśli się nie zgadzasz, skontaktuj się na Discordzie (link w panelu "
+"informacyjnym)"
+
+#: /public/include/user.js
+msgid "New Username:"
+msgstr "Nowa nazwa użytkownika:"
+
+#: /public/include/user.js
+msgid "Not now"
+msgstr "Nie teraz"
+
+#: /public/include/user.js
+msgid "Change"
+msgstr "Zmień"
+
+#: /public/include/user.js
+msgid "You must change your username."
+msgstr "Musisz zmienić swoją nazwę użytkownika."
+
+#: /public/include/user.js
+msgid "Click here to continue."
+msgstr "Kliknij tutaj, aby kontynuować."
+
+#: /public/include/user.js
+msgid "You do not have permission to set account visibility."
+msgstr "Brak uprawnień do ustawiania widoczności kont."
+
+#: /public/pxls.js
+msgid "Alert"
+msgstr "Uwaga"
+
+#~ msgid "Sign in with..."
+#~ msgstr "Zaloguj się za pomocą..."
+
+#~ msgid "Sign up"
+#~ msgstr "Zarejestruj się"
+
+#~ msgid "Pick a username"
+#~ msgstr "Wybierz nazwę użytkownika"
+
+#~ msgid "Username:"
+#~ msgstr "Nazwa użytkownika:"
+
+#~ msgid "Discord Tag (Optional):"
+#~ msgstr "Discord Tag (opcjonalnie):"
+
+#~ msgid "Public Discord name:"
+#~ msgstr "Publiczna nazwa na discordzie:"
+
+#~ msgid "Remove"
+#~ msgstr "Usuń"
+
+#~ msgid ""
+#~ "This is by design. It is better to place a pixel as soon as you get one. "
+#~ "Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. "
+#~ "It takes around 40 minutes to get a full 6/6 pixels, but it only takes "
+#~ "around 3 minutes to place 6 pixels if you place them as soon as possible."
+#~ msgstr ""
+#~ "Jest to zamierzone. Lepiej jest umieścić piksel, gdy tylko go "
+#~ "zdobędziesz. \"Kumulowanie\" pikseli ma na celu zapewnienie ci wsparcia, "
+#~ "jeśli na chwilę znikniesz z gry. Uzyskanie pełnych 6/6 pikseli zajmuje "
+#~ "około 3 minut, ale umieszczenie 6 pikseli zajmuje tylko około 10 sekund, "
+#~ "jeśli umieścisz je tak szybko, jak to możliwe."
+
+#~ msgid ""
+#~ "A template is an image link that is posted in the template textbox in the "
+#~ "settings panel so you can place over it on the canvas. You may use a "
+#~ "regular image link to your pixel art, but many people use 3rd party tools "
+#~ "like <a href=\"https://charity.pxls.space\" target=\"_blank\">Charity</a> "
+#~ "or <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</"
+#~ "a> to turn pixel art into a fancier link. If you need to make pixel art "
+#~ "yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" "
+#~ "target=\"_blank\">Piskel</a> to create art to put into Charity or "
+#~ "Clueless."
+#~ msgstr ""
+#~ "Szablon to link do obrazu, który jest umieszczany w polu tekstowym "
+#~ "szablonu w panelu ustawień, dzięki czemu można go umieścić na płótnie. "
+#~ "Możesz użyć zwykłego linku do grafiki pikselowej, ale wiele osób korzysta "
+#~ "z narzędzi innych firm, takich jak <a href=\"https://charity.pxls.space\" "
+#~ "target=\"_blank\">Charity</a> lub <a href=\"https://discord.gg/"
+#~ "5MVDCq53vC\" target=\"blank\">Clueless</a>, aby zamienić grafikę "
+#~ "pikselową w bardziej wyszukany link. Jeśli chcesz samodzielnie stworzyć "
+#~ "grafikę pikselową, możesz użyć <a href=\"https://www.piskelapp.com/p/"
+#~ "create\" target=\"_blank\">Piskel</a>, aby utworzyć grafikę do "
+#~ "umieszczenia w Charity lub Clueless."
+
+#~ msgid ""
+#~ "The past canvases are featured on our <a href=\"https://pxls.space/"
+#~ "discord\" target=\"_blank\">Discord server</a>, or the 3rd party website "
+#~ "<a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, "
+#~ "which records timelapses and a lot of useful information on each canvas."
+#~ msgstr ""
+#~ "Dotychczasowe płótna są prezentowane na naszej stronie po zakończeniu "
+#~ "zabawy."
+
+#~ msgid ""
+#~ "Submit bugs to the #dev-and-bugs channel in the <a href=\"https://"
+#~ "pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have "
+#~ "found an exploit, please message one of the staff members privately "
+#~ "(through DMs)."
+#~ msgstr ""
+#~ "Zgłaszaj błędy na kanale #pixelki w <a href=\"https://discord.gg/"
+#~ "HYdYnGqfgd\" target=\"_blank\">serwerze Discord</a>. Jeśli znalazłeś "
+#~ "exploit, wyślij prywatną wiadomość do jednego z członków personelu (przez "
+#~ "DM)."
+
+#~ msgid "Generator, progress checker, and monitor for Pxls templates"
+#~ msgstr "Generator, sprawdzanie postępu i monitorowanie szablonów Pxls"
+
+#~ msgid "Charity (templates, monitors, etc.)"
+#~ msgstr "Dobroczynność (szablony, monitory itp.)"
+
+#~ msgid "PxlsFiddle (archives)"
+#~ msgstr "PLVTuberPixelki (archiwum)"
+
+#~ msgid "Discord Tag"
+#~ msgstr "Tag Discorda"
+
+#~ msgid "Discord Name"
+#~ msgstr "Nazwa Discorda"
+
+#~ msgid "Discord"
+#~ msgstr "Discord"
+
+#~ msgid "Your next pixel will be available in ${delay} seconds!"
+#~ msgstr "Następny piksel będzie dostępny za ${delay} sekund!"
+
+#~ msgid "Your next pixel has been available for ${alertDelay} seconds!"
+#~ msgstr "Następny piksel będzie dostępny za ${alertDelay} sekund!"
+
+#~ msgid "Your next pixel is available!"
+#~ msgstr "Następny piksel dostępny"
+
+#~ msgid "Discord name updated successfully"
+#~ msgstr "Nazwa na Discordzie zmieniona"
+
+#~ msgid "Couldn\\'t change discord name: "
+#~ msgstr "Nie można zmienić nazwy na Discordzie: "
+
+#~ msgid "Sign in with {0}"
+#~ msgstr "Zaloguj za pomocą {0}"
+
+#~ msgid "New Accounts Disabled"
+#~ msgstr "Nowe konta wyłączone."
+
+#~ msgid "online"
+#~ msgstr "Online"
+
+#~ msgid ""
+#~ "Staff have required you to change your username, this usually means your "
+#~ "name breaks one of our rules."
+#~ msgstr ""
+#~ "Zespół wymaga abyś zmienił nazwę, zazwyczaj oznacza to, że jest ona "
+#~ "niezgodna z regulaminem"
+
+#~ msgid "Internal Server Error"
+#~ msgstr "Wewnętrzny błąd serwera"
+
+#~ msgid ""
+#~ "An unexpected error occurred while processing your request. Please try "
+#~ "again later or contact a developer."
+#~ msgstr ""
+#~ "Wystąpił nieoczekiwany błąd podczas przetwarzania Twojego żądania. "
+#~ "Spróbuj ponownie później lub skontaktuj się z deweloperem."
+
+#~ msgid "Your Factions"
+#~ msgstr "Twoje frakcje"
+
+#~ msgid "Loading your profile..."
+#~ msgstr "Ładowanie profilu..."
+
+#~ msgid "You have not joined any factions yet."
+#~ msgstr "Nie dołączyłeś jeszcze do żadnej frakcji."
+
+#~ msgid "Click the + in the top right of the Factions tab to join one!"
+#~ msgstr "Kliknij + w prawym górnym rogu zakładki Frakcje, aby dołączyć!"
+
+#~ msgid "You are not currently a member of any faction."
+#~ msgstr "Nie jesteś obecnie członkiem żadnej frakcji."
+
+#~ msgid "Created:"
+#~ msgstr "Utworzono:"
+
+#~ msgid "Members:"
+#~ msgstr "Członkowie:"
+
+#~ msgid "Owner:"
+#~ msgstr "Właściciel:"
+
+#~ msgid "Open"
+#~ msgstr "Otwarta"
+
+#~ msgid "Closed"
+#~ msgstr "Zamknięta"
+
+#~ msgid "Disband"
+#~ msgstr "Rozwiąż"
+
+#~ msgid "Delete Faction"
+#~ msgstr "Usuń frakcję"
+
+#~ msgid "Are you sure you want to disband this faction?"
+#~ msgstr "Czy na pewno chcesz rozwiązać tę frakcję?"
+
+#~ msgid "This action cannot be undone."
+#~ msgstr "Tej operacji nie można cofnąć."
+
+#~ msgid "Confirm"
+#~ msgstr "Potwierdź"
+
+#~ msgid "Faction Name"
+#~ msgstr "Nazwa frakcji"
+
+#~ msgid "A faction with that name already exists."
+#~ msgstr "Frakcja o takiej nazwie już istnieje."
+
+#~ msgid "Faction created successfully."
+#~ msgstr "Frakcja została pomyślnie utworzona."
+
+#~ msgid "Error creating faction. Please try again later."
+#~ msgstr "Błąd podczas tworzenia frakcji. Spróbuj ponownie później."
+
+#~ msgid "Faction deleted successfully."
+#~ msgstr "Frakcja została pomyślnie usunięta."
+
+#~ msgid "Error deleting faction. Please try again later."
+#~ msgstr "Błąd podczas usuwania frakcji. Spróbuj ponownie później."
+
+#~ msgid "Faction left successfully."
+#~ msgstr "Pomyślnie opuszczono frakcję."
+
+#~ msgid "Error leaving faction. Please try again later."
+#~ msgstr "Błąd podczas opuszczania frakcji. Spróbuj ponownie później."
+
+#~ msgid "Faction joined successfully."
+#~ msgstr "Pomyślnie dołączono do frakcji."
+
+#~ msgid "Error joining faction. Please try again later."
+#~ msgstr "Błąd podczas dołączania do frakcji. Spróbuj ponownie później."
+
+#~ msgid "Create Faction"
+#~ msgstr "Utwórz frakcję"
+
+#~ msgid "New Faction Name"
+#~ msgstr "Nazwa nowej frakcji"
+
+#~ msgid "Close Faction (invite only)"
+#~ msgstr "Zamknij frakcję (tylko na zaproszenie)"
+
+#~ msgid "Faction must have a name."
+#~ msgstr "Frakcja musi mieć nazwę."
+
+#~ msgid "Invalid faction name."
+#~ msgstr "Nieprawidłowa nazwa frakcji."
+
+#~ msgid "Disband Faction"
+#~ msgstr "Rozwiąż frakcję"
+
+#~ msgid "Are you sure you want to leave this faction?"
+#~ msgstr "Czy na pewno chcesz opuścić tę frakcję?"
+
+#~ msgid "You will have to be invited again to rejoin."
+#~ msgstr "Aby ponownie dołączyć, musisz otrzymać zaproszenie."
+
+#~ msgid "You are not allowed to join this faction."
+#~ msgstr "Nie masz uprawnień, aby dołączyć do tej frakcji."
+
+#~ msgid "You have already requested to join this faction."
+#~ msgstr "Już wysłałeś prośbę o dołączenie do tej frakcji."
+
+#~ msgid "Request to Join"
+#~ msgstr "Poproś o dołączenie"
+
+#~ msgid "Request sent!"
+#~ msgstr "Prośba została wysłana!"
+
+#~ msgid "Only the owner can disband this faction."
+#~ msgstr "Tylko właściciel może rozwiązać tę frakcję."
+
+#~ msgid "You are the owner of this faction."
+#~ msgstr "Jesteś właścicielem tej frakcji."
+
+#~ msgid "You have successfully joined the faction."
+#~ msgstr "Pomyślnie dołączyłeś do frakcji."
+
+#~ msgid "An error occurred while processing your request."
+#~ msgstr "Wystąpił błąd podczas przetwarzania Twojej prośby."
+
+#~ msgid "You are not a member of this faction."
+#~ msgstr "Nie jesteś członkiem tej frakcji."
+
+#~ msgid "You are already a member of this faction."
+#~ msgstr "Już jesteś członkiem tej frakcji."
+
+#~ msgid "Faction settings updated successfully."
+#~ msgstr "Pomyślnie zaktualizowano ustawienia frakcji."
+
+#~ msgid "Error updating faction settings. Please try again later."
+#~ msgstr ""
+#~ "Błąd podczas aktualizacji ustawień frakcji. Spróbuj ponownie później."
+
+#~ msgid "Save"
+#~ msgstr "Zapisz"
+
+#~ msgid "Access"
+#~ msgstr "Dostęp"
+
+#~ msgid "Language"
+#~ msgstr "Język"
+
+#~ msgid "Theme"
+#~ msgstr "Motyw"
+
+#~ msgid "Light"
+#~ msgstr "Jasny"
+
+#~ msgid "Auto"
+#~ msgstr "Automatyczny"
+
+#~ msgid "Enable Desktop Notifications"
+#~ msgstr "Włącz powiadomienia na pulpicie"
+
+#~ msgid "Enable Sound"
+#~ msgstr "Włącz dźwięk"
+
+#~ msgid "Change Username"
+#~ msgstr "Zmień nazwę użytkownika"
+
+#~ msgid "Current Password"
+#~ msgstr "Aktualne hasło"
+
+#~ msgid "New Username"
+#~ msgstr "Nowa nazwa użytkownika"
+
+#~ msgid "Change Password"
+#~ msgstr "Zmień hasło"
+
+#~ msgid "New Password"
+#~ msgstr "Nowe hasło"
+
+#~ msgid "Confirm New Password"
+#~ msgstr "Potwierdź nowe hasło"
+
+#~ msgid "Password changed successfully."
+#~ msgstr "Hasło zostało pomyślnie zmienione."
+
+#~ msgid "Username changed successfully."
+#~ msgstr "Nazwa użytkownika została pomyślnie zmieniona."
+
+#~ msgid "Invalid password."
+#~ msgstr "Nieprawidłowe hasło."
+
+#~ msgid "Passwords do not match."
+#~ msgstr "Hasła nie są zgodne."
+
+#~ msgid "Username is already taken."
+#~ msgstr "Ta nazwa użytkownika jest już zajęta."
+
+#~ msgid "Invalid username."
+#~ msgstr "Nieprawidłowa nazwa użytkownika."
+
+#~ msgid "Delete Account"
+#~ msgstr "Usuń konto"
+
+#~ msgid "Are you sure you want to delete your account?"
+#~ msgstr "Czy na pewno chcesz usunąć swoje konto?"
+
+#~ msgid "This action is irreversible."
+#~ msgstr "Tej operacji nie można cofnąć."
+
+#~ msgid "Account deleted successfully."
+#~ msgstr "Konto zostało pomyślnie usunięte."
+
+#~ msgid "Error deleting account. Please try again later."
+#~ msgstr "Błąd podczas usuwania konta. Spróbuj ponownie później."
+
+#~ msgid "Email"
+#~ msgstr "Email"
+
+#~ msgid "Change Email"
+#~ msgstr "Zmień email"
+
+#~ msgid "New Email"
+#~ msgstr "Nowy email"
+
+#~ msgid "Email changed successfully."
+#~ msgstr "Email został pomyślnie zmieniony."
+
+#~ msgid "Invalid email address."
+#~ msgstr "Nieprawidłowy adres email."
+
+#~ msgid "Email is already in use."
+#~ msgstr "Ten adres email jest już używany."
+
+#~ msgid "Notifications Settings"
+#~ msgstr "Ustawienia powiadomień"
+
+#~ msgid "Enable Email Notifications"
+#~ msgstr "Włącz powiadomienia email"
+
+#~ msgid "Changes saved."
+#~ msgstr "Zmiany zostały zapisane."
+
+#~ msgid "Something went wrong."
+#~ msgstr "Coś poszło nie tak."
+
+#~ msgid "Try again later."
+#~ msgstr "Spróbuj ponownie później."
+
+#~ msgid "Password is too short."
+#~ msgstr "Hasło jest za krótkie."
+
+#~ msgid "Password must contain at least one number."
+#~ msgstr "Hasło musi zawierać przynajmniej jedną cyfrę."
+
+#~ msgid "Password must contain at least one uppercase letter."
+#~ msgstr "Hasło musi zawierać przynajmniej jedną wielką literę."
+
+#~ msgid "Password must contain at least one lowercase letter."
+#~ msgstr "Hasło musi zawierać przynajmniej jedną małą literę."
+
+#~ msgid "Password must contain at least one special character."
+#~ msgstr "Hasło musi zawierać przynajmniej jeden znak specjalny."
+
+#~ msgid "Enter your current password to confirm changes."
+#~ msgstr "Wprowadź swoje aktualne hasło, aby potwierdzić zmiany."
+
+#~ msgid "Show Password"
+#~ msgstr "Pokaż hasło"
+
+#~ msgid "Hide Password"
+#~ msgstr "Ukryj hasło"
+
+#~ msgid "Account Security"
+#~ msgstr "Bezpieczeństwo konta"
+
+#~ msgid "Two-Factor Authentication"
+#~ msgstr "Uwierzytelnianie dwuskładnikowe"
+
+#~ msgid "Enable 2FA"
+#~ msgstr "Włącz 2FA"
+
+#~ msgid "Disable 2FA"
+#~ msgstr "Wyłącz 2FA"
+
+#~ msgid "Scan this QR code with your authenticator app."
+#~ msgstr "Zeskanuj ten kod QR za pomocą aplikacji uwierzytelniającej."
+
+#~ msgid "Enter the code generated by your app."
+#~ msgstr "Wprowadź kod wygenerowany przez aplikację."
+
+#~ msgid "2FA enabled successfully."
+#~ msgstr "Uwierzytelnianie 2FA zostało pomyślnie włączone."
+
+#~ msgid "2FA disabled successfully."
+#~ msgstr "Uwierzytelnianie 2FA zostało pomyślnie wyłączone."
+
+#~ msgid "Invalid authentication code."
+#~ msgstr "Nieprawidłowy kod uwierzytelniający."
+
+#~ msgid "Backup Codes"
+#~ msgstr "Kody zapasowe"
+
+#~ msgid "Use these codes if you lose access to your authenticator."
+#~ msgstr ""
+#~ "Użyj tych kodów, jeśli utracisz dostęp do aplikacji uwierzytelniającej."
+
+#~ msgid "Keep them somewhere safe!"
+#~ msgstr "Przechowuj je w bezpiecznym miejscu!"
+
+#~ msgid "Regenerate Backup Codes"
+#~ msgstr "Wygeneruj ponownie kody zapasowe"
+
+#~ msgid "Codes regenerated."
+#~ msgstr "Kody zostały ponownie wygenerowane."
+
+#~ msgid "Are you sure you want to regenerate your backup codes?"
+#~ msgstr "Czy na pewno chcesz ponownie wygenerować swoje kody zapasowe?"
+
+#~ msgid "Previous codes will no longer work."
+#~ msgstr "Poprzednie kody nie będą już działać."
+
+#~ msgid "Download Codes"
+#~ msgstr "Pobierz kody"
+
+#~ msgid "Copy Codes"
+#~ msgstr "Skopiuj kody"
+
+#~ msgid "Copied!"
+#~ msgstr "Skopiowano!"
+
+#~ msgid "Error enabling 2FA. Please try again."
+#~ msgstr "Błąd podczas włączania 2FA. Spróbuj ponownie."
+
+#~ msgid "Error disabling 2FA. Please try again."
+#~ msgstr "Błąd podczas wyłączania 2FA. Spróbuj ponownie."
+
+msgid "Polish"
+msgstr "Polski"

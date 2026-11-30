@@ -68,10 +68,40 @@ const user = (function() {
       }
       self.elements.prompt.fadeOut(200);
     },
+    /**
+     * Inside the plvtuber.pl iframe the login page cannot load in the frame (login.plvtuber.pl
+     * refuses to be framed), so sign-in runs in a popup. The popup ends back on this origin
+     * with the session cookie set; we notice through /whoami, close it and reload the frame.
+     */
+    _initEmbeddedSignIn: function() {
+      if (window.self === window.top) return;
+      const link = self.elements.signInWith.find('a');
+      link.attr('target', '_blank'); // popup blocked: a new tab still works
+      link.on('click', function(evt) {
+        const popup = window.open('/signin', 'plvtuber-login', 'width=520,height=720');
+        if (!popup) return;
+        evt.preventDefault();
+        const loggedIn = () => fetch('/whoami', { credentials: 'same-origin', cache: 'no-store' })
+          .then(res => res.json())
+          .then(who => who && who.id !== -1)
+          .catch(() => false);
+        const timer = setInterval(async () => {
+          const closed = popup.closed;
+          if (await loggedIn()) {
+            clearInterval(timer);
+            try { popup.close(); } catch (e) {}
+            window.location.reload();
+          } else if (closed) {
+            clearInterval(timer);
+          }
+        }, 1500);
+      });
+    },
     isLoggedIn: function() {
       return self.loggedIn;
     },
     webinit: function(data) {
+      self._initEmbeddedSignIn();
       if (data.legal.termsUrl) {
         self.elements.legal.html(__('By logging in or registering, you agree to the <a href="{0}" target="_blank">terms of use</a> and <a href="{1}" target="_blank">privacy policy</a>.')
           .replace('{0}', data.legal.termsUrl)

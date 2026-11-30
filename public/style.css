@@ -2493,3 +2493,25 @@ body .emoji-picker {
         max-height: initial;
     }
 }
+
+/* PLVTuber Pixelki: countdown / ended notice above the canvas */
+#event-banner {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: min(92vw, 720px);
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(20, 20, 30, 0.88);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+#event-banner.visible {
+  display: block;
+}

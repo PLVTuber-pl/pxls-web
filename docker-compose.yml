@@ -1,0 +1,23 @@
+services:
+    frontend:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: pxls-web-frontend
+        # nginx (pxls.plvtuber.pl) proxies to this; host :3000 is taken on roshi-server.
+        ports:
+            - "127.0.0.1:4011:3000"
+        restart: unless-stopped
+        volumes:
+            # Mount config file for easy editing
+            - ./config.json5:/app/config.json5
+            # Mount public directory for static files (optional, for development)
+            - ./public:/app/public
+        environment:
+            - NODE_ENV=production
+        networks:
+            - pxls-network
+
+networks:
+  pxls-network:
+    external: true

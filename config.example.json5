@@ -5,6 +5,9 @@
   // The host to proxy back end requests to (no protocol, no trailing slash)
   proxyTo: 'localhost:4567',
 
+  // Site allowed to embed the canvas in an iframe (besides pxls-web itself)
+  embedOrigin: "http://localhost:3000",
+
   // Displayed on each page
-  title: 'pxls.space',
+  title: 'PLVTuber Pixelki',
 }

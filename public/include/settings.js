@@ -377,7 +377,8 @@ module.exports.settings = (function() {
       enable: setting('audio.enable', SettingType.TOGGLE, true, $('#setting-audio-enable')),
       alert: {
         src: setting('audio.alert.src', SettingType.TEXT, '', $('#setting-audio-alert-src')),
-        volume: setting('audio.alert.volume', SettingType.RANGE, 1, $('#setting-audio-alert-volume'))
+        // PLVTuber: 2025 players found the pixel-ready sound too loud; quieter by default
+        volume: setting('audio.alert.volume', SettingType.RANGE, 0.35, $('#setting-audio-alert-volume'))
       }
     },
     board: {

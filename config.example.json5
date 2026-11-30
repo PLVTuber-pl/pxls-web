@@ -10,4 +10,6 @@
 
   // Displayed on each page
   title: 'PLVTuber Pixelki',
+  // GA4 measurement id (same property as plvtuber.pl); empty = no analytics
+  gaMeasurementId: '',
 }

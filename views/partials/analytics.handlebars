@@ -1,0 +1,18 @@
+{{#if gaMeasurementId}}
+{{! PLVTuber: Google Analytics, the same GA4 property as plvtuber.pl (reports show the
+    pixelki.plvtuber.pl hostname). Off inside the plvtuber.pl page, which already counts
+    that visit. }}
+<script>
+  (function (id) {
+    if (window.top !== window.self) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  })('{{gaMeasurementId}}');
+</script>
+{{/if}}

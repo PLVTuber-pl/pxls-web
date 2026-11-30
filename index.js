@@ -76,6 +76,7 @@ app.use('/', async (req, res, next) => {
   if (req.path === '/') {
     res.render('index', {
       title: config.title,
+      gaMeasurementId: config.gaMeasurementId || '',
       assetVersion: ASSET_VERSION,
       lang: langCode,
       scriptLang: langCode === 'en' ? '' : '_' + langCode,
@@ -153,6 +154,7 @@ async function renderStats(req, res) {
 
   const view = {
     title: config.title,
+    gaMeasurementId: config.gaMeasurementId || '',
     assetVersion: ASSET_VERSION,
     self: name ? { name } : null,
     helpers: handlebarsHelpers((await getLanguageData(req)).poFile)

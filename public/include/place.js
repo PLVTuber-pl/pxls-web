@@ -146,12 +146,41 @@ module.exports.place = (function() {
         self.elements.cursor.hide();
       }
     },
+    showPaletteTooltip: function(button) {
+      let tip = document.getElementById('palette-tooltip');
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.id = 'palette-tooltip';
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+      }
+      tip.textContent = button.dataset.name;
+      tip.style.display = 'block';
+      const r = button.getBoundingClientRect();
+      const left = Math.min(Math.max(r.left + r.width / 2 - tip.offsetWidth / 2, 4), window.innerWidth - tip.offsetWidth - 4);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${r.top - tip.offsetHeight - 6}px`;
+    },
+    hidePaletteTooltip: function() {
+      const tip = document.getElementById('palette-tooltip');
+      if (tip) tip.style.display = 'none';
+    },
     setPalette: function(palette) {
       self.palette = palette;
+      if (!self.paletteTooltipBound) {
+        self.paletteTooltipBound = true;
+        self.elements.palette
+          .on('mouseenter', '.palette-button.no-touch[data-name]', function() { self.showPaletteTooltip(this); })
+          .on('mouseleave click', '.palette-button', self.hidePaletteTooltip);
+        self.elements.palette.on('scroll', self.hidePaletteTooltip);
+      }
       self.elements.palette.find('.palette-button').remove().end().append(
         $.map(self.palette, function(color, idx) {
+          // aria-label instead of title: the browser's title tooltip waits about a second;
+          // the colour name shows at once in #palette-tooltip (see showPaletteTooltip).
           return $('<button>')
-            .attr('title', color.name)
+            .attr('aria-label', color.name)
+            .attr('data-name', color.name)
             .attr('type', 'button')
             .attr('data-idx', idx)
             .addClass('palette-button')

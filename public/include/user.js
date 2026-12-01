@@ -70,31 +70,67 @@ const user = (function() {
     },
     /**
      * Inside the plvtuber.pl iframe the login page cannot load in the frame (login.plvtuber.pl
-     * refuses to be framed), so sign-in runs in a popup. The popup ends back on this origin
-     * with the session cookie set; we notice through /whoami, close it and reload the frame.
+     * refuses to be framed), so sign-in runs in a popup. login.plvtuber.pl sends
+     * Cross-Origin-Opener-Policy: same-origin, which cuts the popup off from the frame: the
+     * frame then sees popup.closed === true and the popup loses window.opener and its name.
+     * So the two talk through localStorage (same origin, same site, shared): the frame marks a
+     * pending login, the popup ends back here signed in, writes "signed in" and closes, and the
+     * frame (storage event, or polling /whoami as a fallback) reloads. If the frame still is not
+     * signed in afterwards (browsers that keep the frame's cookies apart, e.g. Brave shields),
+     * it points the player to a new tab.
      */
+    _whoamiLoggedIn: () => fetch('/whoami', { credentials: 'same-origin', cache: 'no-store' })
+      .then(res => res.json())
+      .then(who => !!who && who.id !== -1)
+      .catch(() => false),
     _initEmbeddedSignIn: function() {
-      if (window.self === window.top) return;
+      const PENDING = 'pixelki.popupLogin';
+      const DONE = 'pixelki.popupLoginDone';
+      const read = (key) => { try { return parseInt(localStorage.getItem(key)) || 0; } catch (e) { return 0; } };
+      const write = (key, value) => { try { if (value == null) localStorage.removeItem(key); else localStorage.setItem(key, String(value)); } catch (e) {} };
+
+      if (window.self === window.top) {
+        // The popup (or a new tab) after sign-in: report back if a framed canvas is waiting.
+        if (Date.now() - read(PENDING) < 10 * 60 * 1000) {
+          self._whoamiLoggedIn().then(loggedIn => {
+            if (!loggedIn) return;
+            write(PENDING, null);
+            write(DONE, Date.now());
+            window.close(); // works for the popup; a normal tab just stays on the canvas
+          });
+        }
+        return;
+      }
+
       const link = self.elements.signInWith.find('a');
       link.attr('target', '_blank'); // popup blocked: a new tab still works
+      let finished = false;
+      const finish = async () => {
+        if (finished) return;
+        if (await self._whoamiLoggedIn()) {
+          finished = true;
+          window.location.reload();
+          return true;
+        }
+        return false;
+      };
+      window.addEventListener('storage', async (evt) => {
+        if (evt.key !== DONE || !evt.newValue) return;
+        if (!(await finish())) {
+          modal.showText('Logowanie się udało, ale przeglądarka nie przekazała go do płótna osadzonego na plvtuber.pl (np. przez ochronę prywatności). Otwórz płótno w nowej karcie: pixelki.plvtuber.pl', { title: 'Zaloguj się w nowej karcie' });
+        }
+      });
       link.on('click', function(evt) {
+        write(PENDING, Date.now());
         const popup = window.open('/signin', 'plvtuber-login', 'width=520,height=720');
-        if (!popup) return;
+        if (!popup) return; // the link's target=_blank opens a tab; that tab reports back too
         evt.preventDefault();
-        const loggedIn = () => fetch('/whoami', { credentials: 'same-origin', cache: 'no-store' })
-          .then(res => res.json())
-          .then(who => who && who.id !== -1)
-          .catch(() => false);
+        // Fallback polling; popup.closed is not reliable here (see above), so poll for a while.
+        const started = Date.now();
         const timer = setInterval(async () => {
-          const closed = popup.closed;
-          if (await loggedIn()) {
-            clearInterval(timer);
-            try { popup.close(); } catch (e) {}
-            window.location.reload();
-          } else if (closed) {
-            clearInterval(timer);
-          }
-        }, 1500);
+          if (finished || Date.now() - started > 10 * 60 * 1000) { clearInterval(timer); return; }
+          if (await finish()) clearInterval(timer);
+        }, 2000);
       });
     },
     isLoggedIn: function() {

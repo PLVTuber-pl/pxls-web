@@ -194,7 +194,14 @@ async function renderStats(req, res) {
       })()
     },
     topCanvas: ranking(stats.topCanvas),
-    topAllTime: ranking(stats.topAllTime),
+    // The all-time ranking is hidden on the page (the user's choice); the API still has it.
+    topFactions: (stats.topFactions || []).map((f, i) => ({
+      ...f,
+      place: i + 1,
+      pixelsFmt: plNumber.format(f.pixels),
+      membersFmt: plNumber.format(f.members),
+      colorHex: '#' + (f.color >>> 0 & 0xFFFFFF).toString(16).padStart(6, '0')
+    })),
     colors: placedColors.map(c => ({
       ...c,
       placedFmt: plNumber.format(c.placed),

@@ -45,15 +45,16 @@
                 {{/if}}
             </section>
             <section class="stats-card">
-                <h2>Ranking wszech czasów</h2>
-                {{#if topAllTime.length}}
+                <h2>Ranking frakcji</h2>
+                {{#if topFactions.length}}
                 <table class="rank">
-                    {{#each topAllTime}}
-                    <tr{{#if me}} class="me"{{/if}}><td class="n">{{place}}.</td><td><a href="/profile/{{name}}">{{name}}</a></td><td class="c">{{pixelsFmt}}</td></tr>
+                    {{#each topFactions}}
+                    <tr><td class="n">{{place}}.</td><td><span class="faction-dot" style="background: {{colorHex}};"></span><b>[{{tag}}]</b> {{name}} <span class="faction-members">{{membersFmt}} os.</span></td><td class="c">{{pixelsFmt}}</td></tr>
                     {{/each}}
                 </table>
+                <p class="faction-note mb-0">Suma pikseli postawionych przez członków w tej edycji.</p>
                 {{else}}
-                <p class="empty mb-0">Nikt jeszcze nie postawił piksela.</p>
+                <p class="empty mb-0">Nie ma jeszcze żadnej frakcji.</p>
                 {{/if}}
             </section>
         </div>

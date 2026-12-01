@@ -4,6 +4,8 @@
 // the server batches positions four times a second and sends `cursors` packets with the
 // changed ones and the ids that went away. Markers glide to new positions so 4 updates a
 // second still look smooth, and follow the board while it is panned or zoomed.
+// A player's displayed faction shows before the nick as "[TAG] nick", in the faction's
+// colour, following the chat setting "Pokaż tagi frakcji" (chat.factiontags.enable).
 const { socket } = require('./socket');
 const { settings } = require('./settings');
 
@@ -38,6 +40,9 @@ module.exports.cursors = (function() {
       });
       settings.board.cursors.share.listen(function(value) {
         if (!value) self.hide();
+      });
+      settings.chat.factiontags.enable.listen(function(value) {
+        self.layer.classList.toggle('no-tags', !value);
       });
 
       // Board rendering differs by browser (canvas or a zoomed image), so listen on the
@@ -110,18 +115,39 @@ module.exports.cursors = (function() {
         let c = self.others.get(cur.id);
         if (!c) {
           const color = COLORS[Math.abs(cur.id) % COLORS.length];
+          const tagEl = crel('span', { class: 'remote-cursor-tag' });
           const el = crel('div', { class: 'remote-cursor', style: '--cursor-color: ' + color },
             crel('span', { class: 'remote-cursor-dot' }),
-            crel('span', { class: 'remote-cursor-name' }, cur.name)
+            crel('span', { class: 'remote-cursor-name' }, tagEl, document.createTextNode(cur.name))
           );
           self.layer.appendChild(el);
-          c = { name: cur.name, x: cur.x, y: cur.y, sx: cur.x, sy: cur.y, el: el };
+          c = { name: cur.name, x: cur.x, y: cur.y, sx: cur.x, sy: cur.y, el: el, tagEl: tagEl, tag: undefined, tagColor: undefined };
           self.others.set(cur.id, c);
         }
+        self.setTag(c, cur.tag || null, cur.tagColor == null ? null : cur.tagColor);
         c.x = cur.x;
         c.y = cur.y;
       });
       self.animate();
+    },
+
+    setTag: function(c, tag, tagColor) {
+      if (c.tag === tag && c.tagColor === tagColor) return;
+      c.tag = tag;
+      c.tagColor = tagColor;
+      c.tagEl.textContent = tag ? '[' + tag + ']' : '';
+      c.tagEl.classList.toggle('empty', !tag);
+      const hex = '#' + ('000000' + ((tagColor || 0) >>> 0).toString(16)).slice(-6);
+      c.tagEl.style.color = tagColor == null ? '' : self.readableOnWhite(hex);
+    },
+
+    // The tag sits on a white chip; a very light faction colour would vanish there.
+    readableOnWhite: function(hex) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.72 ? '#1f1e26' : hex;
     },
 
     animate: function() {

@@ -394,6 +394,20 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
     white-space: nowrap;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
+/* displayed faction before the nick: "[TAG] nick", tag in the faction colour on a white chip */
+.remote-cursor-tag {
+    display: inline-block;
+    margin: 0 5px 0 -3px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--cursor-color);
+    font-weight: 700;
+}
+.remote-cursor-tag.empty,
+#cursor-layer.no-tags .remote-cursor-tag {
+    display: none;
+}
 /* zoomed far out: just the dots, so a busy canvas stays readable */
 .remote-cursor.far .remote-cursor-name {
     display: none;

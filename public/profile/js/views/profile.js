@@ -316,6 +316,13 @@ function popFactionModal(isEdit = false, data = {}) {
 
   const txtFactionName = crel('input', { type: 'text', autocomplete: 'disabled', class: 'form-control', maxLength: _nameMax, required: 'true', value: data.name || '' });
   const txtFactionTag = crel('input', { type: 'text', autocomplete: 'disabled', class: 'form-control', maxLength: _tagMax, required: 'true', value: data.tag || '' });
+  // PLVTuber: tags are capitals; the server uppercases too, this just shows it while typing.
+  txtFactionTag.style.textTransform = 'uppercase';
+  txtFactionTag.addEventListener('input', function() {
+    const pos = this.selectionStart;
+    this.value = this.value.toLocaleUpperCase('pl-PL');
+    this.setSelectionRange(pos, pos);
+  });
   const txtFactionColor = crel('input', { type: 'color', autocomplete: 'disabled', class: 'form-control', required: 'true', value: isEdit ? intToHex(data.color >> 0) : '#000000' });
   const btnCancel = crel('button', { class: 'btn btn-secondary ml-1', 'data-dismiss': 'modal', type: 'button' }, 'Cancel');
   const btnSave = crel('button', { class: 'btn btn-primary ml-1', type: 'submit' }, isEdit ? 'Update' : 'Create');

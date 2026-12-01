@@ -344,6 +344,15 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
     box-shadow: 0 2px 14px rgba(23, 24, 40, 0.14);
 }
 
+/* chat: room between the last message and the input box. Upstream leaves the list ending
+   exactly where the input starts, so the input's focus ring and the list's scrollbar touched. */
+.chat-wrapper ul.chat-body {
+    height: calc(100% - 5.25rem);
+}
+.chat-wrapper .chat-controls textarea:focus-visible {
+    outline-offset: 0;
+}
+
 /* chat: "log in to chat" / rate-limit overlay */
 .chat-ratelimit-overlay {
     background-color: color-mix(in srgb, var(--panel-background, #fff) 90%, transparent);

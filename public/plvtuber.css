@@ -424,3 +424,15 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
 @media (prefers-reduced-motion: reduce) {
     .remote-cursor { will-change: auto; }
 }
+
+/* own profile button next to info/FAQ (an <a>, so match the buttons' look) */
+a#profile-button,
+a#profile-button:hover,
+a#profile-button:visited {
+    color: var(--general-text-color);
+    text-decoration: none;
+    line-height: 1;
+}
+a#profile-button:hover {
+    color: var(--plvt-accent);
+}

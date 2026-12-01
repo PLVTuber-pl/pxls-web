@@ -125,6 +125,7 @@ const user = (function() {
           window.deInitAdmin();
         }
         self.loggedIn = false;
+        $('#profile-button').hide();
         $(window).trigger('pxls:user:loginState', [false]);
         socket.reconnectSocket();
       });
@@ -192,6 +193,7 @@ const user = (function() {
         chat.updateSelectedNameColor(data.chatNameColor);
         self.roles = data.roles;
         self.updateAccountSettings(data.allLogins);
+        $('#profile-button').attr('href', `/profile/${data.username}`).show();
         $(window).trigger('pxls:user:loginState', [true]);
         self.renameRequested = data.renameRequested;
         self.elements.loginOverlay.fadeOut(200);

@@ -96,7 +96,7 @@ async function initFactionSearch() {
                 );
                 const btnJoin = crel('button', { class: 'btn btn-sm btn-success ml-1' },
                   crel('i', { class: 'fas fa-user-plus mr-1' }),
-                  x.userJoined === true ? 'Already Joined' : 'Join'
+                  x.userJoined === true ? 'Już w frakcji' : 'Dołącz'
                 );
                 btnJoin.disabled = x.userJoined === true;
 
@@ -106,7 +106,7 @@ async function initFactionSearch() {
                       btnCollapseToggle
                     ),
                     crel('div', { class: 'd-flex flex-grow-1 justify-content-between align-items-center' },
-                      crel('span', { class: 'faction-name' }, `(ID: ${x.id}) [${x.tag}] ${x.name}, from ${x.owner}`),
+                      crel('span', { class: 'faction-name' }, `(ID: ${x.id}) [${x.tag}] ${x.name}, właściciel: ${x.owner}`),
                       crel('div', { class: 'd-inline-block' },
                         btnJoin
                       )
@@ -121,7 +121,7 @@ async function initFactionSearch() {
                             crel('td', { class: 'text-left' }, x.id)
                           ),
                           crel('tr',
-                            crel('th', { class: 'text-right pr-3' }, 'Name'),
+                            crel('th', { class: 'text-right pr-3' }, 'Nazwa'),
                             crel('td', { class: 'text-left' }, x.name)
                           ),
                           crel('tr',
@@ -129,19 +129,19 @@ async function initFactionSearch() {
                             crel('td', { class: 'text-left' }, x.tag)
                           ),
                           crel('tr',
-                            crel('th', { class: 'text-right pr-3' }, 'Owner'),
+                            crel('th', { class: 'text-right pr-3' }, 'Właściciel'),
                             crel('td', { class: 'text-left' }, crel('a', { href: `/profile/${x.owner}`, target: '_blank' }, x.owner))
                           ),
                           crel('tr',
-                            crel('th', { class: 'text-right pr-3' }, 'Member Count'),
+                            crel('th', { class: 'text-right pr-3' }, 'Liczba członków'),
                             crel('td', { class: 'text-left' }, x.memberCount || -1)
                           ),
                           crel('tr',
-                            crel('th', { class: 'text-right pr-3' }, 'Created Date'),
+                            crel('th', { class: 'text-right pr-3' }, 'Data założenia'),
                             crel('td', { class: 'text-left' }, new Date(x.creation_ms).toString())
                           ),
                           crel('tr',
-                            crel('th', { class: 'text-right pr-3' }, 'Created Canvas'),
+                            crel('th', { class: 'text-right pr-3' }, 'Płótno założenia'),
                             crel('td', { class: 'text-left' }, x.canvasCode)
                           )
                         )
@@ -153,15 +153,15 @@ async function initFactionSearch() {
                   handleCollapseIconToggle(card.querySelector('.body-collapse-target'), this.querySelector('.fas'));
                 });
                 btnJoin.addEventListener('click', async function() {
-                  if (await popConfirmDialog('Are you sure you want to join this faction?') === true) {
+                  if (await popConfirmDialog('Na pewno dołączyć do tej frakcji?') === true) {
                     let res;
                     try {
                       res = await putJSON(`/factions/${x.id}`, { joinState: true });
                     } catch (e) {}
                     if (res && res.success === true) {
-                      _reloadPageWithStatus(true, 'Faction Joined');
+                      _reloadPageWithStatus(true, 'Dołączono do frakcji');
                     } else {
-                      new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+                      new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
                     }
                   }
                 });
@@ -170,14 +170,14 @@ async function initFactionSearch() {
             );
           } else {
             if (offset === 0) {
-              searchTarget.innerHTML = '<p class="text-muted text-center">No results for this search term.</p>';
+              searchTarget.innerHTML = '<p class="text-muted text-center">Brak wyników dla tego wyszukiwania.</p>';
             } else {
               if (btnLoadMore) { btnLoadMore.disabled = true; }
             }
           }
         }
       } else {
-        alert((res && res.details) || 'An unknown error occurred. Please try again later.');
+        alert((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.');
       }
       lastQuery = curQuery;
       btnSearch.innerHTML = oldHtml;
@@ -196,57 +196,57 @@ async function handleFactionAction() {
   if (!fid) return;
   switch (action) {
     case 'factiondelete': {
-      if (await popConfirmDialog('Are you sure you want to delete this faction? This cannot be undone!') === true) {
+      if (await popConfirmDialog('Na pewno usunąć tę frakcję? Tego nie da się cofnąć!') === true) {
         let res;
         try {
           res = await deleteJSON(`/factions/${fid}`);
         } catch (e) {}
         if (res && res.success === true) {
-          _reloadPageWithStatus(true, 'Faction Deleted');
+          _reloadPageWithStatus(true, 'Usunięto frakcję');
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
     }
     case 'factionremovedisplayed': {
-      if (await popConfirmDialog('Are you sure you want to remove this from your displayed status? It will no longer show up next to your name in chat.') === true) {
+      if (await popConfirmDialog('Na pewno przestać wyświetlać tę frakcję? Jej tag zniknie sprzed Twojego nicku na czacie i na płótnie.') === true) {
         let res;
         try {
           res = await putJSON(`/factions/${fid}`, { displayed: false });
         } catch (e) {}
         if (res && res.success === true) {
-          _reloadPageWithStatus(true, 'Displayed faction updated');
+          _reloadPageWithStatus(true, 'Zmieniono wyświetlaną frakcję');
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
     }
     case 'factionsetdisplayed': {
-      if (await popConfirmDialog('Are you sure you want to set this as your displayed status? It will show up next to your name in chat.') === true) {
+      if (await popConfirmDialog('Ustawić tę frakcję jako wyświetlaną? Jej tag pojawi się przed Twoim nickiem na czacie i na płótnie.') === true) {
         let res;
         try {
           res = await putJSON(`/factions/${fid}`, { displayed: true });
         } catch (e) {}
         if (res && res.success === true) {
-          _reloadPageWithStatus(true, 'Displayed faction updated');
+          _reloadPageWithStatus(true, 'Zmieniono wyświetlaną frakcję');
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
     }
     case 'factionleave': {
-      if (await popConfirmDialog('Are you sure you want to leave this faction? You will have to find it again in the factions list if you want to rejoin.') === true) {
+      if (await popConfirmDialog('Na pewno opuścić tę frakcję? Aby wrócić, trzeba ją znowu wyszukać i dołączyć.') === true) {
         let res;
         try {
           res = await putJSON(`/factions/${fid}`, { joinState: false });
         } catch (e) {}
         if (res && res.success === true) {
-          _reloadPageWithStatus(true, 'Left Faction');
+          _reloadPageWithStatus(true, 'Opuszczono frakcję');
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
@@ -271,9 +271,9 @@ async function handleFactionSubaction() {
           res = await putJSON(`/factions/${fid}`, { newOwner: member });
         } catch (e) {}
         if (res && res.success === true) {
-          _reloadPageWithStatus(true, 'Faction ownership transfered');
+          _reloadPageWithStatus(true, 'Przeniesiono własność frakcji');
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
@@ -287,7 +287,7 @@ async function handleFactionSubaction() {
         if (res && res.success === true) {
           _reloadPageWithStatus(true, `${member} has been banned from the faction`);
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
@@ -301,7 +301,7 @@ async function handleFactionSubaction() {
         if (res && res.success === true) {
           _reloadPageWithStatus(true, `${member} was unbanned from the faction`);
         } else {
-          new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+          new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         }
       }
       break;
@@ -324,32 +324,32 @@ function popFactionModal(isEdit = false, data = {}) {
     this.setSelectionRange(pos, pos);
   });
   const txtFactionColor = crel('input', { type: 'color', autocomplete: 'disabled', class: 'form-control', required: 'true', value: isEdit ? intToHex(data.color >> 0) : '#000000' });
-  const btnCancel = crel('button', { class: 'btn btn-secondary ml-1', 'data-dismiss': 'modal', type: 'button' }, 'Cancel');
-  const btnSave = crel('button', { class: 'btn btn-primary ml-1', type: 'submit' }, isEdit ? 'Update' : 'Create');
+  const btnCancel = crel('button', { class: 'btn btn-secondary ml-1', 'data-dismiss': 'modal', type: 'button' }, 'Anuluj');
+  const btnSave = crel('button', { class: 'btn btn-primary ml-1', type: 'submit' }, isEdit ? 'Zapisz' : 'Utwórz');
   const frmMain = crel('form', { action: '#', method: 'POST' }, // abusing forms for required input checks
-    crel('h5', { class: 'mx-0 mt-0 mb-3' }, 'Faction Details'),
+    crel('h5', { class: 'mx-0 mt-0 mb-3' }, 'Dane frakcji'),
     crel('div', { class: 'ml-3' },
       crel('div', { class: 'input-group my-0' },
         crel('div', { class: 'input-group-prepend' },
-          crel('span', { class: 'input-group-text' }, 'Faction Name:')
+          crel('span', { class: 'input-group-text' }, 'Nazwa:')
         ),
         txtFactionName
       ),
       crel('small', { class: 'text-muted' }, `The name of your faction will be displayed when your tag is hovered in chat. Maximum of ${_nameMax} characters.`),
       crel('div', { class: 'input-group mt-3 mb-0' },
         crel('div', { class: 'input-group-prepend' },
-          crel('span', { class: 'input-group-text' }, 'Faction Tag:')
+          crel('span', { class: 'input-group-text' }, 'Tag:')
         ),
         txtFactionTag
       ),
       crel('small', { class: 'text-muted' }, `Your tag is displayed next to your name in chat. Maximum of ${_tagMax} characters.`),
       crel('div', { class: 'input-group mt-3 mb-0' },
         crel('div', { class: 'input-group-prepend' },
-          crel('span', { class: 'input-group-text' }, 'Faction Color:')
+          crel('span', { class: 'input-group-text' }, 'Kolor:')
         ),
         txtFactionColor
       ),
-      crel('small', { class: 'text-muted' }, 'Your faction color changes your tag color in chat.'),
+      crel('small', { class: 'text-muted' }, 'Kolor frakcji to kolor jej tagu na czacie i na płótnie.'),
       crel('div', { class: 'mt-3 text-right' },
         btnCancel,
         btnSave
@@ -368,7 +368,7 @@ function popFactionModal(isEdit = false, data = {}) {
     txtFactionTag.disabled = true;
     btnCancel.disabled = true;
     btnSave.disabled = true;
-    btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Working...';
+    btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Zapisywanie...';
 
     try {
       const endpoint = isEdit ? `/factions/${data.fid}` : '/factions';
@@ -378,11 +378,11 @@ function popFactionModal(isEdit = false, data = {}) {
         res = await (isEdit ? putJSON : postJSON)(endpoint, _toPost);
       } catch (e) {}
       if (res && res.success === true) {
-        _reloadPageWithStatus(true, `Faction ${isEdit ? 'edit' : 'creat'}ed`);
+        _reloadPageWithStatus(true, (isEdit ? 'Zapisano zmiany frakcji' : 'Utworzono frakcję'));
       } else {
-        new SLIDEIN.Slidein((res && res.details) || 'An unknown error occurred. Please try again later.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
+        new SLIDEIN.Slidein((res && res.details) || 'Wystąpił nieznany błąd. Spróbuj ponownie później.', null, SLIDEIN.SLIDEIN_TYPES.DANGER).show().closeAfter(10e3);
         btnCancel.disabled = false;
-        btnSave.innerHTML = 'Create';
+        btnSave.innerHTML = isEdit ? 'Zapisz' : 'Utwórz';
       }
     } catch (e) {} finally {
       txtFactionName.disabled = false;
@@ -397,7 +397,7 @@ function popFactionModal(isEdit = false, data = {}) {
     crel('div', { class: 'modal-dialog' },
       crel('div', { class: 'modal-content' },
         crel('div', { class: 'modal-header' },
-          crel('h5', { class: 'modal-title' }, `${isEdit ? 'Edit' : 'Create'} Faction`)
+          crel('h5', { class: 'modal-title' }, isEdit ? 'Edytuj frakcję' : 'Utwórz frakcję')
         ),
         crel('div', { class: 'modal-body' },
           frmMain

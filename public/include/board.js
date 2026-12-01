@@ -486,6 +486,9 @@ const board = (function() {
         self.webInfo = data;
         lookup.webinit();
         overlays.webinit(data);
+        // Upstream dropped this call with the OpenID login; we need it for sign-in inside the
+        // plvtuber.pl iframe (popup instead of navigating the frame to login.plvtuber.pl).
+        require('./user').user.webinit(data);
         self.width = data.width;
         self.height = data.height;
         place.setPalette(data.palette);

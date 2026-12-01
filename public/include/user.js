@@ -102,7 +102,7 @@ const user = (function() {
     },
     webinit: function(data) {
       self._initEmbeddedSignIn();
-      if (data.legal.termsUrl) {
+      if (data.legal && data.legal.termsUrl) {
         self.elements.legal.html(__('By logging in or registering, you agree to the <a href="{0}" target="_blank">terms of use</a> and <a href="{1}" target="_blank">privacy policy</a>.')
           .replace('{0}', data.legal.termsUrl)
           .replace('{1}', data.legal.privacyUrl));

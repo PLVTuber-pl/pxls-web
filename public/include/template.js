@@ -252,10 +252,14 @@ module.exports.template = (function() {
       }
 
       const newConvertMode = options.convertMode !== self.options.convertMode;
+      const wasUsed = self.options.use === true;
 
       self.options = options;
 
       if (options.url.length === 0 || options.use === false) {
+        // Forget the saved template only when the player clears its link. Hiding it (V key,
+        // checkbox) or a failed image load keeps it for the next visit.
+        if (wasUsed && options.url.length === 0) self.forgetSaved();
         self.options.use = false;
         board.update(true);
         ['template', 'ox', 'oy', 'tw', 'title', 'convert'].forEach(x => query.remove(x, true));
@@ -272,6 +276,7 @@ module.exports.template = (function() {
         [['url', 'template'], ['x', 'ox'], ['y', 'oy'], ['width', 'tw'], ['title', 'title'], ['convertMode', 'convert']].forEach(x => {
           query.set(x[1], self.options[x[0]], true);
         });
+        self.save();
       }
 
       if (self.elements.styleImage.prop('src') !== self.options.style) {
@@ -540,9 +545,37 @@ module.exports.template = (function() {
 
       self.initCORS(data.corsBase, data.corsParam);
 
+      // A link with its own template wins; otherwise bring back the last one used in this browser.
+      if (!query.get('template')) {
+        const saved = self.loadSaved();
+        if (saved) {
+          self.queueUpdate({ template: saved.url, ox: saved.x, oy: saved.y, tw: saved.width, title: saved.title || '', convert: saved.convertMode, use: true });
+        }
+      }
+
       if (!self.loading) {
         self.rasterizeTemplate();
       }
+    },
+    // PLVTuber: the template lives in the page address only, so it was lost when the canvas
+    // was opened without that link. The last template is kept in this browser instead.
+    SAVED_KEY: 'pixelki.template',
+    save() {
+      try {
+        const { url, x, y, width, title, convertMode } = self.options;
+        localStorage.setItem(self.SAVED_KEY, JSON.stringify({ url, x, y, width, title, convertMode }));
+      } catch (e) {}
+    },
+    loadSaved() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(self.SAVED_KEY));
+        return saved && typeof saved.url === 'string' && saved.url.length ? saved : null;
+      } catch (e) {
+        return null;
+      }
+    },
+    forgetSaved() {
+      try { localStorage.removeItem(self.SAVED_KEY); } catch (e) {}
     },
     stopDragging: function() {
       if (self.options.use) {

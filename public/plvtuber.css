@@ -436,3 +436,12 @@ a#profile-button:visited {
 a#profile-button:hover {
     color: var(--plvt-accent);
 }
+
+/* Countdown to the next stacked pixel, under "Piksele: n/6". */
+#stack-timer {
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+#stack-timer i {
+    margin-inline-end: 0.25em;
+}

@@ -17,6 +17,8 @@ const uiHelper = (function() {
     _workerIsTabFocused: false,
     pixelsAvailable: -1,
     maxStacked: -1,
+    nextStackAt: null,
+    nextStackTimeout: null,
     _alertUpdateTimer: false,
     initTitle: '',
     isLoadingBubbleShown: false,
@@ -461,6 +463,8 @@ const uiHelper = (function() {
     },
     _initStack: function() {
       socket.on('pixels', function(data) {
+        // nextStackIn: seconds until the server adds the next stacked pixel (absent when the stack is full).
+        self.nextStackAt = data.nextStackIn == null ? null : Date.now() + data.nextStackIn * 1000;
         self.updateAvailable(data.count, data.cause);
       });
     },
@@ -659,6 +663,7 @@ const uiHelper = (function() {
     updateAvailable: function(count, cause) {
       self.elements.stackCount.text(`${count}/${self.maxStacked}`);
       self.pixelsAvailable = count;
+      self._tickNextStack();
       document.title = uiHelper.getTitle();
       if (cause === 'gain' || cause === 'stackGain') {
         self.animateMainBubble(settings.ui.bubble.animation.get().split(' '));
@@ -666,6 +671,23 @@ const uiHelper = (function() {
       if (count > 0 && cause === 'stackGain') {
         timer.playAudio();
       }
+    },
+    // Countdown to the next stacked pixel, shown while at least one pixel is ready (with 0 the cooldown timer shows).
+    _tickNextStack() {
+      clearTimeout(self.nextStackTimeout);
+      const box = document.getElementById('stack-timer');
+      if (!box) return;
+      if (self.nextStackAt == null || self.pixelsAvailable < 1 || self.pixelsAvailable >= self.maxStacked) {
+        box.style.display = 'none';
+        return;
+      }
+      const left = Math.max(0, Math.ceil((self.nextStackAt - Date.now()) / 1000));
+      const mins = Math.floor(left / 60).toString().padStart(2, '0');
+      const secs = (left % 60).toString().padStart(2, '0');
+      document.getElementById('stack-timer-text').textContent =
+        left > 0 ? `Kolejny piksel za ${mins}:${secs}` : 'Kolejny piksel za chwilę';
+      box.style.display = '';
+      if (left > 0) self.nextStackTimeout = setTimeout(self._tickNextStack, 1000);
     },
     setMax(maxStacked) {
       self.maxStacked = maxStacked + 1;

@@ -461,3 +461,8 @@ a#profile-button:hover {
     white-space: nowrap;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
+
+/* Embedded on plvtuber.pl: the page around the canvas shows the login bar instead. */
+html.embedded #login-overlay {
+    display: none !important;
+}

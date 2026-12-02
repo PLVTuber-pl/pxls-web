@@ -87,8 +87,12 @@ module.exports.template = (function() {
       try {
         url = new URL(location);
       } catch (e) {
-        // invalid URLs fail silently.
-        return location;
+        // PLVTuber: not an address at all (e.g. pasted pixel info). Fetching it as-is made the
+        // browser request it as a path on this site and fail with HTTP 414; loadImage explains instead.
+        return null;
+      }
+      if (!['http:', 'https:', 'data:'].includes(url.protocol)) {
+        return null;
       }
 
       if (url.protocol === 'data:' || self.corsProxy.safeHosts.some(h => url.hostname.endsWith(h))) {
@@ -132,7 +136,15 @@ module.exports.template = (function() {
 
         if (self.options.url === undefined) return;
 
-        fetch(await self.cors(self.options.url), {
+        const source = await self.cors(self.options.url);
+        if (source === null) {
+          self.elements.imageErrorWarning.text(__('This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer.'));
+          self.elements.imageErrorWarning.show();
+          self.loading = false;
+          return;
+        }
+
+        fetch(source, {
           method: 'GET',
           credentials: 'omit'
         }).then(response => {
@@ -148,7 +160,7 @@ module.exports.template = (function() {
           };
           reader.readAsDataURL(blob);
         }).catch(error => {
-          self.elements.imageErrorWarning.text(`Error loading template image: ${error}`);
+          self.elements.imageErrorWarning.text(__('Could not load the template image:') + ' ' + error.message);
           self.elements.imageErrorWarning.show();
         }).finally(() => {
           self.loading = false;
@@ -281,6 +293,8 @@ module.exports.template = (function() {
 
       if (self.elements.styleImage.prop('src') !== self.options.style) {
         self.cors(self.options.style).then(url => {
+          // no style ("Use Source Style") or not an address: nothing to load
+          if (url === null) return;
           fetch(url, {
             method: 'GET',
             credentials: 'omit'

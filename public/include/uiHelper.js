@@ -133,10 +133,8 @@ const uiHelper = (function() {
           crel('span', `Sent from ${data.sender || '$Unknown'}`)
         ), { closeExisting: false, clickClose: false });
       });
-      socket.on('received_report', (data) => {
-        const type = data.report_type.toLowerCase();
-        new SLIDEIN.Slidein(__(`A new ${type} report has been received.`), 'info-circle').show().closeAfter(3000);
-      });
+      // PLVTuber: new-report pop-ups are shown by the mod panel (admin.js), which can open
+      // the report list from them.
 
       const _states = ls.get('settings.collapse.states');
       if (_states) {

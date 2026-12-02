@@ -364,6 +364,299 @@
       popUnban: self.popUnban
     };
   })();
+  // PLVTuber: reports. Players report pixels and chat messages, and the server files its own
+  // report when an account signs in from an IP another account used. This lists them all,
+  // keeps a live count on the MOD panel, and lets a moderator claim, close with a note,
+  // reopen, jump to the pixel, check the accounts involved and look for accounts on the same IP.
+  const reports = (function () {
+    const KIND_LABELS = {
+      canvas: __('Canvas'),
+      chat: __('Chat'),
+      system: __('Automatic (IP match)')
+    };
+    const QUICK_NOTES = [
+      __('Account banned'),
+      __('No rule broken'),
+      __('Duplicate of another report'),
+      __('Already handled')
+    ];
+    const self = {
+      status: 'open',
+      items: [],
+      openCount: 0,
+      loading: false,
+      modalEl: null,
+      bodyEl: null,
+      badgeEl: null,
+      active: false,
+      init: function () {
+        self.active = true;
+        self.badgeEl = crel('span', { class: 'admin-reports-badge hidden' }, '0');
+        // The socket has no way to remove a listener, and the admin script is set up again
+        // on every sign-in, so listeners of an old setup check `active` and do nothing.
+        admin.socket.on('received_report', self.onReceived);
+        admin.socket.on('report_updated', self.onUpdated);
+        self.fetch();
+      },
+      deinit: function () {
+        if (!self.active) return;
+        self.active = false;
+        self.close();
+      },
+      canManage: function () {
+        return admin.user.hasPermission('reports.manage');
+      },
+      button: function () {
+        const button = crel('button', { class: 'text-button admin-reports-button', type: 'button' },
+          crel('i', { class: 'fas fa-flag' }), ' ', __('Reports'), ' ', self.badgeEl);
+        button.addEventListener('click', () => self.open());
+        return button;
+      },
+      setCount: function (n) {
+        self.openCount = n >> 0;
+        self.badgeEl.textContent = String(self.openCount);
+        self.badgeEl.classList.toggle('hidden', self.openCount === 0);
+        if (self.tabCountEl) self.tabCountEl.textContent = String(self.openCount);
+      },
+      onReceived: function (data) {
+        if (!self.active) return;
+        const text = data.report_type === 'CHAT'
+          ? __('A new chat report has been received.')
+          : __('A new canvas report has been received.');
+        const content = crel('p', { class: 'admin-reports-slidein' }, text, ' ', crel('u', __('Open reports')));
+        content.addEventListener('click', () => self.open());
+        new SLIDEIN.Slidein(content, 'flag').show().closeAfter(8000);
+        self.fetch();
+      },
+      onUpdated: function (data) {
+        if (!self.active) return;
+        self.setCount(data.openCount);
+        if (self.modalEl) self.fetch();
+      },
+      fetch: function () {
+        self.loading = true;
+        if (self.modalEl) self.render();
+        $.getJSON('/admin/reports', { status: self.status }).done(function (data) {
+          self.items = data.reports || [];
+          self.setCount(data.openCount);
+        }).fail(function () {
+          self.items = null;
+        }).always(function () {
+          self.loading = false;
+          if (self.modalEl) self.render();
+        });
+      },
+      open: function () {
+        if (self.modalEl && document.body.contains(self.modalEl)) {
+          self.fetch();
+          return;
+        }
+        self.bodyEl = crel('div', { class: 'admin-reports' });
+        self.modalEl = admin.modal.buildDom(crel('h2', { class: 'modal-title' }, __('Reports')), self.bodyEl);
+        self.modalEl.classList.add('admin-reports-modal');
+        admin.modal.show(self.modalEl, { closeExisting: true }).on($.modal.AFTER_CLOSE, function () {
+          self.modalEl = null;
+          self.bodyEl = null;
+        });
+        self.fetch();
+      },
+      close: function () {
+        if (self.modalEl) admin.modal.closeAll();
+        self.modalEl = null;
+        self.bodyEl = null;
+      },
+      setStatus: function (status) {
+        if (self.status === status) return;
+        self.status = status;
+        self.items = [];
+        self.fetch();
+      },
+      formatTime: function (seconds) {
+        if (!seconds) return '';
+        return new Date(seconds * 1000).toLocaleString('pl-PL', {
+          timeZone: 'Europe/Warsaw', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+      },
+      person: function (p, fallback) {
+        if (!p) return crel('span', { class: 'admin-reports-muted' }, fallback || '?');
+        const link = crel('button', { class: 'admin-reports-person', type: 'button', title: __('Check user') }, p.name);
+        link.addEventListener('click', () => {
+          self.close();
+          checkUser.check(p.name);
+        });
+        return crel('span', link, p.banned
+          ? crel('span', { class: 'admin-reports-tag danger' }, p.permaBanned ? __('permanent ban') : __('banned'))
+          : null);
+      },
+      post: function (path, data) {
+        return $.post(path, data).done(function (res) {
+          if (res && typeof res.openCount === 'number') self.setCount(res.openCount);
+          self.fetch();
+        }).fail(function (xhr) {
+          admin.modal.showText(xhr.responseText || __('Something went wrong! Perhaps insufficient permissions?'), { modalOpts: { closeExisting: false } });
+        });
+      },
+      promptClose: function (report, row) {
+        const note = crel('textarea', { class: 'admin-reports-note', maxlength: '500', placeholder: __('What was done? (required)') });
+        note.addEventListener('keydown', e => e.stopPropagation());
+        const quick = crel('div', { class: 'admin-reports-quick' }, QUICK_NOTES.map(text => {
+          const b = crel('button', { class: 'text-button', type: 'button' }, text);
+          b.addEventListener('click', () => { note.value = note.value ? note.value + '. ' + text : text; note.focus(); });
+          return b;
+        }));
+        const cancel = crel('button', { class: 'text-button', type: 'button' }, __('Cancel'));
+        const save = crel('button', { class: 'text-button', type: 'button' }, __('Close report'));
+        const form = crel('div', { class: 'admin-reports-closeform' }, quick, note, crel('div', { class: 'admin-reports-actions' }, cancel, save));
+        cancel.addEventListener('click', () => form.remove());
+        save.addEventListener('click', () => {
+          if (!note.value.trim()) {
+            note.focus();
+            return;
+          }
+          self.post('/admin/reports/close', { kind: report.kind, id: report.id, resolution: note.value.trim() });
+        });
+        row.appendChild(form);
+        note.focus();
+      },
+      showAlts: function (username, host) {
+        host.textContent = __('Loading...');
+        $.getJSON('/admin/reports/alts', { username }).done(function (accounts) {
+          host.textContent = '';
+          if (!accounts.length) {
+            host.textContent = __('No data.');
+            return;
+          }
+          const others = accounts.filter(a => !a.self);
+          host.appendChild(crel('p', { class: 'admin-reports-muted' }, others.length
+            ? __('Accounts that used the same IP (IPs shown as short hashes):')
+            : __('No other account used the same IP.')));
+          host.appendChild(crel('table', { class: 'admin-reports-alts' },
+            crel('thead', crel('tr',
+              crel('th', __('Username')), crel('th', __('Joined')), crel('th', __('Pixels')), crel('th', __('IP')), crel('th', ''))),
+            crel('tbody', accounts.map(a => crel('tr', { class: a.self ? 'self' : '' },
+              crel('td', self.person({ name: a.name, banned: a.banned, permaBanned: a.permaBanned })),
+              crel('td', self.formatTime(Math.floor(a.signupTime / 1000))),
+              crel('td', String(a.pixelsAllTime)),
+              crel('td', a.sharedIps.join(', ')),
+              crel('td', a.self ? __('(this account)') : '')
+            )))
+          ));
+        }).fail(function () {
+          host.textContent = __('Could not load the accounts.');
+        });
+      },
+      row: function (r) {
+        const manage = self.canManage();
+        const el = crel('article', { class: `admin-reports-item kind-${r.kind}` });
+        const head = crel('header', { class: 'admin-reports-head' },
+          crel('span', { class: `admin-reports-tag kind-${r.kind}` }, KIND_LABELS[r.kind] || r.kind),
+          crel('span', { class: 'admin-reports-muted' }, `#${r.id} · ${self.formatTime(r.time)}`),
+          r.claimedBy && !r.closed
+            ? crel('span', { class: 'admin-reports-tag' }, __('Claimed by') + ' ' + r.claimedBy.name)
+            : null
+        );
+        el.appendChild(head);
+
+        const who = crel('div', { class: 'admin-reports-who' });
+        if (r.kind !== 'system') {
+          who.appendChild(crel('span', crel('b', __('Reported by') + ': '), self.person(r.reporter)));
+        }
+        who.appendChild(crel('span', crel('b', (r.kind === 'system' ? __('Account') : __('Reported')) + ': '), self.person(r.reported)));
+        el.appendChild(who);
+
+        if (r.kind === 'chat') {
+          el.appendChild(crel('blockquote', { class: 'admin-reports-chat' }, r.chatMessage || __('(message not found)')));
+        }
+        if (r.message) {
+          el.appendChild(crel('p', { class: 'admin-reports-message' }, r.message));
+        }
+
+        const tools = crel('div', { class: 'admin-reports-actions' });
+        if (r.kind === 'canvas' && r.x != null) {
+          const go = crel('button', { class: 'text-button', type: 'button' },
+            r.pixelColor ? crel('span', { class: 'admin-reports-swatch', style: `background:${r.pixelColor}` }) : null,
+            ` (${r.x}, ${r.y})`);
+          go.title = r.pixelCurrent === false ? __('The reported pixel has been painted over since.') : __('Show on the canvas');
+          go.addEventListener('click', () => {
+            self.close();
+            App.centerBoardOn(r.x, r.y);
+          });
+          tools.appendChild(go);
+        }
+        const altsHost = crel('div', { class: 'admin-reports-altsbox' });
+        if (r.reported) {
+          const alts = crel('button', { class: 'text-button', type: 'button' }, __('Same IP'));
+          alts.addEventListener('click', () => self.showAlts(r.reported.name, altsHost));
+          tools.appendChild(alts);
+        }
+        if (manage && !r.closed) {
+          // Unclaimed: claim it. Claimed by me: let it go. Claimed by someone else: take it over.
+          const mine = !!r.claimedBy && r.claimedBy.name === admin.user.getUsername();
+          const label = !r.claimedBy ? __('Claim') : (mine ? __('Release') : __('Take over'));
+          const claim = crel('button', { class: 'text-button', type: 'button' }, label);
+          claim.addEventListener('click', () => self.post('/admin/reports/claim', mine
+            ? { kind: r.kind, id: r.id, release: '1' }
+            : { kind: r.kind, id: r.id }));
+          tools.appendChild(claim);
+          const close = crel('button', { class: 'text-button', type: 'button' }, __('Close…'));
+          close.addEventListener('click', () => {
+            if (!el.querySelector('.admin-reports-closeform')) self.promptClose(r, el);
+          });
+          tools.appendChild(close);
+        }
+        if (manage && r.closed) {
+          const reopen = crel('button', { class: 'text-button', type: 'button' }, __('Reopen'));
+          reopen.addEventListener('click', () => self.post('/admin/reports/reopen', { kind: r.kind, id: r.id }));
+          tools.appendChild(reopen);
+        }
+        el.appendChild(tools);
+
+        if (r.closed) {
+          el.appendChild(crel('p', { class: 'admin-reports-resolution' },
+            crel('b', __('Closed') + ` ${self.formatTime(r.closedAt)}` + (r.closedBy ? ` (${r.closedBy.name})` : '') + ': '),
+            r.resolution || ''));
+        } else if (r.resolution) {
+          el.appendChild(crel('p', { class: 'admin-reports-resolution admin-reports-muted' }, __('Earlier note') + ': ' + r.resolution));
+        }
+        el.appendChild(altsHost);
+        return el;
+      },
+      render: function () {
+        if (!self.bodyEl) return;
+        const tab = (status, label) => {
+          const b = crel('button', { class: 'text-button' + (self.status === status ? ' active' : ''), type: 'button' }, label);
+          b.addEventListener('click', () => self.setStatus(status));
+          return b;
+        };
+        self.tabCountEl = crel('span', String(self.openCount));
+        const refresh = crel('button', { class: 'text-button', type: 'button', title: __('Refresh') }, crel('i', { class: 'fas fa-sync-alt' }));
+        refresh.addEventListener('click', () => self.fetch());
+        let list;
+        if (self.items === null) {
+          list = crel('p', { class: 'admin-reports-muted' }, __('Could not load the reports.'));
+        } else if (!self.items.length) {
+          list = crel('p', { class: 'admin-reports-muted' }, self.loading
+            ? __('Loading...')
+            : (self.status === 'open' ? __('No open reports.') : __('No closed reports.')));
+        } else {
+          list = crel('div', { class: 'admin-reports-list' }, self.items.map(self.row));
+        }
+        self.bodyEl.textContent = '';
+        crel(self.bodyEl,
+          crel('div', { class: 'admin-reports-tabs' },
+            tab('open', [__('Open'), ' (', self.tabCountEl, ')']),
+            tab('closed', __('Closed')),
+            refresh),
+          list);
+      }
+    };
+    return {
+      init: self.init,
+      deinit: self.deinit,
+      open: self.open,
+      button: self.button
+    };
+  })();
   const panel = (function () {
     const self = {
       elements: {
@@ -374,6 +667,7 @@
           // translator: Moderator panel label
           $('<h2>').text(__('MOD')),
           $('<div>').append(
+            admin.user.hasPermission('reports.view') ? reports.button() : '',
             // first do the checkboxes
             $.map(
               [
@@ -511,17 +805,19 @@
     ban.init();
     style.init();
     checkUser.init();
+    if (admin.user.hasPermission('reports.view')) reports.init();
     panel.init();
     lookup.init();
     if (cb && (typeof cb === 'function')) {
       // eslint-disable-next-line standard/no-callback-literal
-      cb({ ban, style, checkUser, panel, lookup });
+      cb({ ban, style, checkUser, panel, lookup, reports });
     }
   };
   window.deInitAdmin = function () {
     ban.deinit();
     style.deinit();
     checkUser.deinit();
+    reports.deinit();
     panel.deinit();
     lookup.deinit();
   };

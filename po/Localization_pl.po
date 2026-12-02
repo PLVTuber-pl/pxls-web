@@ -2985,12 +2985,6 @@ msgstr "Uwaga"
 #~ msgid "Owner:"
 #~ msgstr "Właściciel:"
 
-#~ msgid "Open"
-#~ msgstr "Otwarta"
-
-#~ msgid "Closed"
-#~ msgstr "Zamknięta"
-
 #~ msgid "Disband"
 #~ msgstr "Rozwiąż"
 
@@ -3295,3 +3289,171 @@ msgstr "Uwaga"
 
 msgid "Polish"
 msgstr "Polski"
+
+#: /public/admin/admin.js
+msgid "Account"
+msgstr "Konto"
+
+#: /public/admin/admin.js
+msgid "Accounts that used the same IP (IPs shown as short hashes):"
+msgstr "Konta, które używały tego samego IP (adresy pokazane jako krótkie skróty):"
+
+#: /public/admin/admin.js
+msgid "Already handled"
+msgstr "Już załatwione"
+
+#: /public/admin/admin.js
+msgid "A new canvas report has been received."
+msgstr "Nowe zgłoszenie z płótna."
+
+#: /public/admin/admin.js
+msgid "A new chat report has been received."
+msgstr "Nowe zgłoszenie z czatu."
+
+#: /public/admin/admin.js
+msgid "Automatic (IP match)"
+msgstr "Automatyczne (to samo IP)"
+
+#: /public/admin/admin.js
+msgid "banned"
+msgstr "ban"
+
+#: /public/admin/admin.js
+msgid "Account banned"
+msgstr "Konto zbanowane"
+
+#: /public/admin/admin.js
+msgid "Canvas"
+msgstr "Płótno"
+
+#: /public/admin/admin.js
+msgid "Claim"
+msgstr "Przejmij"
+
+#: /public/admin/admin.js
+msgid "Claimed by"
+msgstr "Przejęte przez"
+
+#: /public/admin/admin.js
+msgid "Close…"
+msgstr "Zamknij…"
+
+#: /public/admin/admin.js
+msgid "Close report"
+msgstr "Zamknij zgłoszenie"
+
+#: /public/admin/admin.js
+msgid "Could not load the accounts."
+msgstr "Nie udało się wczytać kont."
+
+#: /public/admin/admin.js
+msgid "Could not load the reports."
+msgstr "Nie udało się wczytać zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "Duplicate of another report"
+msgstr "Duplikat innego zgłoszenia"
+
+#: /public/admin/admin.js
+msgid "Earlier note"
+msgstr "Wcześniejsza notatka"
+
+#: /public/admin/admin.js
+msgid "IP"
+msgstr "IP"
+
+#: /public/admin/admin.js
+msgid "Joined"
+msgstr "Konto od"
+
+#: /public/admin/admin.js
+msgid "(message not found)"
+msgstr "(nie znaleziono wiadomości)"
+
+#: /public/admin/admin.js
+msgid "No closed reports."
+msgstr "Brak zamkniętych zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "No data."
+msgstr "Brak danych."
+
+#: /public/admin/admin.js
+msgid "No open reports."
+msgstr "Brak otwartych zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "No other account used the same IP."
+msgstr "Żadne inne konto nie używało tego IP."
+
+#: /public/admin/admin.js
+msgid "No rule broken"
+msgstr "Bez naruszenia zasad"
+
+#: /public/admin/admin.js
+msgid "Open reports"
+msgstr "Otwórz zgłoszenia"
+
+#: /public/admin/admin.js
+msgid "permanent ban"
+msgstr "ban na stałe"
+
+#: /public/admin/admin.js
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: /public/admin/admin.js
+msgid "Release"
+msgstr "Zwolnij"
+
+#: /public/admin/admin.js
+msgid "Reopen"
+msgstr "Otwórz ponownie"
+
+#: /public/admin/admin.js
+msgid "Reported"
+msgstr "Zgłoszone konto"
+
+#: /public/admin/admin.js
+msgid "Reported by"
+msgstr "Zgłasza"
+
+#: /public/admin/admin.js
+msgid "Same IP"
+msgstr "To samo IP"
+
+#: /public/admin/admin.js
+msgid "Show on the canvas"
+msgstr "Pokaż na płótnie"
+
+#: /public/admin/admin.js
+msgid "Take over"
+msgstr "Przejmij od innego moda"
+
+#: /public/admin/admin.js
+msgid "The reported pixel has been painted over since."
+msgstr "Zgłoszony piksel został już zamalowany."
+
+#: /public/admin/admin.js
+msgid "(this account)"
+msgstr "(to konto)"
+
+#: /public/admin/admin.js
+msgid "What was done? (required)"
+msgstr "Co zostało zrobione? (wymagane)"
+
+#: /public/admin/admin.js
+msgid "Open"
+msgstr "Otwarte"
+
+#: /public/admin/admin.js
+msgid "Closed"
+msgstr "Zamknięte"
+
+#: /public/include/template.js
+msgid "This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer."
+msgstr "To nie jest link do obrazka. Wklej adres obrazka (zaczyna się od https://) albo wybierz plik z komputera."
+
+#: /public/include/template.js
+msgid "Could not load the template image:"
+msgstr "Nie udało się wczytać obrazka szablonu:"

@@ -55,3 +55,199 @@
 .admin-bannumber::-webkit-inner-spin-button {
     -webkit-appearance: none;
 }
+
+/*//////////////////////////*\
+| PLVTuber: reports
+\*\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+
+.admin-reports-button {
+    position: initial;
+    width: 80%;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-reports-badge {
+    margin-left: auto;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--plvt-red, #d32f2f);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.admin-reports-badge.hidden {
+    display: none;
+}
+
+.admin-reports-slidein {
+    cursor: pointer;
+    margin: 0;
+}
+
+.admin-reports-modal .modal-wrapper {
+    width: min(720px, 94vw);
+    max-width: 94vw;
+}
+
+.admin-reports {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 72vh;
+    overflow: auto;
+}
+
+.admin-reports-tabs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    padding-bottom: 6px;
+    background: var(--floating-panel-background, #fff);
+    z-index: 1;
+}
+
+.admin-reports-tabs .text-button {
+    position: initial;
+}
+
+.admin-reports-tabs .text-button.active {
+    background: var(--plvt-accent, #535bf2);
+    border-color: var(--plvt-accent, #535bf2);
+    color: var(--plvt-accent-ink, #fff);
+}
+
+.admin-reports-tabs .text-button:last-child {
+    margin-left: auto;
+}
+
+.admin-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-reports-item {
+    border: 1px solid var(--plvt-line, #e4e5ea);
+    border-radius: var(--plvt-radius-sm, 8px);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-reports-head,
+.admin-reports-who,
+.admin-reports-actions,
+.admin-reports-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+}
+
+.admin-reports-actions .text-button,
+.admin-reports-quick .text-button {
+    position: initial;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-reports-tag {
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--plvt-surface-2, #f2f3f7);
+    margin-left: 4px;
+}
+
+.admin-reports-head .admin-reports-tag:first-child {
+    margin-left: 0;
+}
+
+.admin-reports-tag.kind-canvas { background: var(--plvt-accent-soft, #ecedfe); color: var(--plvt-accent, #535bf2); }
+.admin-reports-tag.kind-chat { background: #e6f6f4; color: #0b7a6b; }
+.admin-reports-tag.kind-system { background: #fff4e5; color: #9a5b00; }
+.admin-reports-tag.danger { background: #fdecec; color: var(--plvt-red, #d32f2f); }
+
+.admin-reports-muted {
+    color: var(--plvt-muted, #787c7e);
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-reports-person {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--plvt-accent, #535bf2);
+    cursor: pointer;
+}
+
+.admin-reports-person:hover {
+    text-decoration: underline;
+}
+
+.admin-reports-message,
+.admin-reports-resolution {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-reports-chat {
+    margin: 0;
+    padding: 6px 10px;
+    border-left: 3px solid var(--plvt-line, #e4e5ea);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-reports-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.admin-reports-closeform {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-reports-note {
+    width: 100%;
+    min-height: 4em;
+    box-sizing: border-box;
+}
+
+.admin-reports-alts {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.admin-reports-alts th,
+.admin-reports-alts td {
+    text-align: left;
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--plvt-line, #e4e5ea);
+}
+
+.admin-reports-alts tr.self td {
+    font-weight: 600;
+}

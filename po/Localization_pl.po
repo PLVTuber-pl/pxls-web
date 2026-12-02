@@ -3419,6 +3419,10 @@ msgid "Reported by"
 msgstr "Zgłasza"
 
 #: /public/admin/admin.js
+msgid "Chat filter"
+msgstr "Filtr czatu"
+
+#: /public/admin/admin.js
 msgid "Same IP"
 msgstr "To samo IP"
 

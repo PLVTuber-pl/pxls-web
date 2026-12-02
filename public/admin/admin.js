@@ -569,7 +569,8 @@
 
         const who = crel('div', { class: 'admin-reports-who' });
         if (r.kind !== 'system') {
-          who.appendChild(crel('span', crel('b', __('Reported by') + ': '), self.person(r.reporter)));
+          // No reporter: filed by the server (the word filter blocked the message).
+          who.appendChild(crel('span', crel('b', __('Reported by') + ': '), self.person(r.reporter, __('Chat filter'))));
         }
         who.appendChild(crel('span', crel('b', (r.kind === 'system' ? __('Account') : __('Reported')) + ': '), self.person(r.reported)));
         el.appendChild(who);

@@ -3565,3 +3565,83 @@ msgstr "Cała ekipa"
 #: /public/admin/admin.js
 msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
 msgstr "Token pozwala narzędziu pixelki w terminalu działać w Twoim imieniu, z Twoimi uprawnieniami, tylko przy akcjach moderacji. Nie pokazuj go nikomu i unieważnij, jeśli wycieknie."
+
+#: /public/admin/admin.js
+msgid "7 days"
+msgstr "7 dni"
+
+#: /public/admin/admin.js
+msgid "1 day"
+msgstr "1 dzień"
+
+#: /public/admin/admin.js
+msgid "Until lifted"
+msgstr "Do odwołania"
+
+#: /public/admin/admin.js
+msgid "until lifted"
+msgstr "do odwołania"
+
+#: /public/admin/admin.js
+msgid "IP bans"
+msgstr "Bany IP"
+
+#: /public/admin/admin.js
+msgid "Ban this IP"
+msgstr "Zbanuj to IP"
+
+#: /public/admin/admin.js
+msgid "IP code, e.g. 1a2b3c4d"
+msgstr "Kod IP, np. 1a2b3c4d"
+
+#: /public/admin/admin.js
+msgid "Reason (required)"
+msgstr "Powód (wymagany)"
+
+#: /public/admin/admin.js
+msgid "Ban IP"
+msgstr "Zbanuj IP"
+
+#: /public/admin/admin.js
+msgid "Accounts that used this IP:"
+msgstr "Konta, które używały tego IP:"
+
+#: /public/admin/admin.js
+msgid "No player account has used this IP code."
+msgstr "Żadne konto gracza nie używało tego kodu IP."
+
+#: /public/admin/admin.js
+msgid "active"
+msgstr "aktywny"
+
+#: /public/admin/admin.js
+msgid "lifted"
+msgstr "zdjęty"
+
+#: /public/admin/admin.js
+msgid "Lift"
+msgstr "Zdejmij"
+
+#: /public/admin/admin.js
+msgid "Could not load the IP bans."
+msgstr "Nie udało się wczytać banów IP."
+
+#: /public/admin/admin.js
+msgid "No IP bans."
+msgstr "Brak banów IP."
+
+#: /public/admin/admin.js
+msgid "Banned by"
+msgstr "Kto zbanował"
+
+#: /public/admin/admin.js
+msgid "Until"
+msgstr "Do kiedy"
+
+#: /public/admin/admin.js
+msgid "Accounts caught"
+msgstr "Złapane konta"
+
+#: /public/admin/admin.js
+msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
+msgstr "Każde konto, które połączy się z zablokowanego IP, dostaje bana do końca bana IP. Jego piksele z ostatnich 48 godzin są cofane i powstaje zgłoszenie. Konta ekipy nie są objęte. Zdjęcie bana IP nie odbanowuje kont, które złapał."

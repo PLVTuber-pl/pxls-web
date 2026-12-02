@@ -542,7 +542,7 @@
               crel('td', self.formatTime(Math.floor(a.signupTime / 1000))),
               crel('td', String(a.pixelsAllTime)),
               crel('td', a.self ? '' : String(a.daysTogether || '-')),
-              crel('td', a.sharedIps.join(', ')),
+              crel('td', a.sharedIps.map((code, i) => [i ? ', ' : '', ipBans.codeLink(code)])),
               crel('td', a.self ? __('(this account)') : '')
             )))
           ));
@@ -833,6 +833,178 @@
       deinit: self.deinit
     };
   })();
+  // PLVTuber: IP bans. Staff ban the short IP code shown in reports and the same-IP list
+  // (the real IP is never shown or typed). An account seen on a banned IP is banned until the
+  // IP ban ends, its pixels from the last 48 h are rolled back and a report is filed.
+  const ipBans = (function () {
+    const DAY_OPTIONS = [
+      { days: 7, label: __('7 days') },
+      { days: 1, label: __('1 day') },
+      { days: 30, label: __('30 days') },
+      { days: 0, label: __('Until lifted') }
+    ];
+    const self = {
+      modalEl: null,
+      bodyEl: null,
+      bans: [],
+      canManage: false,
+      loading: false,
+      prefill: '',
+      preview: null,
+      button: function () {
+        const button = crel('button', { class: 'text-button admin-reports-button', type: 'button' },
+          crel('i', { class: 'fas fa-ban' }), ' ', __('IP bans'));
+        button.addEventListener('click', () => self.open());
+        return button;
+      },
+      codeLink: function (code) {
+        if (!admin.user.hasPermission('ipbans.manage')) return code;
+        const link = crel('button', { class: 'admin-reports-person', type: 'button', title: __('Ban this IP') }, code);
+        link.addEventListener('click', () => self.open(code));
+        return link;
+      },
+      open: function (code) {
+        self.prefill = code || '';
+        self.preview = null;
+        self.bodyEl = crel('div', { class: 'admin-reports admin-tokens admin-ipbans' });
+        self.modalEl = admin.modal.buildDom(crel('h2', { class: 'modal-title' }, __('IP bans')), self.bodyEl);
+        self.modalEl.classList.add('admin-reports-modal');
+        admin.modal.show(self.modalEl, { closeExisting: true }).on($.modal.AFTER_CLOSE, function () {
+          self.modalEl = null;
+          self.bodyEl = null;
+        });
+        self.fetch();
+        if (self.prefill) self.loadPreview(self.prefill);
+      },
+      deinit: function () {
+        if (self.modalEl) admin.modal.closeAll();
+        self.modalEl = null;
+        self.bodyEl = null;
+      },
+      fail: function (xhr) {
+        admin.modal.showText(xhr.responseText || __('Something went wrong! Perhaps insufficient permissions?'), { modalOpts: { closeExisting: false } });
+      },
+      fetch: function () {
+        self.loading = true;
+        self.render();
+        $.getJSON('/admin/ipbans').done(function (data) {
+          self.bans = data.bans || [];
+          self.canManage = !!data.canManage;
+        }).fail(function () {
+          self.bans = null;
+        }).always(function () {
+          self.loading = false;
+          self.render();
+        });
+      },
+      loadPreview: function (code) {
+        $.getJSON('/admin/ipbans/accounts', { code }).done(function (data) {
+          self.preview = data;
+          self.render();
+        }).fail(function () {
+          self.preview = { code, accounts: [] };
+          self.render();
+        });
+      },
+      formatTime: function (seconds) {
+        if (!seconds) return '';
+        return new Date(seconds * 1000).toLocaleString('pl-PL', {
+          timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      },
+      createForm: function () {
+        const code = crel('input', { type: 'text', class: 'admin-tokens-name', maxlength: '8', placeholder: __('IP code, e.g. 1a2b3c4d'), value: self.prefill });
+        const reason = crel('input', { type: 'text', class: 'admin-tokens-name', maxlength: '200', placeholder: __('Reason (required)') });
+        [code, reason].forEach(el => el.addEventListener('keydown', e => e.stopPropagation()));
+        code.addEventListener('change', () => {
+          self.prefill = code.value.trim().toLowerCase();
+          if (/^[0-9a-f]{8}$/.test(self.prefill)) self.loadPreview(self.prefill);
+        });
+        const days = crel('select', { class: 'admin-tokens-days' },
+          DAY_OPTIONS.map(o => crel('option', { value: String(o.days) }, o.label)));
+        const submit = crel('button', { class: 'text-button dangerous-button', type: 'submit' }, __('Ban IP'));
+        const form = crel('form', { class: 'admin-tokens-create' }, code, days, reason, submit);
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!code.value.trim()) return code.focus();
+          if (!reason.value.trim()) return reason.focus();
+          submit.disabled = true;
+          $.post('/admin/ipbans/add', { code: code.value.trim(), days: days.value, reason: reason.value.trim() }).done(function () {
+            self.prefill = '';
+            self.preview = null;
+            self.fetch();
+          }).fail(function (xhr) {
+            submit.disabled = false;
+            self.fail(xhr);
+          });
+        });
+        return form;
+      },
+      previewBox: function () {
+        const p = self.preview;
+        if (!p || p.code !== self.prefill) return null;
+        return crel('p', { class: 'admin-reports-muted' }, p.accounts.length
+          ? __('Accounts that used this IP:') + ' ' + p.accounts.join(', ')
+          : __('No player account has used this IP code.'));
+      },
+      row: function (b) {
+        let status;
+        if (b.active) {
+          status = crel('span', { class: 'admin-reports-tag danger' }, __('active'));
+        } else {
+          status = crel('span', { class: 'admin-reports-tag' }, b.liftedAt ? __('lifted') : __('expired'));
+        }
+        const lift = crel('button', { class: 'text-button', type: 'button' }, __('Lift'));
+        lift.addEventListener('click', () => {
+          lift.disabled = true;
+          $.post('/admin/ipbans/lift', { id: b.id }).done(() => self.fetch()).fail(function (xhr) {
+            lift.disabled = false;
+            self.fail(xhr);
+          });
+        });
+        return crel('tr',
+          crel('td', crel('strong', b.code), ' ', status),
+          crel('td', b.reason),
+          crel('td', b.createdBy || '?', crel('br'), crel('span', { class: 'admin-reports-muted' }, self.formatTime(b.createdAt))),
+          crel('td', b.liftedAt
+            ? [__('lifted') + ' ' + self.formatTime(b.liftedAt), b.liftedBy ? ` (${b.liftedBy})` : '']
+            : (b.expiresAt ? self.formatTime(b.expiresAt) : __('until lifted'))),
+          crel('td', b.caught.length ? b.caught.join(', ') : '-'),
+          crel('td', b.active && self.canManage ? lift : null));
+      },
+      render: function () {
+        if (!self.bodyEl) return;
+        let list;
+        if (self.bans === null) {
+          list = crel('p', { class: 'admin-reports-muted' }, __('Could not load the IP bans.'));
+        } else if (!self.bans.length) {
+          list = crel('p', { class: 'admin-reports-muted' }, self.loading ? __('Loading...') : __('No IP bans.'));
+        } else {
+          list = crel('table', { class: 'admin-reports-alts admin-tokens-list' },
+            crel('thead', crel('tr',
+              crel('th', __('IP')),
+              crel('th', __('Reason')),
+              crel('th', __('Banned by')),
+              crel('th', __('Until')),
+              crel('th', __('Accounts caught')),
+              crel('th'))),
+            crel('tbody', self.bans.map(self.row)));
+        }
+        self.bodyEl.textContent = '';
+        crel(self.bodyEl,
+          crel('p', { class: 'admin-reports-muted' }, __('Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught.')),
+          self.canManage ? self.createForm() : null,
+          self.canManage ? self.previewBox() : null,
+          list);
+      }
+    };
+    return {
+      button: self.button,
+      codeLink: self.codeLink,
+      open: self.open,
+      deinit: self.deinit
+    };
+  })();
   const panel = (function () {
     const self = {
       elements: {
@@ -844,6 +1016,7 @@
           $('<h2>').text(__('MOD')),
           $('<div>').append(
             admin.user.hasPermission('reports.view') ? reports.button() : '',
+            admin.user.hasPermission('reports.view') ? ipBans.button() : '',
             admin.user.hasPermission('apitokens.use') ? apiTokens.button() : '',
             // first do the checkboxes
             $.map(
@@ -996,6 +1169,7 @@
     checkUser.deinit();
     reports.deinit();
     apiTokens.deinit();
+    ipBans.deinit();
     panel.deinit();
     lookup.deinit();
   };

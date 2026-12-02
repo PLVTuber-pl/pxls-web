@@ -827,7 +827,7 @@ const uiHelper = (function() {
      * @param {string} url The file URL.
      */
     handleFileUrl(url) {
-      template.update({ use: true, url, convertMode: 'nearestCustom' });
+      template.placeInView(url, { convertMode: 'nearestCustom' });
     },
     animateMainBubble(animations) {
       animations.forEach((animation) => {

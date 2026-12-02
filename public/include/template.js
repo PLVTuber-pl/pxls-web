@@ -218,6 +218,36 @@ module.exports.template = (function() {
 
       return objectToNormalize;
     },
+    /**
+     * PLVTuber: shows a new template image centred on what the player is looking at, instead of
+     * the top-left corner of the canvas (0,0), where a small image was easy to miss.
+     * The image is clamped inside the canvas when it fits.
+     * @param {string} url The template image address or data: URL.
+     * @param {object} [extra] More template options (e.g. convertMode).
+     */
+    placeInView: function(url, extra = {}) {
+      if (!url) {
+        self._update(Object.assign({ use: true, url: '' }, extra));
+        return;
+      }
+      const apply = (w, h) => {
+        const centre = board.fromScreen(window.innerWidth / 2, window.innerHeight / 2, false);
+        const fit = (c, size, max) => Math.max(0, Math.min(Math.round(c - size / 2), Math.max(0, max - size)));
+        self._update(Object.assign({
+          use: true,
+          url,
+          width: -1,
+          x: fit(centre.x, w, board.getWidth()),
+          y: fit(centre.y, h, board.getHeight())
+        }, extra));
+      };
+      const probe = new Image();
+      probe.onload = () => apply(probe.naturalWidth, probe.naturalHeight);
+      // not an image we can read (bad link, not an address): place it at the centre point and
+      // let loadImage show the error.
+      probe.onerror = () => apply(0, 0);
+      probe.src = url;
+    },
     queueUpdate: function(obj) {
       obj = self.normalizeTemplateObj(obj, true);
       self._queuedUpdates = Object.assign(self._queuedUpdates, obj);
@@ -379,7 +409,12 @@ module.exports.template = (function() {
 
       self.elements.useCheckbox.change((e) => self._update({ use: e.target.checked }));
       self.elements.titleInput.change((e) => self._update({ title: e.target.value }, false));
-      self.elements.urlInput.change((e) => self._update({ use: true, url: e.target.value }));
+      self.elements.urlInput.change((e) => {
+        // PLVTuber: a new template (none shown yet) starts in the middle of the view; a changed
+        // link for a template already on the canvas keeps its position.
+        if (self.options.use) self._update({ use: true, url: e.target.value });
+        else self.placeInView(e.target.value);
+      });
 
       self.elements.coordsXInput.on('change input', (e) => self._update({ x: parseInt(e.target.value) }, false));
       self.elements.coordsYInput.on('change input', (e) => self._update({ y: parseInt(e.target.value) }, false));
@@ -970,6 +1005,7 @@ module.exports.template = (function() {
   return {
     normalizeTemplateObj: self.normalizeTemplateObj,
     update: self._update,
+    placeInView: self.placeInView,
     draw: self.draw,
     init: self.init,
     webinit: self.webinit,

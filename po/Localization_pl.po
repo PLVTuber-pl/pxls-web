@@ -3473,3 +3473,95 @@ msgstr "Pierwszy raz"
 #: /public/admin/admin.js
 msgid "Days together"
 msgstr "Dni razem"
+
+#: /public/admin/admin.js
+msgid "90 days"
+msgstr "90 dni"
+
+#: /public/admin/admin.js
+msgid "30 days"
+msgstr "30 dni"
+
+#: /public/admin/admin.js
+msgid "1 year"
+msgstr "1 rok"
+
+#: /public/admin/admin.js
+msgid "No expiry"
+msgstr "Bez końca"
+
+#: /public/admin/admin.js
+msgid "API tokens"
+msgstr "Tokeny API"
+
+#: /public/admin/admin.js
+msgid "Name, e.g. laptop"
+msgstr "Nazwa, np. laptop"
+
+#: /public/admin/admin.js
+msgid "Create token"
+msgstr "Utwórz token"
+
+#: /public/admin/admin.js
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: /public/admin/admin.js
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: /public/admin/admin.js
+msgid "Copy the token now. It will not be shown again."
+msgstr "Skopiuj token teraz. Nie pokażemy go ponownie."
+
+#: /public/admin/admin.js
+msgid "In a terminal: pixelki login, then paste the token."
+msgstr "W terminalu: pixelki login, potem wklej token."
+
+#: /public/admin/admin.js
+msgid "revoked"
+msgstr "unieważniony"
+
+#: /public/admin/admin.js
+msgid "expired"
+msgstr "wygasł"
+
+#: /public/admin/admin.js
+msgid "Revoke"
+msgstr "Unieważnij"
+
+#: /public/admin/admin.js
+msgid "Could not load the tokens."
+msgstr "Nie udało się wczytać tokenów."
+
+#: /public/admin/admin.js
+msgid "No active tokens."
+msgstr "Brak aktywnych tokenów."
+
+#: /public/admin/admin.js
+msgid "Name"
+msgstr "Nazwa"
+
+#: /public/admin/admin.js
+msgid "Owner"
+msgstr "Właściciel"
+
+#: /public/admin/admin.js
+msgid "Created"
+msgstr "Utworzony"
+
+#: /public/admin/admin.js
+msgid "Expires"
+msgstr "Wygasa"
+
+#: /public/admin/admin.js
+msgid "Last used"
+msgstr "Ostatnio użyty"
+
+#: /public/admin/admin.js
+msgid "All staff"
+msgstr "Cała ekipa"
+
+#: /public/admin/admin.js
+msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
+msgstr "Token pozwala narzędziu pixelki w terminalu działać w Twoim imieniu, z Twoimi uprawnieniami, tylko przy akcjach moderacji. Nie pokazuj go nikomu i unieważnij, jeśli wycieknie."

@@ -667,6 +667,172 @@
       button: self.button
     };
   })();
+  // PLVTuber: personal API tokens for the terminal tool (pxls/scripts/pixelki). A token acts
+  // as its owner on staff paths only; it is shown once, and can be revoked here at any time.
+  const apiTokens = (function () {
+    const DAY_OPTIONS = [
+      { days: 90, label: __('90 days') },
+      { days: 30, label: __('30 days') },
+      { days: 365, label: __('1 year') },
+      { days: 0, label: __('No expiry') }
+    ];
+    const self = {
+      modalEl: null,
+      bodyEl: null,
+      tokens: [],
+      all: false,
+      canManageAll: false,
+      created: null,
+      loading: false,
+      button: function () {
+        const button = crel('button', { class: 'text-button admin-reports-button', type: 'button' },
+          crel('i', { class: 'fas fa-key' }), ' ', __('API tokens'));
+        button.addEventListener('click', () => self.open());
+        return button;
+      },
+      open: function () {
+        self.created = null;
+        self.bodyEl = crel('div', { class: 'admin-reports admin-tokens' });
+        self.modalEl = admin.modal.buildDom(crel('h2', { class: 'modal-title' }, __('API tokens')), self.bodyEl);
+        self.modalEl.classList.add('admin-reports-modal');
+        admin.modal.show(self.modalEl, { closeExisting: true }).on($.modal.AFTER_CLOSE, function () {
+          self.modalEl = null;
+          self.bodyEl = null;
+          self.created = null;
+        });
+        self.fetch();
+      },
+      deinit: function () {
+        if (self.modalEl) admin.modal.closeAll();
+        self.modalEl = null;
+        self.bodyEl = null;
+        self.created = null;
+      },
+      fetch: function () {
+        self.loading = true;
+        self.render();
+        $.getJSON('/admin/tokens', self.all ? { all: 1 } : {}).done(function (data) {
+          self.tokens = data.tokens || [];
+          self.canManageAll = !!data.canManageAll;
+        }).fail(function () {
+          self.tokens = null;
+        }).always(function () {
+          self.loading = false;
+          self.render();
+        });
+      },
+      fail: function (xhr) {
+        admin.modal.showText(xhr.responseText || __('Something went wrong! Perhaps insufficient permissions?'), { modalOpts: { closeExisting: false } });
+      },
+      create: function (name, days) {
+        $.post('/admin/tokens/create', { name, days }).done(function (data) {
+          self.created = data;
+          self.fetch();
+        }).fail(self.fail);
+      },
+      revoke: function (token) {
+        $.post('/admin/tokens/revoke', { id: token.id }).done(function () {
+          if (self.created && self.created.info && self.created.info.id === token.id) self.created = null;
+          self.fetch();
+        }).fail(self.fail);
+      },
+      formatTime: function (seconds) {
+        if (!seconds) return '';
+        return new Date(seconds * 1000).toLocaleString('pl-PL', {
+          timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      },
+      createForm: function () {
+        const name = crel('input', { type: 'text', class: 'admin-tokens-name', maxlength: '60', placeholder: __('Name, e.g. laptop') });
+        name.addEventListener('keydown', e => e.stopPropagation());
+        const days = crel('select', { class: 'admin-tokens-days' },
+          DAY_OPTIONS.map(o => crel('option', { value: String(o.days) }, o.label)));
+        const submit = crel('button', { class: 'text-button', type: 'submit' }, __('Create token'));
+        const form = crel('form', { class: 'admin-tokens-create' }, name, days, submit);
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!name.value.trim()) {
+            name.focus();
+            return;
+          }
+          self.create(name.value.trim(), days.value);
+        });
+        return form;
+      },
+      createdBox: function () {
+        const token = self.created.token;
+        const field = crel('input', { type: 'text', class: 'admin-tokens-secret', readonly: 'readonly', value: token });
+        field.addEventListener('focus', () => field.select());
+        const copy = crel('button', { class: 'text-button', type: 'button' }, crel('i', { class: 'fas fa-copy' }), ' ', __('Copy'));
+        copy.addEventListener('click', () => {
+          field.select();
+          (navigator.clipboard ? navigator.clipboard.writeText(token) : Promise.reject(new Error())).catch(() => document.execCommand('copy'));
+          copy.textContent = __('Copied');
+        });
+        return crel('div', { class: 'admin-tokens-created' },
+          crel('p', crel('strong', __('Copy the token now. It will not be shown again.'))),
+          crel('div', { class: 'admin-tokens-secretrow' }, field, copy),
+          crel('p', { class: 'admin-reports-muted' }, __('In a terminal: pixelki login, then paste the token.')));
+      },
+      row: function (t) {
+        const status = t.revokedAt
+          ? crel('span', { class: 'admin-reports-tag' }, __('revoked'))
+          : (t.expiresAt && t.expiresAt * 1000 < Date.now() ? crel('span', { class: 'admin-reports-tag' }, __('expired')) : null);
+        const revoke = crel('button', { class: 'text-button dangerous-button', type: 'button' }, __('Revoke'));
+        revoke.addEventListener('click', () => {
+          revoke.disabled = true;
+          self.revoke(t);
+        });
+        return crel('tr',
+          crel('td', crel('strong', t.name), status ? [' ', status] : null),
+          self.all ? crel('td', t.owner) : null,
+          crel('td', self.formatTime(t.createdAt)),
+          crel('td', t.expiresAt ? self.formatTime(t.expiresAt) : __('never')),
+          crel('td', t.lastUsedAt ? [self.formatTime(t.lastUsedAt), t.lastUsedIp ? ` (IP ${t.lastUsedIp})` : ''] : __('never')),
+          crel('td', t.revokedAt ? null : revoke));
+      },
+      render: function () {
+        if (!self.bodyEl) return;
+        let list;
+        if (self.tokens === null) {
+          list = crel('p', { class: 'admin-reports-muted' }, __('Could not load the tokens.'));
+        } else if (!self.tokens.length) {
+          list = crel('p', { class: 'admin-reports-muted' }, self.loading ? __('Loading...') : __('No active tokens.'));
+        } else {
+          list = crel('table', { class: 'admin-reports-alts admin-tokens-list' },
+            crel('thead', crel('tr',
+              crel('th', __('Name')),
+              self.all ? crel('th', __('Owner')) : null,
+              crel('th', __('Created')),
+              crel('th', __('Expires')),
+              crel('th', __('Last used')),
+              crel('th'))),
+            crel('tbody', self.tokens.map(self.row)));
+        }
+        let allToggle = null;
+        if (self.canManageAll) {
+          const box = crel('input', { type: 'checkbox' });
+          box.checked = self.all;
+          box.addEventListener('change', () => {
+            self.all = box.checked;
+            self.fetch();
+          });
+          allToggle = crel('label', { class: 'admin-tokens-all' }, box, ' ', __('All staff'));
+        }
+        self.bodyEl.textContent = '';
+        crel(self.bodyEl,
+          crel('p', { class: 'admin-reports-muted' }, __('A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks.')),
+          self.createForm(),
+          self.created ? self.createdBox() : null,
+          allToggle,
+          list);
+      }
+    };
+    return {
+      button: self.button,
+      deinit: self.deinit
+    };
+  })();
   const panel = (function () {
     const self = {
       elements: {
@@ -678,6 +844,7 @@
           $('<h2>').text(__('MOD')),
           $('<div>').append(
             admin.user.hasPermission('reports.view') ? reports.button() : '',
+            admin.user.hasPermission('apitokens.use') ? apiTokens.button() : '',
             // first do the checkboxes
             $.map(
               [
@@ -828,6 +995,7 @@
     style.deinit();
     checkUser.deinit();
     reports.deinit();
+    apiTokens.deinit();
     panel.deinit();
     lookup.deinit();
   };

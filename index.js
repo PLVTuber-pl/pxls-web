@@ -52,7 +52,8 @@ const proxy = createProxyMiddleware({
   selfHandleResponse: true,
   logLevel: 'error',
   onProxyRes: async function (proxyRes, req, res) {
-    if (proxyRes.statusCode >= 400 && req.method === 'GET') {
+    // Terminal tool requests (X-Pixelki-Token) get the backend's own error text, not an HTML page
+    if (proxyRes.statusCode >= 400 && req.method === 'GET' && !req.headers['x-pixelki-token']) {
       await sendErrorPage(req, res, proxyRes.statusCode);
       return;
     }

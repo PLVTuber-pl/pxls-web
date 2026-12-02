@@ -251,3 +251,47 @@
 .admin-reports-alts tr.self td {
     font-weight: 600;
 }
+
+/* PLVTuber: API tokens */
+
+.admin-tokens-create {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.admin-tokens-name {
+    flex: 1 1 200px;
+}
+
+.admin-tokens-created {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--plvt-red, #d32f2f);
+}
+
+.admin-tokens-created p {
+    margin: 0 0 8px;
+}
+
+.admin-tokens-secretrow {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.admin-tokens-secret {
+    flex: 1;
+    font-family: monospace;
+}
+
+.admin-tokens-list td {
+    vertical-align: top;
+}
+
+.admin-tokens-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}

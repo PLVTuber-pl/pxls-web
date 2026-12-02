@@ -3565,3 +3565,39 @@ msgstr "Cała ekipa"
 #: /public/admin/admin.js
 msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
 msgstr "Token pozwala narzędziu pixelki w terminalu działać w Twoim imieniu, z Twoimi uprawnieniami, tylko przy akcjach moderacji. Nie pokazuj go nikomu i unieważnij, jeśli wycieknie."
+
+#: /public/include/user.js
+msgid "less than a minute"
+msgstr "niecała minuta"
+
+#: /public/include/user.js
+msgid "day"
+msgstr "dzień"
+
+#: /public/include/user.js
+msgid "hr"
+msgstr "godz."
+
+#: /public/include/user.js
+msgid "min"
+msgstr "min"
+
+#: /public/include/user.js
+msgid "Time left:"
+msgstr "Zostało:"
+
+#: /public/include/user.js
+msgid "Your ban was lifted. You can place pixels again."
+msgstr "Blokada została zdjęta. Możesz znowu stawiać piksele."
+
+#: /public/include/user.js
+msgid "Your ban has ended. You can place pixels again."
+msgstr "Blokada minęła. Możesz znowu stawiać piksele."
+
+#: /public/include/user.js
+msgid "Your pixels placed shortly before the ban were undone (last ${rollback})."
+msgstr "Piksele postawione tuż przed blokadą zostały cofnięte (ostatnie ${rollback})."
+
+#: /public/include/user.js
+msgid "Account blocked"
+msgstr "Konto zablokowane"

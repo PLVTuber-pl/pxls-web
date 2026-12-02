@@ -169,6 +169,9 @@ const user = (function() {
       socket.on('userinfo', function(data) {
         let isBanned = false;
         const banelem = crel('div', { class: 'ban-alert-content' });
+        // PLVTuber: a ban notice that is still open when new account data arrives
+        const banNoticeWasOpen = !!(self.banNoticeEl && document.body.contains(self.banNoticeEl));
+        self.clearBanTimer();
         self.username = data.username;
         self.loggedIn = true;
         self.pixelCount = data.pixelCount;
@@ -201,8 +204,14 @@ const user = (function() {
           crel(banelem, crel('p', __('You are permanently banned.')));
         } else if (data.banned === true) {
           isBanned = true;
-          const timestamp = new Date(data.banExpiry).toLocaleString();
+          const timestamp = new Date(data.banExpiry).toLocaleString(document.documentElement.lang || undefined, {
+            day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+          });
           crel(banelem, crel('p', __(`You are temporarily banned and will not be allowed to place until ${timestamp}`)));
+          // PLVTuber: time left, kept up to date; the notice closes by itself when it runs out
+          const timeLeft = crel('p', { class: 'ban-time-left' });
+          crel(banelem, timeLeft);
+          self.startBanTimer(data.banExpiry, timeLeft);
         } else if (self.isStaff()) {
           if (window.deInitAdmin) {
             window.deInitAdmin();
@@ -229,18 +238,26 @@ const user = (function() {
         }
         if (isBanned) {
           self.elements.userMessage.empty().show().text(__('You can contact us using one of the links in the info menu.')).fadeIn(200);
+          if (data.banRollback > 0) {
+            const rollback = self.formatDuration(data.banRollback);
+            crel(banelem, crel('p', __(`Your pixels placed shortly before the ban were undone (last ${rollback}).`)));
+          }
           crel(banelem,
             crel('p', __('If you think this was an error, please contact us using one of the links in the info tab.')),
             crel('p', __('Ban reason:')),
-            crel('p', data.banReason)
+            crel('p', data.banReason || '-')
           );
-          modal.show(modal.buildDom(
-            crel('h2', __('Banned')),
+          self.banNoticeEl = modal.buildDom(
+            crel('h2', __('Account blocked')),
             banelem
-          ), { escapeClose: false, clickClose: false });
+          );
+          modal.show(self.banNoticeEl, { escapeClose: false, clickClose: false });
           if (window.deInitAdmin) {
             window.deInitAdmin();
           }
+        } else if (banNoticeWasOpen) {
+          // PLVTuber: a moderator lifted the ban while the notice was open
+          self.endBan(__('Your ban was lifted. You can place pixels again.'));
         } else if (data.renameRequested) {
           self.showRenameRequest();
         } else {
@@ -330,6 +347,59 @@ const user = (function() {
         crel('h2', { class: 'modal-title' }, __('Rename Requested')),
         renamePopup
       ));
+    },
+    // PLVTuber: ban notice helpers -------------------------------------------------------
+    banNoticeEl: null,
+    banTimer: 0,
+    /** "2 dni 3 godz.", "5 godz. 12 min", "4 min", "niecała minuta" (via translations) */
+    formatDuration: function(seconds) {
+      seconds = Math.max(0, Math.round(seconds));
+      if (seconds < 60) return __('less than a minute');
+      // round up to whole minutes first, so 1 h 59 min 30 s reads "2 godz.", never "1 godz."
+      const total = Math.ceil(seconds / 60);
+      const days = Math.floor(total / 1440);
+      const hours = Math.floor((total % 1440) / 60);
+      const minutes = total % 60;
+      const parts = [];
+      if (days) parts.push(`${days} ${days === 1 ? __('day') : __('days')}`);
+      if (hours) parts.push(`${hours} ${__('hr')}`);
+      if (!days && minutes) parts.push(`${minutes} ${__('min')}`);
+      return parts.join(' ');
+    },
+    clearBanTimer: function() {
+      if (self.banTimer) clearInterval(self.banTimer);
+      self.banTimer = 0;
+    },
+    startBanTimer: function(expiry, element) {
+      const tick = () => {
+        const left = expiry - Date.now();
+        // a little past the end, so the server agrees the ban is over
+        if (left <= -2000) {
+          self.clearBanTimer();
+          self.endBan(__('Your ban has ended. You can place pixels again.'));
+          return;
+        }
+        element.textContent = __('Time left:') + ' ' + self.formatDuration(Math.max(0, left) / 1000);
+      };
+      tick();
+      self.banTimer = setInterval(tick, 15000);
+      // the last minute: check every second so the notice closes on time
+      const finalStretch = expiry - Date.now() - 60000;
+      if (finalStretch < 2147483647) {
+        setTimeout(() => {
+          if (!self.banTimer) return;
+          clearInterval(self.banTimer);
+          self.banTimer = setInterval(tick, 1000);
+        }, Math.max(0, finalStretch));
+      }
+    },
+    endBan: function(message) {
+      self.clearBanTimer();
+      if (self.banNoticeEl && document.body.contains(self.banNoticeEl)) modal.closeAll();
+      self.banNoticeEl = null;
+      self.elements.userMessage.hide();
+      chat.updateCanvasBanState(false);
+      new SLIDEIN.Slidein(message, 'check-circle').show().closeAfter(10000);
     },
     showRenameRequest: () => {
       self.elements.userMessage.empty().show().append(

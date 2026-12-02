@@ -470,3 +470,10 @@ a#stats-button:hover {
 html.embedded #login-overlay {
     display: none !important;
 }
+
+/* The X before the palette deselects the colour (Esc). With nothing selected it did
+   nothing and read like a close button, so it only shows while a colour is picked;
+   visibility keeps its space, so the colours do not shift. */
+.palette-button.deselect-button:not(.active) {
+    visibility: hidden;
+}

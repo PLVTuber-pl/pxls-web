@@ -212,6 +212,9 @@ module.exports.place = (function() {
           .attr('type', 'button')
           .attr('data-idx', -1)
           .addClass('palette-button no-border deselect-button')
+          // PLVTuber: say what it does; it is only visible while a colour is selected (plvtuber.css)
+          .attr('title', __('Deselect color (Esc)'))
+          .attr('aria-label', __('Deselect color (Esc)'))
           .addClass('ontouchstart' in window ? 'touch' : 'no-touch').css('background-color', 'transparent')
           .append(
             crel('i', { class: 'fas fa-times' })

@@ -3601,3 +3601,7 @@ msgstr "Piksele postawione tuż przed blokadą zostały cofnięte (ostatnie ${ro
 #: /public/include/user.js
 msgid "Account blocked"
 msgstr "Konto zablokowane"
+
+#: /public/include/place.js
+msgid "Deselect color (Esc)"
+msgstr "Odznacz kolor (Esc)"

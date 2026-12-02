@@ -152,7 +152,11 @@
   const style = (function () {
     var self = {
       elements: {
-        sheet: $('<link>', { rel: 'stylesheet', href: '/admin/admin.css' })
+        // PLVTuber: versioned like the page's own CSS, so a deploy is not hidden behind a cached copy
+        sheet: $('<link>', {
+          rel: 'stylesheet',
+          href: '/admin/admin.css?v=' + encodeURIComponent(($('meta[name="pxls-asset-version"]').attr('content')) || Date.now().toString(36))
+        })
       },
       init: function () {
         self.elements.sheet.appendTo(document.head);

@@ -536,11 +536,12 @@
             : __('No other account used the same IP.')));
           host.appendChild(crel('table', { class: 'admin-reports-alts' },
             crel('thead', crel('tr',
-              crel('th', __('Username')), crel('th', __('Joined')), crel('th', __('Pixels')), crel('th', __('IP')), crel('th', ''))),
+              crel('th', __('Username')), crel('th', __('Joined')), crel('th', __('Pixels')), crel('th', __('Days together')), crel('th', __('IP')), crel('th', ''))),
             crel('tbody', accounts.map(a => crel('tr', { class: a.self ? 'self' : '' },
               crel('td', self.person({ name: a.name, banned: a.banned, permaBanned: a.permaBanned })),
               crel('td', self.formatTime(Math.floor(a.signupTime / 1000))),
               crel('td', String(a.pixelsAllTime)),
+              crel('td', a.self ? '' : String(a.daysTogether || '-')),
               crel('td', a.sharedIps.join(', ')),
               crel('td', a.self ? __('(this account)') : '')
             )))
@@ -554,6 +555,11 @@
         const el = crel('article', { class: `admin-reports-item kind-${r.kind}` });
         const head = crel('header', { class: 'admin-reports-head' },
           crel('span', { class: `admin-reports-tag kind-${r.kind}` }, KIND_LABELS[r.kind] || r.kind),
+          r.kind === 'system' && r.ipDays
+            ? crel('span', { class: 'admin-reports-tag' + (r.ipDays >= 2 ? ' danger' : '') }, r.ipDays >= 2
+              ? __('Repeats') + ': ' + r.ipDays + ' ' + __('days')
+              : __('First time'))
+            : null,
           crel('span', { class: 'admin-reports-muted' }, `#${r.id} · ${self.formatTime(r.time)}`),
           r.claimedBy && !r.closed
             ? crel('span', { class: 'admin-reports-tag' }, __('Claimed by') + ' ' + r.claimedBy.name)

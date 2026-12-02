@@ -3457,3 +3457,19 @@ msgstr "To nie jest link do obrazka. Wklej adres obrazka (zaczyna się od https:
 #: /public/include/template.js
 msgid "Could not load the template image:"
 msgstr "Nie udało się wczytać obrazka szablonu:"
+
+#: /public/admin/admin.js
+msgid "Repeats"
+msgstr "Powtarza się"
+
+#: /public/admin/admin.js
+msgid "days"
+msgstr "dni"
+
+#: /public/admin/admin.js
+msgid "First time"
+msgstr "Pierwszy raz"
+
+#: /public/admin/admin.js
+msgid "Days together"
+msgstr "Dni razem"

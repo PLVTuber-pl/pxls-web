@@ -150,9 +150,12 @@ module.exports.template = (function() {
         }).then(response => {
           if (response.ok) {
             return response.blob();
-          } else {
-            throw new Error(`HTTP ${response.status} ${response.statusText}`);
           }
+          // PLVTuber: our template proxy explains the problem in plain text (Polish)
+          const isText = (response.headers.get('content-type') || '').startsWith('text/plain');
+          return (isText ? response.text() : Promise.resolve('')).catch(() => '').then(text => {
+            throw new Error(text.trim() ? text.trim().slice(0, 200) : `HTTP ${response.status} ${response.statusText}`.trim());
+          });
         }).then(blob => {
           const reader = new FileReader();
           reader.onload = () => {
@@ -221,7 +224,7 @@ module.exports.template = (function() {
     /**
      * PLVTuber: shows a new template image centred on what the player is looking at, instead of
      * the top-left corner of the canvas (0,0), where a small image was easy to miss.
-     * The image is clamped inside the canvas when it fits.
+     * The image is clamped inside the canvas, and one larger than the canvas is shrunk to fit.
      * @param {string} url The template image address or data: URL.
      * @param {object} [extra] More template options (e.g. convertMode).
      */
@@ -231,14 +234,25 @@ module.exports.template = (function() {
         return;
       }
       const apply = (w, h) => {
+        const boardW = board.getWidth();
+        const boardH = board.getHeight();
+        // An image larger than the canvas (e.g. a photo) would cover all of it: shrink it to
+        // fit, keeping its proportions. Width box / Reset in settings still give any size.
+        let width = -1;
+        if (w > boardW || h > boardH) {
+          const ratio = Math.min(boardW / w, boardH / h);
+          width = Math.max(1, Math.floor(w * ratio));
+          h = Math.max(1, Math.floor(h * ratio));
+          w = width;
+        }
         const centre = board.fromScreen(window.innerWidth / 2, window.innerHeight / 2, false);
         const fit = (c, size, max) => Math.max(0, Math.min(Math.round(c - size / 2), Math.max(0, max - size)));
         self._update(Object.assign({
           use: true,
           url,
-          width: -1,
-          x: fit(centre.x, w, board.getWidth()),
-          y: fit(centre.y, h, board.getHeight())
+          width,
+          x: fit(centre.x, w, boardW),
+          y: fit(centre.y, h, boardH)
         }, extra));
       };
       const probe = new Image();

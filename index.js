@@ -10,6 +10,7 @@ require('json5/lib/register');
 
 const { listFiles, getLanguageData, getLoadedPOFiles, handlebarsHelpers, proxyFetch } = require('./utils');
 const config = require('./config.json5');
+const { templateProxy } = require('./templateProxy');
 
 const app = express();
 const server = http.createServer(app);
@@ -35,6 +36,9 @@ function formatDate(time) {
 }
 
 app.use(cookieParser());
+
+// PLVTuber: template images from sites without CORS (see templateProxy.js, cors in docker-pxls.conf)
+app.get('/template-proxy', templateProxy);
 app.engine('handlebars', hbs.engine);
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));

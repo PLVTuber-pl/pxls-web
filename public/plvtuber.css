@@ -428,12 +428,16 @@ input[type="text"], input[type="search"], input[type="number"], textarea, select
 /* own profile button next to info/FAQ (an <a>, so match the buttons' look) */
 a#profile-button,
 a#profile-button:hover,
-a#profile-button:visited {
+a#profile-button:visited,
+a#stats-button,
+a#stats-button:hover,
+a#stats-button:visited {
     color: var(--general-text-color);
     text-decoration: none;
     line-height: 1;
 }
-a#profile-button:hover {
+a#profile-button:hover,
+a#stats-button:hover {
     color: var(--plvt-accent);
 }
 

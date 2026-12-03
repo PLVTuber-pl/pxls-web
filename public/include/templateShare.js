@@ -118,6 +118,20 @@ module.exports.templateShare = (function() {
         modal.showText(__('There is no template on the canvas.'));
         return;
       }
+      const code = template.publishedCodeOf(o.url);
+      if (code) {
+        // a link of ours: copy it if it still opens; a deleted one is shared again from the image
+        fetch(`/templates/${code}`, { credentials: 'same-origin' }).then(response => {
+          if (response.ok) {
+            self.copy(template.shareLink(), button);
+          } else if (response.status === 404 && template.detachPublished(code)) {
+            self.copyCurrent(button);
+          } else {
+            modal.showText(__('This template link no longer works. Add the image again and copy a new link.'));
+          }
+        }).catch(err => modal.showText(err.message));
+        return;
+      }
       if (!o.url.startsWith('data:')) {
         self.copy(template.shareLink(), button);
         return;
@@ -190,6 +204,8 @@ module.exports.templateShare = (function() {
       yes.addEventListener('click', () => {
         yes.disabled = true;
         self.request('POST', `/templates/${t.code}/delete`).then(() => {
+          // the template on the canvas stays (as a file of this browser), ready for a new link
+          template.detachPublished(t.code);
           modal.closeAll();
           uiHelper.toast(__('Link deleted.'));
           self.fetch();

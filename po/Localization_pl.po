@@ -3893,3 +3893,7 @@ msgstr "Ten link do szablonu jest niepełny. Poproś o link jeszcze raz."
 #: /public/include/templateShare.js
 msgid "The link will open the template where it is on your canvas now, in your template style"
 msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie, w Twoim stylu szablonu"
+
+#: /public/include/templateShare.js
+msgid "This template link no longer works. Add the image again and copy a new link."
+msgstr "Ten link do szablonu już nie działa. Dodaj obrazek jeszcze raz i skopiuj nowy link."

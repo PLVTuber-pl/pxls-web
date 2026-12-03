@@ -300,6 +300,20 @@ module.exports.template = (function() {
         settings.board.template.style.source.set(key);
       }
     },
+    /**
+     * PLVTuber: the shared template on the canvas stops being one (its link was deleted): the
+     * canvas keeps the same image as a file of this browser, in the same place, so the template
+     * stays and "Copy link" can share it again.
+     * @returns {boolean} whether the canvas changed
+     */
+    detachPublished: function(code) {
+      if (!self.options.use || self.publishedCodeOf(self.options.url) !== code) return false;
+      const png = self.sourcePng();
+      if (!png) return false;
+      self.published = null;
+      self._update({ url: png, x: self.options.x, y: self.options.y, width: self.options.width, title: self.options.title, convertMode: self.options.convertMode });
+      return true;
+    },
     /** PLVTuber: a shared template's link code (random, 10 letters and digits). */
     CODE_RE: /^[A-Za-z0-9]{10}$/,
     /** PLVTuber: the image address of a shared template. */
@@ -946,7 +960,14 @@ module.exports.template = (function() {
         }
       `;
       const downscalingFragmentShader = (comparisonFunctionName = null) => `
-        precision mediump float;
+        // PLVTuber: high precision where the GPU has it. GPUs that run mediump as real 16-bit
+        // floats (e.g. AMD with Mesa) matched every colour to palette entry 0 (white), so
+        // styled templates came out blank.
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+          precision highp float;
+        #else
+          precision mediump float;
+        #endif
         // GLES (and thus WebGL) does not support dynamic for loops
         // the workaround is to specify the condition as an upper bound
         // then break the loop early if we reach our dynamic limit 
@@ -1039,7 +1060,14 @@ module.exports.template = (function() {
         self.gl.context.uniform3fv(self.gl.context.getUniformLocation(program, 'u_Palette'), paletteBuffer);
       }
       self.gl.programs.stylize = self.createGlProgram(identityVertexShader, `
-        precision mediump float;
+        // PLVTuber: high precision where the GPU has it. GPUs that run mediump as real 16-bit
+        // floats (e.g. AMD with Mesa) matched every colour to palette entry 0 (white), so
+        // styled templates came out blank.
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+          precision highp float;
+        #else
+          precision mediump float;
+        #endif
         #define STYLES_X float(${STYLES_X})
         #define STYLES_Y float(${STYLES_Y})
         ${paletteDefs}
@@ -1200,6 +1228,7 @@ module.exports.template = (function() {
     usePublished: self.usePublished,
     loadPublished: self.loadPublished,
     publishedCodeOf: self.publishedCodeOf,
+    detachPublished: self.detachPublished,
     styleKey: self.styleKey,
     applyStyleKey: self.applyStyleKey,
     shareLink: self.shareLink,

@@ -269,6 +269,37 @@ module.exports.template = (function() {
       probe.onerror = () => apply(0, 0);
       probe.src = url;
     },
+    /**
+     * PLVTuber: the template style as a link carries it: the name of a built-in style
+     * (data-style-key on its option: source, one, dotted-small, ...) or a custom style's address.
+     */
+    styleKey: function() {
+      const value = settings.board.template.style.source.get() || '';
+      if (!value) return 'source';
+      const option = Array.from(self.elements.styleSelect[0].options)
+        .find(o => o.value === value && o.dataset.styleKey);
+      if (option) return option.dataset.styleKey;
+      return /^https?:\/\//i.test(value) && value.length <= 500 ? value : 'source';
+    },
+    /**
+     * PLVTuber: switches to the style a link carries (see styleKey). Unknown names are ignored.
+     * The style stays the player's setting afterwards, as if they had picked it.
+     * @param {string} key A style name or a custom style address.
+     */
+    applyStyleKey: function(key) {
+      if (!key || typeof key !== 'string') return;
+      try {
+        key = decodeURIComponent(key);
+      } catch (e) {}
+      const option = Array.from(self.elements.styleSelect[0].options)
+        .find(o => o.dataset.styleKey === key);
+      if (option) {
+        settings.board.template.style.source.set(option.value);
+      } else if (/^https?:\/\//i.test(key) && key.length <= 500) {
+        settings.board.template.style.customsource.set(key);
+        settings.board.template.style.source.set(key);
+      }
+    },
     /** PLVTuber: a shared template's link code (random, 10 letters and digits). */
     CODE_RE: /^[A-Za-z0-9]{10}$/,
     /** PLVTuber: the image address of a shared template. */
@@ -308,6 +339,9 @@ module.exports.template = (function() {
         convertMode: t.convertMode
       };
       self._update(opts);
+      // the sharer's style: from the link if it has one, else the one saved with the template
+      const style = overrides.style || t.style;
+      if (style) self.applyStyleKey(style);
       if (jump) {
         const w = opts.width > 0 ? opts.width : t.imageWidth;
         const h = Math.round(w * (t.imageHeight / Math.max(1, t.imageWidth)));
@@ -370,6 +404,9 @@ module.exports.template = (function() {
         params.set('convert', self.options.convertMode);
       }
       if (self.options.title) params.set('title', self.options.title);
+      // how the template looks (dotted, numbers, ...): others see it the same way
+      const style = self.styleKey();
+      if (style !== 'source') params.set('style', style);
       return `${window.location.origin}/#${params.toString()}`;
     },
     /**
@@ -1163,6 +1200,8 @@ module.exports.template = (function() {
     usePublished: self.usePublished,
     loadPublished: self.loadPublished,
     publishedCodeOf: self.publishedCodeOf,
+    styleKey: self.styleKey,
+    applyStyleKey: self.applyStyleKey,
     shareLink: self.shareLink,
     sourcePng: self.sourcePng
   };

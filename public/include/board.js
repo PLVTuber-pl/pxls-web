@@ -433,7 +433,8 @@ const board = (function() {
         const v = params.get(name);
         return v == null || v === '' ? null : parseFloat(v);
       };
-      template.loadPublished(params.get('tpl'), { x: num('ox'), y: num('oy'), width: num('tw') }, params.get('x') == null);
+      template.loadPublished(params.get('tpl'), { x: num('ox'), y: num('oy'), width: num('tw'), style: params.get('style') }, params.get('x') == null);
+      query.remove('style', true);
     },
     init: function() {
       query = require('./query').query;
@@ -465,6 +466,13 @@ const board = (function() {
             break;
           case 'convert':
             template.queueUpdate({ convert: newValue });
+            break;
+          case 'style':
+            // PLVTuber: a template link carries the sharer's style (a #tpl= link handles its own)
+            if (!nullish && !query.get('tpl')) {
+              template.applyStyleKey(newValue);
+              query.remove('style', true);
+            }
             break;
           case 'tpl':
             // PLVTuber: short link to a shared template
@@ -551,7 +559,14 @@ const board = (function() {
             convertMode: query.get('convert')
           });
         }
-        if (query.get('tpl')) self.openPublishedFromQuery();
+        if (query.get('tpl')) {
+          self.openPublishedFromQuery();
+        } else if (query.get('style')) {
+          // PLVTuber: the sharer's template style, then out of the address so it does not
+          // override a style picked later
+          template.applyStyleKey(query.get('style'));
+          query.remove('style', true);
+        }
         let spin = parseFloat(query.get('spin'));
         if (spin) { // SPIN SPIN SPIN!!!!
           spin = 360 / (spin * 1000);

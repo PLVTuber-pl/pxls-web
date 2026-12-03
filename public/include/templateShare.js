@@ -81,6 +81,7 @@ module.exports.templateShare = (function() {
       params.set('scale', String(Math.max(1, Math.min(20, Math.round(400 / Math.max(w, h, 1))))));
       params.set('tpl', t.code);
       params.set('title', t.title);
+      if (t.style && t.style !== 'source') params.set('style', t.style);
       return `${window.location.origin}/#${params.toString()}`;
     },
     copy(text, button) {
@@ -150,7 +151,8 @@ module.exports.templateShare = (function() {
         x: o.x,
         y: o.y,
         width: o.width,
-        convertMode: o.convertMode
+        convertMode: o.convertMode,
+        style: template.styleKey()
       }).then(t => {
         // the canvas now shows the stored copy, so the link and "Save position" match it
         template.usePublished(t, { x: o.x, y: o.y, width: o.width }, false);
@@ -173,7 +175,7 @@ module.exports.templateShare = (function() {
     savePosition(t, button) {
       const o = template.getOptions();
       button.disabled = true;
-      self.request('POST', `/templates/${t.code}/move`, { x: o.x, y: o.y, width: o.width }).then(updated => {
+      self.request('POST', `/templates/${t.code}/move`, { x: o.x, y: o.y, width: o.width, style: template.styleKey() }).then(updated => {
         template.usePublished(updated, {}, false);
         uiHelper.toast(__('Position saved. The link opens the template there now.'));
         self.fetch();
@@ -215,7 +217,7 @@ module.exports.templateShare = (function() {
     card(t) {
       const o = template.getOptions();
       const onCanvas = o.use && template.publishedCodeOf(o.url) === t.code;
-      const moved = onCanvas && (o.x !== t.x || o.y !== t.y || o.width !== t.width);
+      const moved = onCanvas && (o.x !== t.x || o.y !== t.y || o.width !== t.width || template.styleKey() !== (t.style || 'source'));
       const hidden = t.status === 'hidden';
       const actions = [];
       if (!hidden) {
@@ -223,7 +225,7 @@ module.exports.templateShare = (function() {
         actions.push(self.button(__('Copy link'), (b) => self.copy(self.linkFor(t), b)));
         if (moved) {
           actions.push(self.button(__('Save position'), (b) => self.savePosition(t, b), {
-            title: __('The link will open the template where it is on your canvas now')
+            title: __('The link will open the template where it is on your canvas now, in your template style')
           }));
         }
         actions.push(self.button(__('Delete'), () => self.remove(t)));

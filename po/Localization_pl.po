@@ -3889,3 +3889,7 @@ msgstr "Szablony, które gracze udostępnili jako pliki z komputera, od najnowsz
 #: /public/include/template.js
 msgid "This template link is not complete. Ask for the link again."
 msgstr "Ten link do szablonu jest niepełny. Poproś o link jeszcze raz."
+
+#: /public/include/templateShare.js
+msgid "The link will open the template where it is on your canvas now, in your template style"
+msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie, w Twoim stylu szablonu"

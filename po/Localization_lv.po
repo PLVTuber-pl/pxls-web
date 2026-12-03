@@ -1,17 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Pxls\n"
-"POT-Creation-Date: 2026-10-20T21:04:19.851Z\n"
+"POT-Creation-Date: 2026-12-03T15:58:49.884Z\n"
 "Language: \n"
 "Content-Type: text/plain; charset=UTF-8\n"
-
-#: /views/error.handlebars /views/profile.handlebars /public/include/user.js
-msgid "My Profile"
-msgstr "Mans Profils"
-
-#: /views/error.handlebars /views/profile.handlebars
-msgid "My Factions"
-msgstr "Manas Frakcijas"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -26,6 +18,10 @@ msgstr "Saturs, kuru meklējāt, nevarēja būt atrasts šajā URL. Ja uzskatāt
 #: /views/error.handlebars
 msgid "Back to Pxls"
 msgstr "Atpakaļ uz Pxls"
+
+#: /views/error.handlebars /public/include/user.js
+msgid "My Profile"
+msgstr "Mans Profils"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -44,10 +40,6 @@ msgstr "Nav Atļauts"
 #: /views/error.handlebars
 msgid "The action you attempted to perform is not allowed or resulted in an error. Please ensure you have access to the endpoint and try again later."
 msgstr "Darbība, kuru mēģinājāt izpildīt, nav atļauta vai izraisīja kļūdu. Lūdzu, nodrošiniet piekļuvi galapunktam un mēģiniet vēlreiz vēlāk."
-
-#: /views/index.handlebars
-msgid "Place pixels with people to create art"
-msgstr "Lieciet pikseļus kopā ar citiem lai veidotu mākslu"
 
 #: /views/index.handlebars
 msgid "Lost connection to server, reconnecting..."
@@ -102,7 +94,7 @@ msgstr "Jūs neesat pierakstījies."
 msgid "Sign in"
 msgstr ""
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Loading..."
 msgstr "Lādējas..."
 
@@ -122,7 +114,7 @@ msgstr "Info"
 msgid "Close Panel"
 msgstr "Aizvērt Paneli"
 
-#: /views/index.handlebars /public/include/chat.js
+#: /views/index.handlebars /public/admin/admin.js /public/include/chat.js
 msgid "Chat"
 msgstr "Čats"
 
@@ -320,7 +312,7 @@ msgstr "<kbd>R</kbd> lai centrētu kanvu uz pašreizējo šablonu"
 msgid "templates;guides"
 msgstr "šabloni"
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Template"
 msgstr "Šablons"
 
@@ -368,6 +360,10 @@ msgstr "Izmantot šablonu"
 #: /views/index.handlebars
 msgid "Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template around"
 msgstr "Turiet <kbd>Ctrl</kbd> (vai <kbd>Option</kbd> uz mac) lai vilktu šablonu apkārt"
+
+#: /views/index.handlebars
+msgid "To share your template, use Copy link in the Templates panel (<i class=\"fas fa-images\"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template."
+msgstr ""
 
 #: /views/index.handlebars
 msgid "template title;template name;tab name;tab title;title="
@@ -517,6 +513,10 @@ msgstr "Franču"
 
 #: /views/index.handlebars
 msgid "German"
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Polish"
 msgstr ""
 
 #: /views/index.handlebars
@@ -1218,309 +1218,15 @@ msgstr "Palīdzība"
 msgid "Notifications"
 msgstr "Paziņojumi"
 
-#: /views/partials/faq.handlebars
-msgid "FAQ"
-msgstr "BUJ"
-
-#: /views/partials/faq.handlebars
-msgid "Why is the cooldown as long as it is?"
-msgstr "Kāpēc man ir jāgaida tieši tik ilgi priekš jauna pikseļa?"
-
-#: /views/partials/faq.handlebars
-msgid "The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online."
-msgstr "Laiks lai iegūtu jaunu pikseli ir atkarīgs no tiešsaistes lietotāju skaita. Laiks paliek arvien ilgāks, jo vairāk lietotāju."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it say 0/6 pixels?"
-msgstr "Kāpēc te ir rakstīts 0/6 pikseļu?"
-
-#: /views/partials/faq.handlebars
-msgid "This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 \"stacked\" pixels to place at once."
-msgstr "Tas nozīmē, ka jūs gaidat jūsu nākamo pikseli. Kad noliekat pikseli, jums ir jāgaida, pirms varat nolikt nākamo. Laika gaitā, varat sakrāt līdz 6 pikseļiem."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it take so long to \"stack\" pixels?"
-msgstr "Kāpēc tas aizņem tik ilgi sakrāt vairākus pikseļus?"
-
-#: /views/partials/faq.handlebars
-msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
-msgstr "Tā ir domāts. Ir ātrāk nolikt pikseli uzreiz, kad tas ir pieejams. Pikseļu krāšana ir domāta, lai iedotu jums nelielu bonusu pēc tā, ka pārstājat likt. Iegūt pilnus 6/6 pikseļus aizņem 40 minūtes, bet ja tos likt uzreiz, 6 pikseļi aizņemtu tikai 3 minūtes."
-
-#: /views/partials/faq.handlebars
-msgid "How do I appeal a ban?"
-msgstr "Kā man pārsūdzēt banu?"
-
-#: /views/partials/faq.handlebars
-msgid "Contact us on <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the rules in the site's info panel."
-msgstr "Sazinieties ar mums <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> vai aizpildiet mūsu <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> pēc tā, ka izlasījat noteikumus lapas info panelī."
-
-#: /views/partials/faq.handlebars
-msgid "How do I make a template?"
-msgstr "Kā man izveidot šablonu?"
-
-#: /views/partials/faq.handlebars
-msgid "A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> to create art to put into Clueless."
-msgstr "Šablons ir saite uz attēlu kura ir ievietota šablona teksta lodziņā, iestatījumu panelī, kuru tad var novietot uz kanvas. Jūs varat izmantot parastu attēla saiti uz jūsu pikseļu zīmējumu, bet daudzi izmanto trešās puses rīkus, kā piemēram, <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a>. Ja jums pašiem vajag izveidot pikseļu zīmejumu, jūs varat izmantot <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a>, kuru tad var ielikt iekšā Clueless."
-
-#: /views/partials/faq.handlebars
-msgid "How do I move a template?"
-msgstr "Kā man pārvietot šablonu?"
-
-#: /views/partials/faq.handlebars
-msgid "Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click \"Move Template Here\" in the pop-up."
-msgstr "Turiet <kbd>CTRL</kbd> (vai <kbd>OPTION</kbd> uz macOS) un klikškiniet un velciet to apkārt. Uz mobilās ierīces jūs varat nospiest un turēt tur, kur jūs vēlaties novietot šablonu, tad uznirstošajā logā izvēlieties \"Move Template Here\"."
-
-#: /views/partials/faq.handlebars
-msgid "Does the canvas reset? When?"
-msgstr "Vai kanva tiek mainīta? Kad?"
-
-#: /views/partials/faq.handlebars
-msgid "Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> when a reset date is set."
-msgstr "Jā, kanva tiek nomainīta uz jaunu, kad tā ir pilna. Datums, kad tas notiek, parasti, nav noteikts pirms tas paliek pilns, bet parasti kanva paliek uz aptuveni 1 mēnesi. Atjauninājumi tiek publicēti mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a> kad datums ir noteikts."
-
-#: /views/partials/faq.handlebars
-msgid "Where can I see the past canvases?"
-msgstr "Kur es varu redzēt pagājušās kanvas?"
-
-#: /views/partials/faq.handlebars
-msgid "The past canvases are featured on our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, or the <a href=\"https://archives.pxls.space\" target=\"_blank\">archives</a>, which records timelapses and a lot of useful information on each canvas."
-msgstr "Pagājušās kanvas ir parādītas mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a>, vai trešās puses mājaslapā <a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, kas ieraksta video un daudz noderīgas informācijas par katru kanvu."
-
-#: /views/partials/faq.handlebars
-msgid "How do I see who placed a pixel?"
-msgstr "Kā es varu redzēt kas nolika pikseli?"
-
-#: /views/partials/faq.handlebars
-msgid "By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it."
-msgstr "Shift-klikšķinot (vai turot) pikseli, jūs varat redzēt kas nolika pikseli un kad, kā arī cik daudz viņi ir nolikuši pavisam."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report someone?"
-msgstr "Kā man sūdzēties par kādu?"
-
-#: /views/partials/faq.handlebars
-msgid "Shift-click (or tap and hold on mobile) on a pixel, and click the Report button."
-msgstr "Shift-klikšķiniet (vai turiet) pikseli un izvēlieties \"Report\""
-
-#: /views/partials/faq.handlebars
-msgid "How do I change the color of my name in the chat?"
-msgstr "Kā man izmainīt mana vārda krāsu čatā?"
-
-#: /views/partials/faq.handlebars
-msgid "There is a \"Username Color\" option near the bottom of the settings panel."
-msgstr "Iestatījumu panelī atrodiet \"Lietotājvārda Krāsa\""
-
-#: /views/partials/faq.handlebars
-msgid "What is a \"virginmap\"?"
-msgstr "Kas ir fona pikseļu karte?"
-
-#: /views/partials/faq.handlebars
-msgid "The virginmap shows which pixels have not yet been placed on (or “virgin” pixels)."
-msgstr "Fona pikseļu karte parāda pikseļus, uz kuriem neviens lietotājs vēl nav uzlicis savu pikseli."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report bugs?"
-msgstr "Kā man paziņot par kļūdu?"
-
-# I can't think of a way to say staff without sounding super weird
-#: /views/partials/faq.handlebars
-msgid "Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs) or open a modmail by DMing pxls.mail#8384."
-msgstr "Par kļūdām varat paziņot #dev-and-bugs kanālā mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a>. Ja atradāt eksploitu, lūdzu sazinieties ar administratoru privātā sarakstē."
-
-#: /views/partials/faq.handlebars
-msgid "How do I get more info or contact staff?"
-msgstr "Kā es varu iegūt vairāk informācijas vai sazināties ar administratoru?"
-
-#: /views/partials/faq.handlebars
-msgid "Check the info panel (the icon on the top left) for more details and links, or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, where a staff member will gladly respond."
-msgstr "Apskatiet info paneli (ikona augšējā kreisajā stūrī) priekš sīkākas informācijas un saitēm vai pievienojieties mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverim</a>, kur kāds ar prieku atbildēs uz jūsu jautājumiem."
-
-#: /views/partials/info.handlebars
-msgid "Welcome!"
-msgstr "Laipni lūdzam!"
-
-#: /views/partials/info.handlebars
-msgid "Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas based on Reddit's <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> event from 2017 that allows you to create anything you can imagine, one pixel at a time. Join hundreds of other players in the Pxls community and create amazing works of art together as a team, or solo."
-msgstr "Esiet sveicināti uz pxls.space! Pxls ir tiešsaistes vairāku spēlētāju sadarbības kanva, kura ļauj jums izveidot jebko, ko varat iedomāties, pa vienam pikselim reizē. Pievienojieties simtiem citu spēlētāju Pxls kopienā un veidojiet apbrīnojamus mākslas darbus kopā kā komanda, vai viens pats."
-
-# project maintainers = staff, makes sense right?
-#: /views/partials/info.handlebars
-msgid "The best place to reach staff and fellow community is in the discord!"
-msgstr "Labākā vieta, kur sazināties ar projekta uzturētājiem un citiem, ir discord!"
-
-#: /views/partials/info.handlebars
-msgid "Check out our social media pages, and please take the time to read the rules below. Have fun creating (or changing) art!"
-msgstr "Apskatiet mūsu sociālo mēdiju lapas un lūdzu veltiet laiku lai iepazītos ar noteikumiem zemāk. Izklaidējieties veidojot (vai mainot) mākslas darbus!"
-
-#: /views/partials/info.handlebars
-msgid "Canvas Rules"
-msgstr "Kanvas Noteikumi"
-
-#: /views/partials/info.handlebars
-msgid "We pride ourselves on trying to keep an open canvas for all free from outside interference on our end, and especially censorship. However, for the good of the community and on accounts of our own beliefs, please acknowledge and obey the following guidelines:"
-msgstr "Mēs lepojamies ar to, ka cenšamies visiem nodrošināt atvērtu kanvu brīvu no ārējās iejaukšanās un jo īpaši cenzūras. Tomēr kopienas labā un mūsu pašu pārliecības dēļ, lūdzu, atzīstiet un ievērojiet šādas vadlīnijas:"
-
-#: /views/partials/info.handlebars
-msgid "No hateful imagery or derogatory speech. This includes but is not limited to words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, Hammer and Sickle, and any symbols of terrorism."
-msgstr "Nekādu naidīgu attēlu vai nievājošas runas. Tas ietver tādus vārdus kā, bet ne tikai, <i>f****t</i>, <i>n****r</i> utt., kā arī svastika un jebkādi terorisma simboli."
-
-#: /views/partials/info.handlebars
-msgid "No NSFW or NSFL content."
-msgstr "Nekāda NSFW vai NSFW satura (\"nav drošs priekš darba\" un \"nav drošs priekš dzīves\")."
-
-#: /views/partials/info.handlebars
-msgid "No nudity or otherwise sexually explicit content"
-msgstr "Nekāda kailuma vai citādi seksuāla satura"
-
-#: /views/partials/info.handlebars
-msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
-msgstr "Nekādu sieviešu krūtsgalu/kailu krūšu, ģenitāliju, seksuālo šķidrumu"
-
-#: /views/partials/info.handlebars
-msgid "No sexual imagery/erotica"
-msgstr "Nekādu seksuālu attēlu/erotikas"
-
-#: /views/partials/info.handlebars
-msgid "No excessive blood or otherwise obscene/shocking content"
-msgstr "Nekādu pārmērīgu asiņu vai citādi šokējoša satura"
-
-#: /views/partials/info.handlebars
-msgid "No more than <b>one</b> account per user, no exceptions. Multiple account users will be banned from creating art on the canvas."
-msgstr "Ne vairāk par <b>vienu</b> kontu katram lietotājam, bez izņēmumiem. Lietotājiem ar vairākiem kontiem būs aizliegts zīmēt uz kanvas."
-
-#: /views/partials/info.handlebars
-msgid "No auto-placement tools of any kind, you must place the pixels manually."
-msgstr "Nekādu rīku, kas liek pikseļus jūsu vietā, jums katrs pikselis ir jāliek ar rokām."
-
-#: /views/partials/info.handlebars
-msgid "Do not abuse site functionality, such as reports or lookups. (e.g. automated reporting/lookups, etc.)"
-msgstr "Nelietojies ļaunprātīgi saita funkcijas, kā sudzība un pikseļu uzmeklēšana. (piemēram automātiska sudzību sūtīšana/uzmeklēšana utt.)"
-
-#: /views/partials/info.handlebars
-msgid "Any automated aggregation of data from user lookups is not allowed, and will result in a ban."
-msgstr "Jebkāda automātiska informācijas apkopošana no uzmeklēšanas nav atļauta un beigsies ar banu."
-
-#: /views/partials/info.handlebars
-msgid "Staff have final say in any rule disputes"
-msgstr "Moderatoriem ir pēdējais vārds jebkādos strīdos par noteikumiem"
-
-#: /views/partials/info.handlebars
-msgid "If you feel a moderator has acted inappropriately, please report it to an administrator."
-msgstr "Ja uzskatāt, ka moderators ir rīkojies neatbilstoši, lūdzu, ziņojiet par to administratoram."
-
-#: /views/partials/info.handlebars
-msgid "If you believe you have been falsely banned you may contact a moderator or administrator."
-msgstr "Ja uzskatāt, ka esat nobanots bez pamatota iemesla, varat sazināties ar moderatoru vai administratoru."
-
-#: /views/partials/info.handlebars
-msgid "Chat Rules"
-msgstr "Čata Noteikumi"
-
-#: /views/partials/info.handlebars
-msgid "Keep chat civil. No harassment or homophobic/transphobic/disablist language."
-msgstr "Esiet pieklājīgi čatā. Nedrīkst uzmākties un apvainot citus. Aizliegts iztekties veidā kas ir homofobisks/transfobisks vai pret invalīdiem."
-
-#: /views/partials/info.handlebars
-msgid "No hate speech. This includes emoji/symbols/ASCII art."
-msgstr "Nekādas naida runas, iekļaujot emocījzīmes, simbolus, ASCII zīmejumus."
-
-#: /views/partials/info.handlebars
-msgid "Normal swearing/etc is allowed"
-msgstr "Lamāties ir atļauts"
-
-#: /views/partials/info.handlebars
-msgid "No spamming"
-msgstr "Nedrīkst spamot"
-
-#: /views/partials/info.handlebars
-msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
-msgstr "Šis iekļauj pārmērīgus ASCII zīmejumus/emocījzīmes/atstarpes"
-
-#: /views/partials/info.handlebars
-msgid "No \"copy pasta\"s"
-msgstr "Nekādu \"copy pasta\" (teksta kopēšana un ielīmēšana lielā apjomā)"
-
-#: /views/partials/info.handlebars
-msgid "No links to sites that actively break the canvas or chat rules (e.g. porn sites)"
-msgstr "Nekādu saišu uz lapām kuras aktīvi pārkāpj kanvas vai čata noteikumus (piemēram pornogrāfija)"
-
-#: /views/partials/info.handlebars
-msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
-msgstr "Nekādu simbolu kas pārkāpj kanvas vai čata noteikumus (piemēram NSFW ASCII zīmejumi)"
-
-#: /views/partials/info.handlebars
-msgid "No personal information"
-msgstr "Nekādas personīgās informācijas"
-
-#: /views/partials/info.handlebars
-msgid "Links"
-msgstr "Linki"
-
-#: /views/partials/info.handlebars
-msgid "Terms of Service"
+#: /views/index.handlebars /public/admin/admin.js
+msgid "Templates"
 msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Privacy Policy"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Discord (main hub)"
-msgstr "Discord (galvenais)"
-
-#: /views/partials/info.handlebars
-msgid "Twitter"
-msgstr "Twitter"
-
-#: /views/partials/info.handlebars
-msgid "Bluesky"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "GitHub (back end)"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "GitHub (front end)"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Single-player mode"
-msgstr "Viena spēlētāja režīms"
-
-#: /views/partials/info.handlebars
-msgid "Statistics"
-msgstr "Statistika"
-
-#: /views/partials/info.handlebars
-msgid "Profile (user info, factions, etc.)"
-msgstr "Profils (lietotāja info, frakcijas, utt.)"
-
-#: /views/partials/info.handlebars
-msgid "Wiki"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Archives"
-msgstr "Arhīvi"
-
-#: /views/partials/info.handlebars
-msgid "Donate"
-msgstr "Ziedot"
-
-#: /views/partials/info.handlebars
-msgid "Donations are not accepted at this time, but this panel will be updated when they're open again!"
-msgstr "Ziedojumi šobrīd netiek pieņemti, bet šis panelis būs atjaunināts, kad tas būs atkal iespējams!"
 
 #: /views/profile.handlebars
 msgid "{0}'s Profile"
 msgstr "{0} Profils"
 
-#: /views/profile.handlebars
-msgid "My Data"
-msgstr "Mani Dati"
-
-#: /views/profile.handlebars
+#: /views/profile.handlebars /public/admin/admin.js
 msgid "Reports"
 msgstr "Sūdzības"
 
@@ -1571,10 +1277,6 @@ msgstr "Nekad"
 #: /views/profile.handlebars
 msgid "Chat Ban Expiry"
 msgstr "Čata Bana Beigas"
-
-#: /views/profile.handlebars
-msgid "View rankings and other stats <a href=\"/stats\">here</a>."
-msgstr "Apskatiet reitingus un citu statistiku <a href=\"/stats\">šeit</a>."
 
 #: /views/profile.handlebars
 msgid "You must be logged in to view your reports."
@@ -1667,6 +1369,7 @@ msgid "Edit"
 msgstr "Rediģēt"
 
 #: /views/profile.handlebars /public/include/chat.js
+#: /public/include/templateShare.js
 msgid "Delete"
 msgstr "Izdzēst"
 
@@ -1689,10 +1392,6 @@ msgstr "Datu Atslēgas"
 #: /views/profile.handlebars
 msgid "Log keys can be used by those who have them to tell which pixels you placed on previous canvases."
 msgstr "Datu atslēgu var izmantot lai redzētu, kurus pikseļus bijāt likuši iepriekšējā kanvā."
-
-#: /views/profile.handlebars
-msgid "You can see the public <a href=\"https://pxls.space/extra/logs/\" target=\"_blank\">Pxls Logs</a> to learn more."
-msgstr ""
 
 #: /views/profile.handlebars
 msgid "Canvas Code"
@@ -1882,7 +1581,7 @@ msgstr ""
 msgid "Rename Requested"
 msgstr "Pārsaukšana Pieprasīta"
 
-#: /public/admin/admin.js /public/include/user.js
+#: /public/admin/admin.js
 msgid "Banned"
 msgstr "Banots"
 
@@ -1944,8 +1643,425 @@ msgid "Unbanning ${username}"
 msgstr ""
 
 #: /public/admin/admin.js /public/include/chat.js /public/include/lookup.js
+#: /public/include/templateShare.js
 msgid "Cancel"
 msgstr "Atcelt"
+
+#: /public/admin/admin.js
+msgid "Canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Automatic (IP match)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Account banned"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No rule broken"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Duplicate of another report"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Already handled"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A new chat report has been received."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A new canvas report has been received."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open reports"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Check user"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "permanent ban"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "banned"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "What was done? (required)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Close report"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No data."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts that used the same IP (IPs shown as short hashes):"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No other account used the same IP."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Joined"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Days together"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "(this account)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the accounts."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Repeats"
+msgstr ""
+
+#: /public/admin/admin.js /public/include/user.js
+msgid "days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "First time"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Claimed by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reported by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Chat filter"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Account"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reported"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "(message not found)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "The reported pixel has been painted over since."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Show on the canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Same IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Claim"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Release"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Take over"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Close…"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reopen"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Closed"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Earlier note"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Refresh"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No open reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No closed reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "90 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "30 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "1 year"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No expiry"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "API tokens"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Name, e.g. laptop"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Create token"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copy"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copied"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copy the token now. It will not be shown again."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "In a terminal: pixelki login, then paste the token."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "revoked"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "expired"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Revoke"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the tokens."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No active tokens."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Name"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Owner"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Created"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Expires"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Last used"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "All staff"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "7 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "1 day"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Until lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP bans"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Ban this IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP code, e.g. 1a2b3c4d"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reason (required)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Ban IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts that used this IP:"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No player account has used this IP code."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "active"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Lift"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "until lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the IP bans."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No IP bans."
+msgstr ""
+
+#: /public/admin/admin.js /public/include/chat.js
+msgid "Reason"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Banned by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Until"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts caught"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Shared"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Taken down"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Shared templates"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reason (the author sees it)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Take down"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Show on canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Restore"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open the image"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "shown at"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the templates."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Nothing here."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Image"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Author"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why."
+msgstr ""
 
 #. Moderator panel label
 #: /public/admin/admin.js
@@ -1970,10 +2086,6 @@ msgstr ""
 
 #: /public/admin/admin.js
 msgid "Unban user"
-msgstr ""
-
-#: /public/admin/admin.js
-msgid "Check user"
 msgstr ""
 
 #: /public/admin/admin.js
@@ -2019,7 +2131,7 @@ msgid "Jump to coordinates without replacing template"
 msgstr "Aizlekt uz koordināti neaizstājot šablonu"
 
 #: /public/include/chat.js
-msgid "Please upload your template image to a third-party image host."
+msgid "This is a file. Use Copy link in the Templates panel and paste the link here."
 msgstr ""
 
 #: /public/include/chat.js
@@ -2196,10 +2308,6 @@ msgstr ""
 
 #: /public/include/chat.js
 msgid "Ban Length"
-msgstr ""
-
-#: /public/include/chat.js
-msgid "Reason"
 msgstr ""
 
 #: /public/include/chat.js
@@ -2386,9 +2494,145 @@ msgstr "Atsūtīja ${notification.who}"
 msgid "Expires ${expiry}"
 msgstr "Beidzas ${expiry}"
 
+#: /public/include/place.js
+msgid "Deselect color (Esc)"
+msgstr ""
+
+#: /public/include/template.js
+msgid "This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer."
+msgstr ""
+
+#: /public/include/template.js
+msgid "Could not load the template image:"
+msgstr ""
+
+#: /public/include/template.js
+msgid "This template link is not complete. Ask for the link again."
+msgstr ""
+
+#: /public/include/template.js
+msgid "Could not open the template:"
+msgstr ""
+
 #: /public/include/template.js
 msgid "There was an error getting the image"
 msgstr "Notika kļūda iegūstot attēlu"
+
+#: /public/include/templateShare.js
+msgid "Too many attempts, try again in a few minutes."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Link copied. Paste it in chat, on Discord or on stream."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copied!"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Template link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy this link:"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "There is no template on the canvas."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "This template link no longer works. Add the image again and copy a new link."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "This template is a file from your computer. Sign in to share it as a link."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your account cannot share templates."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Could not read the template image."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "The image file is too big to share (at most {n} KB). Use a smaller image, e.g. pixel art at 1 pixel per square."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Position saved. The link opens the template there now."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Link deleted."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Delete link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Delete the link to \"{title}\"? Anyone who has it will no longer be able to open it."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Show"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Put this template on your canvas"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Save position"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "The link will open the template where it is on your canvas now, in your template style"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Taken down by moderators"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Reason:"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "A file from your computer: copying the link uploads it, so others can open it."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy the link and send it to others: it opens this template in the same place."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your template"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your links"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Links to files from your computer appear here, so you can copy them again, move or delete them."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Could not load your links."
+msgstr ""
 
 #: /public/include/timer.js
 msgid "ex"
@@ -2445,10 +2689,6 @@ msgid "Pink"
 msgstr ""
 
 #: /public/include/uiHelper.js
-msgid "A new ${type} report has been received."
-msgstr ""
-
-#: /public/include/uiHelper.js
 msgid "Cannot fetch local files. Use the file selector in template settings."
 msgstr "Neizdevās iegūt lokālos failus. Izmantojiet failu atlasītaju šablona iestatījumos."
 
@@ -2463,6 +2703,22 @@ msgstr "Vai jūs esat pārliecināts ka vēlaties novirzīties uz sekojošo URL?
 #: /public/include/uiHelper.js
 msgid "Drag and dropped file must be a valid image."
 msgstr "Vilktajam un nomestajam failam jābūt derīgam attēlam."
+
+#: /public/include/uiHelper.js
+msgid "Template pasted. To share it, use Copy link in the Templates panel."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "Template link opened."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "This link has no template."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "Template pasted."
+msgstr ""
 
 #: /public/include/user.js
 msgid "By logging in or registering, you agree to the <a href=\"{0}\" target=\"_blank\">terms of use</a> and <a href=\"{1}\" target=\"_blank\">privacy policy</a>."
@@ -2489,12 +2745,24 @@ msgid "You can contact us using one of the links in the info menu."
 msgstr ""
 
 #: /public/include/user.js
+msgid "Your pixels placed shortly before the ban were undone (last ${rollback})."
+msgstr ""
+
+#: /public/include/user.js
 msgid "If you think this was an error, please contact us using one of the links in the info tab."
 msgstr "Ja uzskatāt, ka tā ir kļuda, lūdzu sazinieties ar mums izmantojot vienu no saitēm info panelī"
 
 #: /public/include/user.js
 msgid "Ban reason:"
 msgstr "Bana iemesls:"
+
+#: /public/include/user.js
+msgid "Account blocked"
+msgstr ""
+
+#: /public/include/user.js
+msgid "Your ban was lifted. You can place pixels again."
+msgstr ""
 
 #: /public/include/user.js
 msgid "An unknown error occurred. Please contact staff on discord"
@@ -2529,6 +2797,30 @@ msgid "Change"
 msgstr "Nomainīt"
 
 #: /public/include/user.js
+msgid "less than a minute"
+msgstr ""
+
+#: /public/include/user.js
+msgid "day"
+msgstr ""
+
+#: /public/include/user.js
+msgid "hr"
+msgstr ""
+
+#: /public/include/user.js
+msgid "min"
+msgstr ""
+
+#: /public/include/user.js
+msgid "Your ban has ended. You can place pixels again."
+msgstr ""
+
+#: /public/include/user.js
+msgid "Time left:"
+msgstr ""
+
+#: /public/include/user.js
 msgid "You must change your username."
 msgstr ""
 
@@ -2543,6 +2835,221 @@ msgstr ""
 #: /public/pxls.js
 msgid "Alert"
 msgstr "Brīdinājums"
+
+#~ msgid "My Factions"
+#~ msgstr "Manas Frakcijas"
+
+#~ msgid "Place pixels with people to create art"
+#~ msgstr "Lieciet pikseļus kopā ar citiem lai veidotu mākslu"
+
+#~ msgid "FAQ"
+#~ msgstr "BUJ"
+
+#~ msgid "Why is the cooldown as long as it is?"
+#~ msgstr "Kāpēc man ir jāgaida tieši tik ilgi priekš jauna pikseļa?"
+
+#~ msgid "The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online."
+#~ msgstr "Laiks lai iegūtu jaunu pikseli ir atkarīgs no tiešsaistes lietotāju skaita. Laiks paliek arvien ilgāks, jo vairāk lietotāju."
+
+#~ msgid "Why does it say 0/6 pixels?"
+#~ msgstr "Kāpēc te ir rakstīts 0/6 pikseļu?"
+
+#~ msgid "This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 \"stacked\" pixels to place at once."
+#~ msgstr "Tas nozīmē, ka jūs gaidat jūsu nākamo pikseli. Kad noliekat pikseli, jums ir jāgaida, pirms varat nolikt nākamo. Laika gaitā, varat sakrāt līdz 6 pikseļiem."
+
+#~ msgid "Why does it take so long to \"stack\" pixels?"
+#~ msgstr "Kāpēc tas aizņem tik ilgi sakrāt vairākus pikseļus?"
+
+#~ msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
+#~ msgstr "Tā ir domāts. Ir ātrāk nolikt pikseli uzreiz, kad tas ir pieejams. Pikseļu krāšana ir domāta, lai iedotu jums nelielu bonusu pēc tā, ka pārstājat likt. Iegūt pilnus 6/6 pikseļus aizņem 40 minūtes, bet ja tos likt uzreiz, 6 pikseļi aizņemtu tikai 3 minūtes."
+
+#~ msgid "How do I appeal a ban?"
+#~ msgstr "Kā man pārsūdzēt banu?"
+
+#~ msgid "Contact us on <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the rules in the site's info panel."
+#~ msgstr "Sazinieties ar mums <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> vai aizpildiet mūsu <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> pēc tā, ka izlasījat noteikumus lapas info panelī."
+
+#~ msgid "How do I make a template?"
+#~ msgstr "Kā man izveidot šablonu?"
+
+#~ msgid "A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> to create art to put into Clueless."
+#~ msgstr "Šablons ir saite uz attēlu kura ir ievietota šablona teksta lodziņā, iestatījumu panelī, kuru tad var novietot uz kanvas. Jūs varat izmantot parastu attēla saiti uz jūsu pikseļu zīmējumu, bet daudzi izmanto trešās puses rīkus, kā piemēram, <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a>. Ja jums pašiem vajag izveidot pikseļu zīmejumu, jūs varat izmantot <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a>, kuru tad var ielikt iekšā Clueless."
+
+#~ msgid "How do I move a template?"
+#~ msgstr "Kā man pārvietot šablonu?"
+
+#~ msgid "Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click \"Move Template Here\" in the pop-up."
+#~ msgstr "Turiet <kbd>CTRL</kbd> (vai <kbd>OPTION</kbd> uz macOS) un klikškiniet un velciet to apkārt. Uz mobilās ierīces jūs varat nospiest un turēt tur, kur jūs vēlaties novietot šablonu, tad uznirstošajā logā izvēlieties \"Move Template Here\"."
+
+#~ msgid "Does the canvas reset? When?"
+#~ msgstr "Vai kanva tiek mainīta? Kad?"
+
+#~ msgid "Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> when a reset date is set."
+#~ msgstr "Jā, kanva tiek nomainīta uz jaunu, kad tā ir pilna. Datums, kad tas notiek, parasti, nav noteikts pirms tas paliek pilns, bet parasti kanva paliek uz aptuveni 1 mēnesi. Atjauninājumi tiek publicēti mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a> kad datums ir noteikts."
+
+#~ msgid "Where can I see the past canvases?"
+#~ msgstr "Kur es varu redzēt pagājušās kanvas?"
+
+#~ msgid "The past canvases are featured on our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, or the <a href=\"https://archives.pxls.space\" target=\"_blank\">archives</a>, which records timelapses and a lot of useful information on each canvas."
+#~ msgstr "Pagājušās kanvas ir parādītas mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a>, vai trešās puses mājaslapā <a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, kas ieraksta video un daudz noderīgas informācijas par katru kanvu."
+
+#~ msgid "How do I see who placed a pixel?"
+#~ msgstr "Kā es varu redzēt kas nolika pikseli?"
+
+#~ msgid "By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it."
+#~ msgstr "Shift-klikšķinot (vai turot) pikseli, jūs varat redzēt kas nolika pikseli un kad, kā arī cik daudz viņi ir nolikuši pavisam."
+
+#~ msgid "How do I report someone?"
+#~ msgstr "Kā man sūdzēties par kādu?"
+
+#~ msgid "Shift-click (or tap and hold on mobile) on a pixel, and click the Report button."
+#~ msgstr "Shift-klikšķiniet (vai turiet) pikseli un izvēlieties \"Report\""
+
+#~ msgid "How do I change the color of my name in the chat?"
+#~ msgstr "Kā man izmainīt mana vārda krāsu čatā?"
+
+#~ msgid "There is a \"Username Color\" option near the bottom of the settings panel."
+#~ msgstr "Iestatījumu panelī atrodiet \"Lietotājvārda Krāsa\""
+
+#~ msgid "What is a \"virginmap\"?"
+#~ msgstr "Kas ir fona pikseļu karte?"
+
+#~ msgid "The virginmap shows which pixels have not yet been placed on (or “virgin” pixels)."
+#~ msgstr "Fona pikseļu karte parāda pikseļus, uz kuriem neviens lietotājs vēl nav uzlicis savu pikseli."
+
+#~ msgid "How do I report bugs?"
+#~ msgstr "Kā man paziņot par kļūdu?"
+
+# I can't think of a way to say staff without sounding super weird
+#~ msgid "Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs) or open a modmail by DMing pxls.mail#8384."
+#~ msgstr "Par kļūdām varat paziņot #dev-and-bugs kanālā mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverī</a>. Ja atradāt eksploitu, lūdzu sazinieties ar administratoru privātā sarakstē."
+
+#~ msgid "How do I get more info or contact staff?"
+#~ msgstr "Kā es varu iegūt vairāk informācijas vai sazināties ar administratoru?"
+
+#~ msgid "Check the info panel (the icon on the top left) for more details and links, or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, where a staff member will gladly respond."
+#~ msgstr "Apskatiet info paneli (ikona augšējā kreisajā stūrī) priekš sīkākas informācijas un saitēm vai pievienojieties mūsu <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord serverim</a>, kur kāds ar prieku atbildēs uz jūsu jautājumiem."
+
+#~ msgid "Welcome!"
+#~ msgstr "Laipni lūdzam!"
+
+#~ msgid "Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas based on Reddit's <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> event from 2017 that allows you to create anything you can imagine, one pixel at a time. Join hundreds of other players in the Pxls community and create amazing works of art together as a team, or solo."
+#~ msgstr "Esiet sveicināti uz pxls.space! Pxls ir tiešsaistes vairāku spēlētāju sadarbības kanva, kura ļauj jums izveidot jebko, ko varat iedomāties, pa vienam pikselim reizē. Pievienojieties simtiem citu spēlētāju Pxls kopienā un veidojiet apbrīnojamus mākslas darbus kopā kā komanda, vai viens pats."
+
+# project maintainers = staff, makes sense right?
+#~ msgid "The best place to reach staff and fellow community is in the discord!"
+#~ msgstr "Labākā vieta, kur sazināties ar projekta uzturētājiem un citiem, ir discord!"
+
+#~ msgid "Check out our social media pages, and please take the time to read the rules below. Have fun creating (or changing) art!"
+#~ msgstr "Apskatiet mūsu sociālo mēdiju lapas un lūdzu veltiet laiku lai iepazītos ar noteikumiem zemāk. Izklaidējieties veidojot (vai mainot) mākslas darbus!"
+
+#~ msgid "Canvas Rules"
+#~ msgstr "Kanvas Noteikumi"
+
+#~ msgid "We pride ourselves on trying to keep an open canvas for all free from outside interference on our end, and especially censorship. However, for the good of the community and on accounts of our own beliefs, please acknowledge and obey the following guidelines:"
+#~ msgstr "Mēs lepojamies ar to, ka cenšamies visiem nodrošināt atvērtu kanvu brīvu no ārējās iejaukšanās un jo īpaši cenzūras. Tomēr kopienas labā un mūsu pašu pārliecības dēļ, lūdzu, atzīstiet un ievērojiet šādas vadlīnijas:"
+
+#~ msgid "No hateful imagery or derogatory speech. This includes but is not limited to words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, Hammer and Sickle, and any symbols of terrorism."
+#~ msgstr "Nekādu naidīgu attēlu vai nievājošas runas. Tas ietver tādus vārdus kā, bet ne tikai, <i>f****t</i>, <i>n****r</i> utt., kā arī svastika un jebkādi terorisma simboli."
+
+#~ msgid "No NSFW or NSFL content."
+#~ msgstr "Nekāda NSFW vai NSFW satura (\"nav drošs priekš darba\" un \"nav drošs priekš dzīves\")."
+
+#~ msgid "No nudity or otherwise sexually explicit content"
+#~ msgstr "Nekāda kailuma vai citādi seksuāla satura"
+
+#~ msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
+#~ msgstr "Nekādu sieviešu krūtsgalu/kailu krūšu, ģenitāliju, seksuālo šķidrumu"
+
+#~ msgid "No sexual imagery/erotica"
+#~ msgstr "Nekādu seksuālu attēlu/erotikas"
+
+#~ msgid "No excessive blood or otherwise obscene/shocking content"
+#~ msgstr "Nekādu pārmērīgu asiņu vai citādi šokējoša satura"
+
+#~ msgid "No more than <b>one</b> account per user, no exceptions. Multiple account users will be banned from creating art on the canvas."
+#~ msgstr "Ne vairāk par <b>vienu</b> kontu katram lietotājam, bez izņēmumiem. Lietotājiem ar vairākiem kontiem būs aizliegts zīmēt uz kanvas."
+
+#~ msgid "No auto-placement tools of any kind, you must place the pixels manually."
+#~ msgstr "Nekādu rīku, kas liek pikseļus jūsu vietā, jums katrs pikselis ir jāliek ar rokām."
+
+#~ msgid "Do not abuse site functionality, such as reports or lookups. (e.g. automated reporting/lookups, etc.)"
+#~ msgstr "Nelietojies ļaunprātīgi saita funkcijas, kā sudzība un pikseļu uzmeklēšana. (piemēram automātiska sudzību sūtīšana/uzmeklēšana utt.)"
+
+#~ msgid "Any automated aggregation of data from user lookups is not allowed, and will result in a ban."
+#~ msgstr "Jebkāda automātiska informācijas apkopošana no uzmeklēšanas nav atļauta un beigsies ar banu."
+
+#~ msgid "Staff have final say in any rule disputes"
+#~ msgstr "Moderatoriem ir pēdējais vārds jebkādos strīdos par noteikumiem"
+
+#~ msgid "If you feel a moderator has acted inappropriately, please report it to an administrator."
+#~ msgstr "Ja uzskatāt, ka moderators ir rīkojies neatbilstoši, lūdzu, ziņojiet par to administratoram."
+
+#~ msgid "If you believe you have been falsely banned you may contact a moderator or administrator."
+#~ msgstr "Ja uzskatāt, ka esat nobanots bez pamatota iemesla, varat sazināties ar moderatoru vai administratoru."
+
+#~ msgid "Chat Rules"
+#~ msgstr "Čata Noteikumi"
+
+#~ msgid "Keep chat civil. No harassment or homophobic/transphobic/disablist language."
+#~ msgstr "Esiet pieklājīgi čatā. Nedrīkst uzmākties un apvainot citus. Aizliegts iztekties veidā kas ir homofobisks/transfobisks vai pret invalīdiem."
+
+#~ msgid "No hate speech. This includes emoji/symbols/ASCII art."
+#~ msgstr "Nekādas naida runas, iekļaujot emocījzīmes, simbolus, ASCII zīmejumus."
+
+#~ msgid "Normal swearing/etc is allowed"
+#~ msgstr "Lamāties ir atļauts"
+
+#~ msgid "No spamming"
+#~ msgstr "Nedrīkst spamot"
+
+#~ msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
+#~ msgstr "Šis iekļauj pārmērīgus ASCII zīmejumus/emocījzīmes/atstarpes"
+
+#~ msgid "No \"copy pasta\"s"
+#~ msgstr "Nekādu \"copy pasta\" (teksta kopēšana un ielīmēšana lielā apjomā)"
+
+#~ msgid "No links to sites that actively break the canvas or chat rules (e.g. porn sites)"
+#~ msgstr "Nekādu saišu uz lapām kuras aktīvi pārkāpj kanvas vai čata noteikumus (piemēram pornogrāfija)"
+
+#~ msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
+#~ msgstr "Nekādu simbolu kas pārkāpj kanvas vai čata noteikumus (piemēram NSFW ASCII zīmejumi)"
+
+#~ msgid "No personal information"
+#~ msgstr "Nekādas personīgās informācijas"
+
+#~ msgid "Links"
+#~ msgstr "Linki"
+
+#~ msgid "Discord (main hub)"
+#~ msgstr "Discord (galvenais)"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Single-player mode"
+#~ msgstr "Viena spēlētāja režīms"
+
+#~ msgid "Statistics"
+#~ msgstr "Statistika"
+
+#~ msgid "Profile (user info, factions, etc.)"
+#~ msgstr "Profils (lietotāja info, frakcijas, utt.)"
+
+#~ msgid "Archives"
+#~ msgstr "Arhīvi"
+
+#~ msgid "Donate"
+#~ msgstr "Ziedot"
+
+#~ msgid "Donations are not accepted at this time, but this panel will be updated when they're open again!"
+#~ msgstr "Ziedojumi šobrīd netiek pieņemti, bet šis panelis būs atjaunināts, kad tas būs atkal iespējams!"
+
+#~ msgid "My Data"
+#~ msgstr "Mani Dati"
+
+#~ msgid "View rankings and other stats <a href=\"/stats\">here</a>."
+#~ msgstr "Apskatiet reitingus un citu statistiku <a href=\"/stats\">šeit</a>."
 
 #~ msgid "Staff have required you to change your username, this usually means your name breaks one of our rules."
 #~ msgstr "Moderatori prasījuši jums nomainīt jūsu lietotājvārdu, parasti tas nozīmē, ka vārds pārkāpj kādu no mūsu noteikumiem."

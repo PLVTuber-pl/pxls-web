@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Pxls\n"
-"POT-Creation-Date: 2026-10-20T21:04:19.851Z\n"
+"POT-Creation-Date: 2026-12-03T15:58:49.884Z\n"
 "PO-Revision-Date: 2023-12-15 08:20+0000\n"
 "Last-Translator: Weblate Admin <thiscamefrom@pxls.space>\n"
 "Language-Team: Swedish <https://weblate.pxls.space/projects/pxls-space/pxls-web/sv/>\n"
@@ -10,14 +10,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.2.1\n"
-
-#: /views/error.handlebars /views/profile.handlebars /public/include/user.js
-msgid "My Profile"
-msgstr "Min Profil"
-
-#: /views/error.handlebars /views/profile.handlebars
-msgid "My Factions"
-msgstr "Mina Grupper"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -32,6 +24,10 @@ msgstr "Innehållet du försökte nå kunde inte bli hittad vid denna URL. Om du
 #: /views/error.handlebars
 msgid "Back to Pxls"
 msgstr "Tillbaka till Pxls"
+
+#: /views/error.handlebars /public/include/user.js
+msgid "My Profile"
+msgstr "Min Profil"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -50,10 +46,6 @@ msgstr "Inte tillåten"
 #: /views/error.handlebars
 msgid "The action you attempted to perform is not allowed or resulted in an error. Please ensure you have access to the endpoint and try again later."
 msgstr "Handlingen du försökte utföra är inte tillåten eller resulterade i ett fell. Snälla försäkra att du har tillgång till slutpunket och försök igen senare."
-
-#: /views/index.handlebars
-msgid "Place pixels with people to create art"
-msgstr "Placera pixlar med personer för att göra konst"
 
 #: /views/index.handlebars
 msgid "Lost connection to server, reconnecting..."
@@ -107,7 +99,7 @@ msgstr "Du är inte inloggad."
 msgid "Sign in"
 msgstr ""
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Loading..."
 msgstr "Läser in..."
 
@@ -127,7 +119,7 @@ msgstr "Info"
 msgid "Close Panel"
 msgstr "Stäng Panel"
 
-#: /views/index.handlebars /public/include/chat.js
+#: /views/index.handlebars /public/admin/admin.js /public/include/chat.js
 msgid "Chat"
 msgstr "Chatt"
 
@@ -323,7 +315,7 @@ msgstr "<kbd>R</kbd> för att gå till mitten av nuvarande templaten"
 msgid "templates;guides"
 msgstr "template;guider"
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Template"
 msgstr "Template"
 
@@ -370,6 +362,10 @@ msgstr "Använd template"
 #: /views/index.handlebars
 msgid "Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template around"
 msgstr "Håll ner <kbd>Ctrl</kbd> (eller <kbd>Option</kbd> på en mac) för att dra runt templaten"
+
+#: /views/index.handlebars
+msgid "To share your template, use Copy link in the Templates panel (<i class=\"fas fa-images\"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template."
+msgstr ""
 
 #: /views/index.handlebars
 msgid "template title;template name;tab name;tab title;title="
@@ -517,6 +513,10 @@ msgstr "Franska"
 
 #: /views/index.handlebars
 msgid "German"
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Polish"
 msgstr ""
 
 #: /views/index.handlebars
@@ -1215,307 +1215,15 @@ msgstr "Hjälp"
 msgid "Notifications"
 msgstr "Notificationer"
 
-#: /views/partials/faq.handlebars
-msgid "FAQ"
-msgstr "FAQ"
-
-#: /views/partials/faq.handlebars
-msgid "Why is the cooldown as long as it is?"
-msgstr "Varför är väntningstiden så lång som den är?"
-
-#: /views/partials/faq.handlebars
-msgid "The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online."
-msgstr "Tiden som det tar för att placera en pixel är dynamisk, och ändras i förhållande med antalet av personer som är online. Väntetiden blir längre destå mer användare är online."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it say 0/6 pixels?"
-msgstr "Varför står det 0/6 pixlar?"
-
-#: /views/partials/faq.handlebars
-msgid "This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 \"stacked\" pixels to place at once."
-msgstr "Detta betyder att du väntar på din nästa pixel. När du placerar en pixel, så finns det en väntetid tills du kan placera en till. Om man väntar lite längre så kan man få upp till 6 stycken \"staplade\" pixlar som du kan placera samtidigt."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it take so long to \"stack\" pixels?"
-msgstr "Varför tar det en så long tid att \"stapla\" pixlar?"
-
-#: /views/partials/faq.handlebars
-msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
-msgstr "Det är designat så här. Det är bättre att placera en pixel så fort du får den. Pixel \"staplande\" är mer för dom som går AFK. Det tar runt 40 minuter för att få 6/6 pixlar, medans det bara tar runt 3 minuter för att placera lika många om man gör det så fort man får dom."
-
-#: /views/partials/faq.handlebars
-msgid "How do I appeal a ban?"
-msgstr "Hur kan jag vädja en banlyselse?"
-
-#: /views/partials/faq.handlebars
-msgid "Contact us on <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the rules in the site's info panel."
-msgstr "Kontakta oss på <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> eller skicka in en vädjandesbegära till vår <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> efter du har läst sidans regler i info panelen."
-
-#: /views/partials/faq.handlebars
-msgid "How do I make a template?"
-msgstr "Hur gör jag ett template?"
-
-#: /views/partials/faq.handlebars
-msgid "A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> to create art to put into Clueless."
-msgstr "Ett template är en bildlänk som är inlagd i template textrutan i inställningspanelen så att du kan placera den över kanvasen. Du kan använda en normal bild länk till din pixelkonst, men många personer anväder tredje parti verktyg som <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> för att få det i en finare länk. Om du behöver göra pixelkonst själv så kan du använda <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> för att göra konst som du sedan kan lägga in på Clueless."
-
-#: /views/partials/faq.handlebars
-msgid "How do I move a template?"
-msgstr "Hur flyttar jag ett template?"
-
-#: /views/partials/faq.handlebars
-msgid "Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click \"Move Template Here\" in the pop-up."
-msgstr "Håll ner <kbd>CTRL</kbd> (eller <kbd>OPTION</kbd> på macOS) och klicka och dra för att flytta runt på den. På telefon så kan du trycka var du vill flytta templaten och sedan klicka \"Flytta template\" i popupen."
-
-#: /views/partials/faq.handlebars
-msgid "Does the canvas reset? When?"
-msgstr "Resetas kanvasnen? När?"
-
-#: /views/partials/faq.handlebars
-msgid "Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> when a reset date is set."
-msgstr "Ja. Kanvasen resetas när den är nästan helt full. Ett reset datum är inte bestämt tills kanvasen är full, men den normala lifslängden för en kanvas är runt 1 månad. Updateringar är inlaggda på vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> när ett reset datum har blivit valt."
-
-#: /views/partials/faq.handlebars
-msgid "Where can I see the past canvases?"
-msgstr "Vart kan jag se dom föredetta kanvaserna?"
-
-#: /views/partials/faq.handlebars
-msgid "The past canvases are featured on our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, or the <a href=\"https://archives.pxls.space\" target=\"_blank\">archives</a>, which records timelapses and a lot of useful information on each canvas."
-msgstr "De föredetta kanvas är sparade på vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, och på tredje parti hemsidan <a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, vilket sparar bilder av under kanvasen som sedan blir gjorda till en timelapse, och väldigt mycket information om kanvaserna."
-
-#: /views/partials/faq.handlebars
-msgid "How do I see who placed a pixel?"
-msgstr "Hur kan jag se vem som placerade en pixel?"
-
-#: /views/partials/faq.handlebars
-msgid "By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it."
-msgstr "Genom att skift-clicka (eller genom att trycka och hålla på mobil) en pixel, så kan man se vem som placerade en pixel, hur många dom har placerat totalt, och när dom placerade den."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report someone?"
-msgstr "Hur raporterar jag någon?"
-
-#: /views/partials/faq.handlebars
-msgid "Shift-click (or tap and hold on mobile) on a pixel, and click the Report button."
-msgstr "Skift-clicka på (eller tryck och håll på mobil) en pixel och tryck på Report knappen."
-
-#: /views/partials/faq.handlebars
-msgid "How do I change the color of my name in the chat?"
-msgstr "Hur ändrar jag färgen på mitt namn i chatten?"
-
-#: /views/partials/faq.handlebars
-msgid "There is a \"Username Color\" option near the bottom of the settings panel."
-msgstr "Det finns en \"Namn Färg\" inställning nära botten av inställnings panelen."
-
-#: /views/partials/faq.handlebars
-msgid "What is a \"virginmap\"?"
-msgstr "Vad är en \"Oskuldsskarta\"?"
-
-#: /views/partials/faq.handlebars
-msgid "The virginmap shows which pixels have not yet been placed on (or “virgin” pixels)."
-msgstr "Oskuldskartan visar vilka pixlar som inte har blivit placerad på än (eller \"oskuld\" pixlar)."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report bugs?"
-msgstr "Hur kan jag raportera buggar?"
-
-#: /views/partials/faq.handlebars
-msgid "Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs) or open a modmail by DMing pxls.mail#8384."
-msgstr "Skicka in buggar på #dev-and-bugs forumet i <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord servern</a>. Om du har hittat en så kallad exploit, meddela snälla någon anställd privat (genom direkta meddelanden) eller öppna en modmail genom att skicka ett medellande till pxls.mail#8384."
-
-#: /views/partials/faq.handlebars
-msgid "How do I get more info or contact staff?"
-msgstr "Hur kan jag få mer info eller kontakta någon anställd?"
-
-#: /views/partials/faq.handlebars
-msgid "Check the info panel (the icon on the top left) for more details and links, or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, where a staff member will gladly respond."
-msgstr "Kolla i info panelen (iconen i övre vänstra hörnet) för mer detaljer och länkar, eller gå med i vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, då en av våra anställda kan gladeligen hjälpa till."
-
-#: /views/partials/info.handlebars
-msgid "Welcome!"
-msgstr "Välkommen!"
-
-#: /views/partials/info.handlebars
-msgid "Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas based on Reddit's <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> event from 2017 that allows you to create anything you can imagine, one pixel at a time. Join hundreds of other players in the Pxls community and create amazing works of art together as a team, or solo."
-msgstr "Välkommen till pxls.space! Pxls är ett fler-spelare online samarbets kanvas baserad på <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">/r/place</a>, som låter dig göra vad som helst som du kan komma på, en pixel åt gången. Gå med hundratals av andra spelare i Pxls gemensamheten och gör fantastiska konstverk tillsammans som ett team, eller solo."
-
-#: /views/partials/info.handlebars
-msgid "The best place to reach staff and fellow community is in the discord!"
-msgstr "Den bästa platsen att nå moderatorerna och vårt gemenskap i discord servern!"
-
-#: /views/partials/info.handlebars
-msgid "Check out our social media pages, and please take the time to read the rules below. Have fun creating (or changing) art!"
-msgstr "Kolla på våra sociala medier sidor, och snälla ta den tid som behövs för att läsa igenom reglerna vi har. Ha kul med görandet av (eller att ändra) konst!"
-
-#: /views/partials/info.handlebars
-msgid "Canvas Rules"
-msgstr "Kanvas Regler"
-
-#: /views/partials/info.handlebars
-msgid "We pride ourselves on trying to keep an open canvas for all free from outside interference on our end, and especially censorship. However, for the good of the community and on accounts of our own beliefs, please acknowledge and obey the following guidelines:"
-msgstr "Vi är stolta över att försöka hålla en öppen kanvas för alla, fri från yttre störning på vår sida, speciellt censoring. Men, för vårt gemenskaps bästa och på grund av vår egen tro, snälla acceptera oc följ dem följande reglerna:"
-
-#: /views/partials/info.handlebars
-msgid "No hateful imagery or derogatory speech. This includes but is not limited to words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, Hammer and Sickle, and any symbols of terrorism."
-msgstr "Inga hatfyllda bilder eller förkränkande språk. Detta inkluderar, men är inte begränsat till ord som <i>f****t</i>, <i>n****r</i>, etc; ävensom Hakkorset, Hammare och Skäran, eller andra symboler av terrorism."
-
-#: /views/partials/info.handlebars
-msgid "No NSFW or NSFL content."
-msgstr "Inget NSFW (Not Safe For Work) eller NSFL (Not Safe For Life) innehåll."
-
-#: /views/partials/info.handlebars
-msgid "No nudity or otherwise sexually explicit content"
-msgstr "Ingen nakenhet eller annars sexuellt explicit innehåll"
-
-#: /views/partials/info.handlebars
-msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
-msgstr "Inga kvinno-presenterande nippel/bara bröst, genitalier eller sexuella vätskor"
-
-#: /views/partials/info.handlebars
-msgid "No sexual imagery/erotica"
-msgstr "Inget sexuellt eller erotiska konstverk"
-
-#: /views/partials/info.handlebars
-msgid "No excessive blood or otherwise obscene/shocking content"
-msgstr "Ingen överdrivet mängd med blod eller annars obscen/shockerande innehåll"
-
-#: /views/partials/info.handlebars
-msgid "No more than <b>one</b> account per user, no exceptions. Multiple account users will be banned from creating art on the canvas."
-msgstr "Inga mer än <b>ett</b> konto per användare, inga undantag. Fler-konto användare kommer att bli förbjudna från att göra konst på kanvasen."
-
-#: /views/partials/info.handlebars
-msgid "No auto-placement tools of any kind, you must place the pixels manually."
-msgstr "Inga auto-placerande verktyg av något slag, du måste placera alla pixlar manuellt."
-
-#: /views/partials/info.handlebars
-msgid "Do not abuse site functionality, such as reports or lookups. (e.g. automated reporting/lookups, etc.)"
-msgstr "Missbruka inte hemsidans fuctioner, som reportrar eller användar-uppslagningar. (t.ex. automatiskt reportering/nvändar-uppslagningar, etc.)"
-
-#: /views/partials/info.handlebars
-msgid "Any automated aggregation of data from user lookups is not allowed, and will result in a ban."
-msgstr "Någon sorts automatiserad aggregering av data från användar-uppslagningar är inte tillåtet, och kommer resultera i en bannlysning från hemsidan."
-
-#: /views/partials/info.handlebars
-msgid "Staff have final say in any rule disputes"
-msgstr "Moderatorer har sista ordet i alla regel konflikter"
-
-#: /views/partials/info.handlebars
-msgid "If you feel a moderator has acted inappropriately, please report it to an administrator."
-msgstr "Om du känner att en moderator har agerat olämpligt, snälla raportera det till en administrator."
-
-#: /views/partials/info.handlebars
-msgid "If you believe you have been falsely banned you may contact a moderator or administrator."
-msgstr "Om du tror att du har blivit falskt bannlyst från sidan, så kan du kontakta en moderator eller administrator."
-
-#: /views/partials/info.handlebars
-msgid "Chat Rules"
-msgstr "Chatt Regler"
-
-#: /views/partials/info.handlebars
-msgid "Keep chat civil. No harassment or homophobic/transphobic/disablist language."
-msgstr "Håll chatten civil. Du får ej trakassera någon, eller använda homofobiskt/transfobiskt/funkofobiskt språk."
-
-#: /views/partials/info.handlebars
-msgid "No hate speech. This includes emoji/symbols/ASCII art."
-msgstr "Inget hatspråk. Detta inkluderar emojis/symboler/ASCII konst."
-
-#: /views/partials/info.handlebars
-msgid "Normal swearing/etc is allowed"
-msgstr "Normalt svärande är tillåtet"
-
-#: /views/partials/info.handlebars
-msgid "No spamming"
-msgstr "Inget spammande"
-
-#: /views/partials/info.handlebars
-msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
-msgstr "Detta inkluderar överdrivet ASCII konst/emojis/symboler/tomrum"
-
-#: /views/partials/info.handlebars
-msgid "No \"copy pasta\"s"
-msgstr "Inga \"copy pasta\"s"
-
-#: /views/partials/info.handlebars
-msgid "No links to sites that actively break the canvas or chat rules (e.g. porn sites)"
-msgstr "Inga länkar till sidor som aktivt bryter mot kanvas eller chatt regler (t.ex. porr sidor)"
-
-#: /views/partials/info.handlebars
-msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
-msgstr "Inget symbolik vilket bryter mot kanvas eller chatt regler (t.ex. NSFW ASCII konst)"
-
-#: /views/partials/info.handlebars
-msgid "No personal information"
-msgstr "Inge personlig information"
-
-#: /views/partials/info.handlebars
-msgid "Links"
-msgstr "Länkar"
-
-#: /views/partials/info.handlebars
-msgid "Terms of Service"
+#: /views/index.handlebars /public/admin/admin.js
+msgid "Templates"
 msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Privacy Policy"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Discord (main hub)"
-msgstr "Discord (huvud hubben)"
-
-#: /views/partials/info.handlebars
-msgid "Twitter"
-msgstr "Twitter"
-
-#: /views/partials/info.handlebars
-msgid "Bluesky"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "GitHub (back end)"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "GitHub (front end)"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Single-player mode"
-msgstr "Enspelarsläge"
-
-#: /views/partials/info.handlebars
-msgid "Statistics"
-msgstr "Statestiker"
-
-#: /views/partials/info.handlebars
-msgid "Profile (user info, factions, etc.)"
-msgstr "Profil (användar info, gruber, etc.)"
-
-#: /views/partials/info.handlebars
-msgid "Wiki"
-msgstr ""
-
-#: /views/partials/info.handlebars
-msgid "Archives"
-msgstr "Arkiv"
-
-#: /views/partials/info.handlebars
-msgid "Donate"
-msgstr "Donera"
-
-#: /views/partials/info.handlebars
-msgid "Donations are not accepted at this time, but this panel will be updated when they're open again!"
-msgstr "Donationer är inte accepterade vid denna tid, men denna panel kommer att bli updaterad så fort dom är öppna igen!"
 
 #: /views/profile.handlebars
 msgid "{0}'s Profile"
 msgstr "{0}'s Profil"
 
-#: /views/profile.handlebars
-msgid "My Data"
-msgstr "Min Data"
-
-#: /views/profile.handlebars
+#: /views/profile.handlebars /public/admin/admin.js
 msgid "Reports"
 msgstr "Reporter"
 
@@ -1566,10 +1274,6 @@ msgstr "Aldrig"
 #: /views/profile.handlebars
 msgid "Chat Ban Expiry"
 msgstr "Chat Bannlysning Utgång"
-
-#: /views/profile.handlebars
-msgid "View rankings and other stats <a href=\"/stats\">here</a>."
-msgstr "Kolla rankningar och andra statistiker <a href=\"/stats\">här</a>."
 
 #: /views/profile.handlebars
 msgid "You must be logged in to view your reports."
@@ -1662,6 +1366,7 @@ msgid "Edit"
 msgstr "Redigera"
 
 #: /views/profile.handlebars /public/include/chat.js
+#: /public/include/templateShare.js
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -1684,10 +1389,6 @@ msgstr "Logg Nycklar"
 #: /views/profile.handlebars
 msgid "Log keys can be used by those who have them to tell which pixels you placed on previous canvases."
 msgstr "Logg nycklar kan bli använda av dom som har dom för att se vilka pixlar du placerat på en föredetta kanvas."
-
-#: /views/profile.handlebars
-msgid "You can see the public <a href=\"https://pxls.space/extra/logs/\" target=\"_blank\">Pxls Logs</a> to learn more."
-msgstr "Allmänt tillgängliga loggfiler med mer information finns <a href=\"https://pxls.space/extra/logs/\" target=\"_blank\">här</a>."
 
 #: /views/profile.handlebars
 msgid "Canvas Code"
@@ -1877,7 +1578,7 @@ msgstr "Heltids Pixlar"
 msgid "Rename Requested"
 msgstr "Namnbyte Begärd"
 
-#: /public/admin/admin.js /public/include/user.js
+#: /public/admin/admin.js
 msgid "Banned"
 msgstr "Bannlyst"
 
@@ -1939,8 +1640,425 @@ msgid "Unbanning ${username}"
 msgstr "Tar Bort Bannlysning på ${username}"
 
 #: /public/admin/admin.js /public/include/chat.js /public/include/lookup.js
+#: /public/include/templateShare.js
 msgid "Cancel"
 msgstr "Avbryt"
+
+#: /public/admin/admin.js
+msgid "Canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Automatic (IP match)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Account banned"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No rule broken"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Duplicate of another report"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Already handled"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A new chat report has been received."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A new canvas report has been received."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open reports"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Check user"
+msgstr "Kolla användare"
+
+#: /public/admin/admin.js
+msgid "permanent ban"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "banned"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "What was done? (required)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Close report"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No data."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts that used the same IP (IPs shown as short hashes):"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No other account used the same IP."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Joined"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Days together"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "(this account)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the accounts."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Repeats"
+msgstr ""
+
+#: /public/admin/admin.js /public/include/user.js
+msgid "days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "First time"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Claimed by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reported by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Chat filter"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Account"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reported"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "(message not found)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "The reported pixel has been painted over since."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Show on the canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Same IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Claim"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Release"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Take over"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Close…"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reopen"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Closed"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Earlier note"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Refresh"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No open reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No closed reports."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "90 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "30 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "1 year"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No expiry"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "API tokens"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Name, e.g. laptop"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Create token"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copy"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copied"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Copy the token now. It will not be shown again."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "In a terminal: pixelki login, then paste the token."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "revoked"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "expired"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Revoke"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the tokens."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No active tokens."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Name"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Owner"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Created"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Expires"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Last used"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "All staff"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "7 days"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "1 day"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Until lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP bans"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Ban this IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "IP code, e.g. 1a2b3c4d"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reason (required)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Ban IP"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts that used this IP:"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No player account has used this IP code."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "active"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Lift"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "until lifted"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the IP bans."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "No IP bans."
+msgstr ""
+
+#: /public/admin/admin.js /public/include/chat.js
+msgid "Reason"
+msgstr "Anledning"
+
+#: /public/admin/admin.js
+msgid "Banned by"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Until"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Accounts caught"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Shared"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Taken down"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Shared templates"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Reason (the author sees it)"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Take down"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Show on canvas"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Restore"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Open the image"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "shown at"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Could not load the templates."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Nothing here."
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Image"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Author"
+msgstr ""
+
+#: /public/admin/admin.js
+msgid "Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why."
+msgstr ""
 
 #. Moderator panel label
 #: /public/admin/admin.js
@@ -1966,10 +2084,6 @@ msgstr "Bannlys användare (24h)"
 #: /public/admin/admin.js
 msgid "Unban user"
 msgstr "Ta bort bannlysning på användare"
-
-#: /public/admin/admin.js
-msgid "Check user"
-msgstr "Kolla användare"
 
 #: /public/admin/admin.js
 msgid "profile"
@@ -2014,8 +2128,8 @@ msgid "Jump to coordinates without replacing template"
 msgstr "Hoppa till koordinaterna utan att byta template"
 
 #: /public/include/chat.js
-msgid "Please upload your template image to a third-party image host."
-msgstr "Snälla ladda up din template bild till ett tredje parti bildhemsida."
+msgid "This is a file. Use Copy link in the Templates panel and paste the link here."
+msgstr ""
 
 #: /public/include/chat.js
 msgid "You must have at least "
@@ -2192,10 +2306,6 @@ msgstr "Meddelande:"
 #: /public/include/chat.js
 msgid "Ban Length"
 msgstr "Bannlysnings Längd"
-
-#: /public/include/chat.js
-msgid "Reason"
-msgstr "Anledning"
 
 #: /public/include/chat.js
 msgid "Purge Messages"
@@ -2381,9 +2491,145 @@ msgstr "Utlagd av ${notification.who}"
 msgid "Expires ${expiry}"
 msgstr "Går ut ${expiry}"
 
+#: /public/include/place.js
+msgid "Deselect color (Esc)"
+msgstr ""
+
+#: /public/include/template.js
+msgid "This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer."
+msgstr ""
+
+#: /public/include/template.js
+msgid "Could not load the template image:"
+msgstr ""
+
+#: /public/include/template.js
+msgid "This template link is not complete. Ask for the link again."
+msgstr ""
+
+#: /public/include/template.js
+msgid "Could not open the template:"
+msgstr ""
+
 #: /public/include/template.js
 msgid "There was an error getting the image"
 msgstr "Det uppstod ett fel vid erhållandet av bilden"
+
+#: /public/include/templateShare.js
+msgid "Too many attempts, try again in a few minutes."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Link copied. Paste it in chat, on Discord or on stream."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copied!"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Template link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy this link:"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "There is no template on the canvas."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "This template link no longer works. Add the image again and copy a new link."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "This template is a file from your computer. Sign in to share it as a link."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your account cannot share templates."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Could not read the template image."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "The image file is too big to share (at most {n} KB). Use a smaller image, e.g. pixel art at 1 pixel per square."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Position saved. The link opens the template there now."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Link deleted."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Delete link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Delete the link to \"{title}\"? Anyone who has it will no longer be able to open it."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Show"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Put this template on your canvas"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy link"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Save position"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "The link will open the template where it is on your canvas now, in your template style"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Taken down by moderators"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Reason:"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "A file from your computer: copying the link uploads it, so others can open it."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Copy the link and send it to others: it opens this template in the same place."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your template"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Your links"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Links to files from your computer appear here, so you can copy them again, move or delete them."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Could not load your links."
+msgstr ""
 
 #: /public/include/timer.js
 msgid "ex"
@@ -2440,10 +2686,6 @@ msgid "Pink"
 msgstr ""
 
 #: /public/include/uiHelper.js
-msgid "A new ${type} report has been received."
-msgstr "En ny ${type} har blivit mottagen."
-
-#: /public/include/uiHelper.js
 msgid "Cannot fetch local files. Use the file selector in template settings."
 msgstr "Kan inte nå lokala filer. Använd fil väljaren i template inställningarna."
 
@@ -2458,6 +2700,22 @@ msgstr "Är du säker på att du vill följa länken?"
 #: /public/include/uiHelper.js
 msgid "Drag and dropped file must be a valid image."
 msgstr "Indragen fil måste vara en giltig bild."
+
+#: /public/include/uiHelper.js
+msgid "Template pasted. To share it, use Copy link in the Templates panel."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "Template link opened."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "This link has no template."
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "Template pasted."
+msgstr ""
 
 #: /public/include/user.js
 msgid "By logging in or registering, you agree to the <a href=\"{0}\" target=\"_blank\">terms of use</a> and <a href=\"{1}\" target=\"_blank\">privacy policy</a>."
@@ -2484,12 +2742,24 @@ msgid "You can contact us using one of the links in the info menu."
 msgstr "Du kan kontakta oss genom att använda en av länkarna i info menyn."
 
 #: /public/include/user.js
+msgid "Your pixels placed shortly before the ban were undone (last ${rollback})."
+msgstr ""
+
+#: /public/include/user.js
 msgid "If you think this was an error, please contact us using one of the links in the info tab."
 msgstr "Om du tror att detta var ett misstag, snälla kontakta oss genom någon av länkarna i info panelen."
 
 #: /public/include/user.js
 msgid "Ban reason:"
 msgstr "Bannlysnings Anledning:"
+
+#: /public/include/user.js
+msgid "Account blocked"
+msgstr ""
+
+#: /public/include/user.js
+msgid "Your ban was lifted. You can place pixels again."
+msgstr ""
 
 #: /public/include/user.js
 msgid "An unknown error occurred. Please contact staff on discord"
@@ -2524,6 +2794,30 @@ msgid "Change"
 msgstr "Ändra"
 
 #: /public/include/user.js
+msgid "less than a minute"
+msgstr ""
+
+#: /public/include/user.js
+msgid "day"
+msgstr ""
+
+#: /public/include/user.js
+msgid "hr"
+msgstr ""
+
+#: /public/include/user.js
+msgid "min"
+msgstr ""
+
+#: /public/include/user.js
+msgid "Your ban has ended. You can place pixels again."
+msgstr ""
+
+#: /public/include/user.js
+msgid "Time left:"
+msgstr ""
+
+#: /public/include/user.js
 msgid "You must change your username."
 msgstr "Du måste ändra ditt användarnamn."
 
@@ -2538,6 +2832,228 @@ msgstr ""
 #: /public/pxls.js
 msgid "Alert"
 msgstr "Alert"
+
+#~ msgid "My Factions"
+#~ msgstr "Mina Grupper"
+
+#~ msgid "Place pixels with people to create art"
+#~ msgstr "Placera pixlar med personer för att göra konst"
+
+#~ msgid "FAQ"
+#~ msgstr "FAQ"
+
+#~ msgid "Why is the cooldown as long as it is?"
+#~ msgstr "Varför är väntningstiden så lång som den är?"
+
+#~ msgid "The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online."
+#~ msgstr "Tiden som det tar för att placera en pixel är dynamisk, och ändras i förhållande med antalet av personer som är online. Väntetiden blir längre destå mer användare är online."
+
+#~ msgid "Why does it say 0/6 pixels?"
+#~ msgstr "Varför står det 0/6 pixlar?"
+
+#~ msgid "This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 \"stacked\" pixels to place at once."
+#~ msgstr "Detta betyder att du väntar på din nästa pixel. När du placerar en pixel, så finns det en väntetid tills du kan placera en till. Om man väntar lite längre så kan man få upp till 6 stycken \"staplade\" pixlar som du kan placera samtidigt."
+
+#~ msgid "Why does it take so long to \"stack\" pixels?"
+#~ msgstr "Varför tar det en så long tid att \"stapla\" pixlar?"
+
+#~ msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
+#~ msgstr "Det är designat så här. Det är bättre att placera en pixel så fort du får den. Pixel \"staplande\" är mer för dom som går AFK. Det tar runt 40 minuter för att få 6/6 pixlar, medans det bara tar runt 3 minuter för att placera lika många om man gör det så fort man får dom."
+
+#~ msgid "How do I appeal a ban?"
+#~ msgstr "Hur kan jag vädja en banlyselse?"
+
+#~ msgid "Contact us on <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the rules in the site's info panel."
+#~ msgstr "Kontakta oss på <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> eller skicka in en vädjandesbegära till vår <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> efter du har läst sidans regler i info panelen."
+
+#~ msgid "How do I make a template?"
+#~ msgstr "Hur gör jag ett template?"
+
+#~ msgid "A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> to create art to put into Clueless."
+#~ msgstr "Ett template är en bildlänk som är inlagd i template textrutan i inställningspanelen så att du kan placera den över kanvasen. Du kan använda en normal bild länk till din pixelkonst, men många personer anväder tredje parti verktyg som <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> för att få det i en finare länk. Om du behöver göra pixelkonst själv så kan du använda <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> för att göra konst som du sedan kan lägga in på Clueless."
+
+#~ msgid "How do I move a template?"
+#~ msgstr "Hur flyttar jag ett template?"
+
+#~ msgid "Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click \"Move Template Here\" in the pop-up."
+#~ msgstr "Håll ner <kbd>CTRL</kbd> (eller <kbd>OPTION</kbd> på macOS) och klicka och dra för att flytta runt på den. På telefon så kan du trycka var du vill flytta templaten och sedan klicka \"Flytta template\" i popupen."
+
+#~ msgid "Does the canvas reset? When?"
+#~ msgstr "Resetas kanvasnen? När?"
+
+#~ msgid "Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> when a reset date is set."
+#~ msgstr "Ja. Kanvasen resetas när den är nästan helt full. Ett reset datum är inte bestämt tills kanvasen är full, men den normala lifslängden för en kanvas är runt 1 månad. Updateringar är inlaggda på vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> när ett reset datum har blivit valt."
+
+#~ msgid "Where can I see the past canvases?"
+#~ msgstr "Vart kan jag se dom föredetta kanvaserna?"
+
+#~ msgid "The past canvases are featured on our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, or the <a href=\"https://archives.pxls.space\" target=\"_blank\">archives</a>, which records timelapses and a lot of useful information on each canvas."
+#~ msgstr "De föredetta kanvas är sparade på vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, och på tredje parti hemsidan <a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, vilket sparar bilder av under kanvasen som sedan blir gjorda till en timelapse, och väldigt mycket information om kanvaserna."
+
+#~ msgid "How do I see who placed a pixel?"
+#~ msgstr "Hur kan jag se vem som placerade en pixel?"
+
+#~ msgid "By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it."
+#~ msgstr "Genom att skift-clicka (eller genom att trycka och hålla på mobil) en pixel, så kan man se vem som placerade en pixel, hur många dom har placerat totalt, och när dom placerade den."
+
+#~ msgid "How do I report someone?"
+#~ msgstr "Hur raporterar jag någon?"
+
+#~ msgid "Shift-click (or tap and hold on mobile) on a pixel, and click the Report button."
+#~ msgstr "Skift-clicka på (eller tryck och håll på mobil) en pixel och tryck på Report knappen."
+
+#~ msgid "How do I change the color of my name in the chat?"
+#~ msgstr "Hur ändrar jag färgen på mitt namn i chatten?"
+
+#~ msgid "There is a \"Username Color\" option near the bottom of the settings panel."
+#~ msgstr "Det finns en \"Namn Färg\" inställning nära botten av inställnings panelen."
+
+#~ msgid "What is a \"virginmap\"?"
+#~ msgstr "Vad är en \"Oskuldsskarta\"?"
+
+#~ msgid "The virginmap shows which pixels have not yet been placed on (or “virgin” pixels)."
+#~ msgstr "Oskuldskartan visar vilka pixlar som inte har blivit placerad på än (eller \"oskuld\" pixlar)."
+
+#~ msgid "How do I report bugs?"
+#~ msgstr "Hur kan jag raportera buggar?"
+
+#~ msgid "Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs) or open a modmail by DMing pxls.mail#8384."
+#~ msgstr "Skicka in buggar på #dev-and-bugs forumet i <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord servern</a>. Om du har hittat en så kallad exploit, meddela snälla någon anställd privat (genom direkta meddelanden) eller öppna en modmail genom att skicka ett medellande till pxls.mail#8384."
+
+#~ msgid "How do I get more info or contact staff?"
+#~ msgstr "Hur kan jag få mer info eller kontakta någon anställd?"
+
+#~ msgid "Check the info panel (the icon on the top left) for more details and links, or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, where a staff member will gladly respond."
+#~ msgstr "Kolla i info panelen (iconen i övre vänstra hörnet) för mer detaljer och länkar, eller gå med i vår <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, då en av våra anställda kan gladeligen hjälpa till."
+
+#~ msgid "Welcome!"
+#~ msgstr "Välkommen!"
+
+#~ msgid "Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas based on Reddit's <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> event from 2017 that allows you to create anything you can imagine, one pixel at a time. Join hundreds of other players in the Pxls community and create amazing works of art together as a team, or solo."
+#~ msgstr "Välkommen till pxls.space! Pxls är ett fler-spelare online samarbets kanvas baserad på <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">/r/place</a>, som låter dig göra vad som helst som du kan komma på, en pixel åt gången. Gå med hundratals av andra spelare i Pxls gemensamheten och gör fantastiska konstverk tillsammans som ett team, eller solo."
+
+#~ msgid "The best place to reach staff and fellow community is in the discord!"
+#~ msgstr "Den bästa platsen att nå moderatorerna och vårt gemenskap i discord servern!"
+
+#~ msgid "Check out our social media pages, and please take the time to read the rules below. Have fun creating (or changing) art!"
+#~ msgstr "Kolla på våra sociala medier sidor, och snälla ta den tid som behövs för att läsa igenom reglerna vi har. Ha kul med görandet av (eller att ändra) konst!"
+
+#~ msgid "Canvas Rules"
+#~ msgstr "Kanvas Regler"
+
+#~ msgid "We pride ourselves on trying to keep an open canvas for all free from outside interference on our end, and especially censorship. However, for the good of the community and on accounts of our own beliefs, please acknowledge and obey the following guidelines:"
+#~ msgstr "Vi är stolta över att försöka hålla en öppen kanvas för alla, fri från yttre störning på vår sida, speciellt censoring. Men, för vårt gemenskaps bästa och på grund av vår egen tro, snälla acceptera oc följ dem följande reglerna:"
+
+#~ msgid "No hateful imagery or derogatory speech. This includes but is not limited to words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, Hammer and Sickle, and any symbols of terrorism."
+#~ msgstr "Inga hatfyllda bilder eller förkränkande språk. Detta inkluderar, men är inte begränsat till ord som <i>f****t</i>, <i>n****r</i>, etc; ävensom Hakkorset, Hammare och Skäran, eller andra symboler av terrorism."
+
+#~ msgid "No NSFW or NSFL content."
+#~ msgstr "Inget NSFW (Not Safe For Work) eller NSFL (Not Safe For Life) innehåll."
+
+#~ msgid "No nudity or otherwise sexually explicit content"
+#~ msgstr "Ingen nakenhet eller annars sexuellt explicit innehåll"
+
+#~ msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
+#~ msgstr "Inga kvinno-presenterande nippel/bara bröst, genitalier eller sexuella vätskor"
+
+#~ msgid "No sexual imagery/erotica"
+#~ msgstr "Inget sexuellt eller erotiska konstverk"
+
+#~ msgid "No excessive blood or otherwise obscene/shocking content"
+#~ msgstr "Ingen överdrivet mängd med blod eller annars obscen/shockerande innehåll"
+
+#~ msgid "No more than <b>one</b> account per user, no exceptions. Multiple account users will be banned from creating art on the canvas."
+#~ msgstr "Inga mer än <b>ett</b> konto per användare, inga undantag. Fler-konto användare kommer att bli förbjudna från att göra konst på kanvasen."
+
+#~ msgid "No auto-placement tools of any kind, you must place the pixels manually."
+#~ msgstr "Inga auto-placerande verktyg av något slag, du måste placera alla pixlar manuellt."
+
+#~ msgid "Do not abuse site functionality, such as reports or lookups. (e.g. automated reporting/lookups, etc.)"
+#~ msgstr "Missbruka inte hemsidans fuctioner, som reportrar eller användar-uppslagningar. (t.ex. automatiskt reportering/nvändar-uppslagningar, etc.)"
+
+#~ msgid "Any automated aggregation of data from user lookups is not allowed, and will result in a ban."
+#~ msgstr "Någon sorts automatiserad aggregering av data från användar-uppslagningar är inte tillåtet, och kommer resultera i en bannlysning från hemsidan."
+
+#~ msgid "Staff have final say in any rule disputes"
+#~ msgstr "Moderatorer har sista ordet i alla regel konflikter"
+
+#~ msgid "If you feel a moderator has acted inappropriately, please report it to an administrator."
+#~ msgstr "Om du känner att en moderator har agerat olämpligt, snälla raportera det till en administrator."
+
+#~ msgid "If you believe you have been falsely banned you may contact a moderator or administrator."
+#~ msgstr "Om du tror att du har blivit falskt bannlyst från sidan, så kan du kontakta en moderator eller administrator."
+
+#~ msgid "Chat Rules"
+#~ msgstr "Chatt Regler"
+
+#~ msgid "Keep chat civil. No harassment or homophobic/transphobic/disablist language."
+#~ msgstr "Håll chatten civil. Du får ej trakassera någon, eller använda homofobiskt/transfobiskt/funkofobiskt språk."
+
+#~ msgid "No hate speech. This includes emoji/symbols/ASCII art."
+#~ msgstr "Inget hatspråk. Detta inkluderar emojis/symboler/ASCII konst."
+
+#~ msgid "Normal swearing/etc is allowed"
+#~ msgstr "Normalt svärande är tillåtet"
+
+#~ msgid "No spamming"
+#~ msgstr "Inget spammande"
+
+#~ msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
+#~ msgstr "Detta inkluderar överdrivet ASCII konst/emojis/symboler/tomrum"
+
+#~ msgid "No \"copy pasta\"s"
+#~ msgstr "Inga \"copy pasta\"s"
+
+#~ msgid "No links to sites that actively break the canvas or chat rules (e.g. porn sites)"
+#~ msgstr "Inga länkar till sidor som aktivt bryter mot kanvas eller chatt regler (t.ex. porr sidor)"
+
+#~ msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
+#~ msgstr "Inget symbolik vilket bryter mot kanvas eller chatt regler (t.ex. NSFW ASCII konst)"
+
+#~ msgid "No personal information"
+#~ msgstr "Inge personlig information"
+
+#~ msgid "Links"
+#~ msgstr "Länkar"
+
+#~ msgid "Discord (main hub)"
+#~ msgstr "Discord (huvud hubben)"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Single-player mode"
+#~ msgstr "Enspelarsläge"
+
+#~ msgid "Statistics"
+#~ msgstr "Statestiker"
+
+#~ msgid "Profile (user info, factions, etc.)"
+#~ msgstr "Profil (användar info, gruber, etc.)"
+
+#~ msgid "Archives"
+#~ msgstr "Arkiv"
+
+#~ msgid "Donate"
+#~ msgstr "Donera"
+
+#~ msgid "Donations are not accepted at this time, but this panel will be updated when they're open again!"
+#~ msgstr "Donationer är inte accepterade vid denna tid, men denna panel kommer att bli updaterad så fort dom är öppna igen!"
+
+#~ msgid "My Data"
+#~ msgstr "Min Data"
+
+#~ msgid "View rankings and other stats <a href=\"/stats\">here</a>."
+#~ msgstr "Kolla rankningar och andra statistiker <a href=\"/stats\">här</a>."
+
+#~ msgid "You can see the public <a href=\"https://pxls.space/extra/logs/\" target=\"_blank\">Pxls Logs</a> to learn more."
+#~ msgstr "Allmänt tillgängliga loggfiler med mer information finns <a href=\"https://pxls.space/extra/logs/\" target=\"_blank\">här</a>."
+
+#~ msgid "Please upload your template image to a third-party image host."
+#~ msgstr "Snälla ladda up din template bild till ett tredje parti bildhemsida."
+
+#~ msgid "A new ${type} report has been received."
+#~ msgstr "En ny ${type} har blivit mottagen."
 
 #~ msgid "Staff have required you to change your username, this usually means your name breaks one of our rules."
 #~ msgstr "Moderatorerna kräver att du ändrar ditt användarnamn, detta brukar betyda att ditt namn bryter mot någon av våra regler."

@@ -1,20 +1,12 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pxls\n"
-"POT-Creation-Date: 2026-10-20T21:04:19.851Z\n"
+"POT-Creation-Date: 2026-12-03T15:58:49.884Z\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: POEditor.com\n"
-
-#: /views/error.handlebars /views/profile.handlebars /public/include/user.js
-msgid "My Profile"
-msgstr "Mój profil"
-
-#: /views/error.handlebars /views/profile.handlebars
-msgid "My Factions"
-msgstr "Moje frakcje"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -22,17 +14,17 @@ msgid "Not Found"
 msgstr "Nie znaleziono"
 
 #: /views/error.handlebars
-msgid ""
-"The content you requested could not be found at this URL. If you believe "
-"this is an error, please contact a developer."
-msgstr ""
-"Żądana treść nie została znaleziona pod tym adresem URL. Jeśli uważasz, że "
-"to błąd, skontaktuj się z deweloperem."
+msgid "The content you requested could not be found at this URL. If you believe this is an error, please contact a developer."
+msgstr "Żądana treść nie została znaleziona pod tym adresem URL. Jeśli uważasz, że to błąd, skontaktuj się z deweloperem."
 
 #. links to the homepage (the app itself)
 #: /views/error.handlebars
 msgid "Back to Pxls"
 msgstr "Wróć na płótno"
+
+#: /views/error.handlebars /public/include/user.js
+msgid "My Profile"
+msgstr "Mój profil"
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -40,11 +32,8 @@ msgid "Not Authenticated"
 msgstr "Nie uwierzytelniono"
 
 #: /views/error.handlebars
-msgid ""
-"You must be logged in to access this data. Please go back to pxls and go "
-"through the authentication process."
-msgstr ""
-"Te dane wymagają zalogowania. Wróć na płótno i zaloguj się."
+msgid "You must be logged in to access this data. Please go back to pxls and go through the authentication process."
+msgstr "Te dane wymagają zalogowania. Wróć na płótno i zaloguj się."
 
 #. HTTP status code name
 #: /views/error.handlebars
@@ -52,16 +41,8 @@ msgid "Not Allowed"
 msgstr "Brak uprawnień"
 
 #: /views/error.handlebars
-msgid ""
-"The action you attempted to perform is not allowed or resulted in an error. "
-"Please ensure you have access to the endpoint and try again later."
-msgstr ""
-"Tego działania nie można wykonać albo zakończyło się błędem. Upewnij się, "
-"że masz dostęp do tego zasobu i spróbuj ponownie później."
-
-#: /views/index.handlebars
-msgid "Place pixels with people to create art"
-msgstr "Umieszczaj piksele z ludźmi, by tworzyć sztukę"
+msgid "The action you attempted to perform is not allowed or resulted in an error. Please ensure you have access to the endpoint and try again later."
+msgstr "Tego działania nie można wykonać albo zakończyło się błędem. Upewnij się, że masz dostęp do tego zasobu i spróbuj ponownie później."
 
 #: /views/index.handlebars
 msgid "Lost connection to server, reconnecting..."
@@ -73,8 +54,7 @@ msgstr "Ładowanie Mapy Aktywności (naciśnij <kbd>H</kbd>, aby anulować)"
 
 #: /views/index.handlebars
 msgid "Loading Virginmap (press <kbd>X</kbd> to cancel)"
-msgstr ""
-"Ładowanie Mapy nietkniętych pikseli (naciśnij <kbd>X</kbd>, aby anulować)"
+msgstr "Ładowanie Mapy nietkniętych pikseli (naciśnij <kbd>X</kbd>, aby anulować)"
 
 #: /views/index.handlebars
 msgid "Logout"
@@ -116,7 +96,7 @@ msgstr "Nie zalogowano."
 msgid "Sign in"
 msgstr "Zaloguj się"
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Loading..."
 msgstr "Ładowanie..."
 
@@ -136,7 +116,7 @@ msgstr "Informacja"
 msgid "Close Panel"
 msgstr "Zamknij panel"
 
-#: /views/index.handlebars /public/include/chat.js
+#: /views/index.handlebars /public/admin/admin.js /public/include/chat.js
 msgid "Chat"
 msgstr "Czat"
 
@@ -206,8 +186,7 @@ msgstr "przewijanie;powiększanie"
 
 #: /views/index.handlebars
 msgid "<kbd>+</kbd>/<kbd>-</kbd> or <kbd>Q</kbd>/<kbd>E</kbd> to zoom"
-msgstr ""
-"<kbd>+</kbd>/<kbd>-</kbd> lub <kbd>Q</kbd>/<kbd>E</kbd> do powiększania"
+msgstr "<kbd>+</kbd>/<kbd>-</kbd> lub <kbd>Q</kbd>/<kbd>E</kbd> do powiększania"
 
 #: /views/index.handlebars
 msgid "lookups"
@@ -219,20 +198,15 @@ msgstr "<kbd>Shift</kbd> + Kliknij/Przytrzymaj dotyk aby sprawdzić piksel"
 
 #: /views/index.handlebars
 msgid "overlays;alignment;grid hidden;grid shown;hide grid;show grid"
-msgstr ""
-"nakładki;wyrównanie;siatka ukryta;siatka widoczna;ukryj siatkę;pokaż siatkę"
+msgstr "nakładki;wyrównanie;siatka ukryta;siatka widoczna;ukryj siatkę;pokaż siatkę"
 
 #: /views/index.handlebars
 msgid "<kbd>G</kbd> to toggle grid"
 msgstr "<kbd>G</kbd> aby przełączyć siatkę"
 
 #: /views/index.handlebars
-msgid ""
-"close;information shown;information hidden;info shown;info hidden;hide "
-"information;show information"
-msgstr ""
-"zamknij;informacje widoczne;informacje ukryte;info widoczne;info "
-"ukryte;ukryj informacje;pokaż informacje"
+msgid "close;information shown;information hidden;info shown;info hidden;hide information;show information"
+msgstr "zamknij;informacje widoczne;informacje ukryte;info widoczne;info ukryte;ukryj informacje;pokaż informacje"
 
 #: /views/index.handlebars
 msgid "<kbd>I</kbd> to open info"
@@ -240,9 +214,7 @@ msgstr "<kbd>I</kbd> aby otworzyć informacje"
 
 #: /views/index.handlebars
 msgid "close;settings hidden;settings shown;hide settings;show settings"
-msgstr ""
-"zamknij;ustawienia ukryte;ustawienia widoczne;ukryj ustawienia;pokaż "
-"ustawienia"
+msgstr "zamknij;ustawienia ukryte;ustawienia widoczne;ukryj ustawienia;pokaż ustawienia"
 
 #: /views/index.handlebars
 msgid "<kbd>T</kbd> to open settings"
@@ -273,25 +245,16 @@ msgid "<kbd>P</kbd> to take a snapshot"
 msgstr "<kbd>P</kbd> aby zachować"
 
 #: /views/index.handlebars
-msgid ""
-"overlays;user activity;pixels placed pixels;heatmap hidden;heatmap "
-"shown;hide heatmap;show heatmap"
-msgstr ""
-"nakładki;aktywność użytkownika;pixele położone pixele;mapa aktywności "
-"ukryta;mapa aktywności widoczna;pokaż mape aktywności;schowaj mape aktywności"
+msgid "overlays;user activity;pixels placed pixels;heatmap hidden;heatmap shown;hide heatmap;show heatmap"
+msgstr "nakładki;aktywność użytkownika;pixele położone pixele;mapa aktywności ukryta;mapa aktywności widoczna;pokaż mape aktywności;schowaj mape aktywności"
 
 #: /views/index.handlebars
 msgid "<kbd>H</kbd> to toggle heatmap"
 msgstr "<kbd>H</kbd> aby uruchomić mapę aktywności"
 
 #: /views/index.handlebars
-msgid ""
-"overlays;user activity;pixels unplaced pixels;virginmap hidden;virginmap "
-"shown;hide virginmap;show virginmap"
-msgstr ""
-"nakładki;aktywność użytkownika;kolboracje pixele nie położone pixele;mapa "
-"niewykorzystywana ukryta;mapa nietkniętych pikseli widoczna;pokaż mapę "
-"nietkniętych pikseli;schowaj mape niewykorzystywaną"
+msgid "overlays;user activity;pixels unplaced pixels;virginmap hidden;virginmap shown;hide virginmap;show virginmap"
+msgstr "nakładki;aktywność użytkownika;kolboracje pixele nie położone pixele;mapa niewykorzystywana ukryta;mapa nietkniętych pikseli widoczna;pokaż mapę nietkniętych pikseli;schowaj mape niewykorzystywaną"
 
 #: /views/index.handlebars
 msgid "<kbd>X</kbd> to toggle virginmap"
@@ -307,8 +270,7 @@ msgstr "<kbd>O</kbd> aby wyczyścić mapę aktywności"
 
 #: /views/index.handlebars
 msgid "overlays;user activity;pixels unplaced pixels;wipe;clean;"
-msgstr ""
-"nakładki;aktywność użytkowników;pixele nie położone pixele;wyczyść;usuń;"
+msgstr "nakładki;aktywność użytkowników;pixele nie położone pixele;wyczyść;usuń;"
 
 #: /views/index.handlebars
 msgid "<kbd>U</kbd> to clear virginmap"
@@ -350,7 +312,7 @@ msgstr "<kbd>R</kbd> aby wyśrodkować na aktualnym szablonie"
 msgid "templates;guides"
 msgstr "szablony;przewodniki"
 
-#: /views/index.handlebars
+#: /views/index.handlebars /public/admin/admin.js
 msgid "Template"
 msgstr "Szablon"
 
@@ -375,13 +337,8 @@ msgid "<kbd>V</kbd> to toggle visibility"
 msgstr "<kbd>V</kbd> aby przełączyć widoczność"
 
 #: /views/index.handlebars
-msgid ""
-"Note: These values are based on QWERTY keyboards. For other layouts, use the "
-"keys corresponding to the same position on a QWERTY keyboard."
-msgstr ""
-"Notka: Wartości te są oparte na klawiaturach QWERTY. W przypadku innych "
-"układów należy użyć klawiszy odpowiadających tej samej pozycji na "
-"klawiaturze QWERTY."
+msgid "Note: These values are based on QWERTY keyboards. For other layouts, use the keys corresponding to the same position on a QWERTY keyboard."
+msgstr "Notka: Wartości te są oparte na klawiaturach QWERTY. W przypadku innych układów należy użyć klawiszy odpowiadających tej samej pozycji na klawiaturze QWERTY."
 
 #: /views/index.handlebars
 msgid "templates;overlays;guides"
@@ -392,24 +349,20 @@ msgid "templates;overlays;image;pixel art"
 msgstr "szablony;nakładki;obraz;pixel art"
 
 #: /views/index.handlebars
-msgid ""
-"template enabled;template disabled;show template;hide template;template "
-"shown;template hidden"
-msgstr ""
-"szablon włącz;szablon wyłącz;pokaż szablon;ukryj szablon;widoczny "
-"szablon;ukryty szablon"
+msgid "template enabled;template disabled;show template;hide template;template shown;template hidden"
+msgstr "szablon włącz;szablon wyłącz;pokaż szablon;ukryj szablon;widoczny szablon;ukryty szablon"
 
 #: /views/index.handlebars
 msgid "Use template"
 msgstr "Użyj szablonu"
 
 #: /views/index.handlebars
-msgid ""
-"Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template "
-"around"
-msgstr ""
-"Przytrzymaj <kbd>Ctrl</kbd> (albo<kbd>Option</kbd> na mac'u) by przesuwać "
-"szablon po płótnie"
+msgid "Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template around"
+msgstr "Przytrzymaj <kbd>Ctrl</kbd> (albo<kbd>Option</kbd> na mac'u) by przesuwać szablon po płótnie"
+
+#: /views/index.handlebars
+msgid "To share your template, use Copy link in the Templates panel (<i class=\"fas fa-images\"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template."
+msgstr "Żeby udostępnić szablon, kliknij Kopiuj link w panelu Szablony (<i class=\"fas fa-images\"></i> w lewym górnym rogu). <kbd>Ctrl</kbd>+<kbd>V</kbd> na płótnie wkleja obrazek albo link jako szablon."
 
 #: /views/index.handlebars
 msgid "template title;template name;tab name;tab title;title="
@@ -421,20 +374,15 @@ msgstr "Tytuł:"
 
 #: /views/index.handlebars
 msgid "template location source;template source URL;template URL;template="
-msgstr ""
-"miejsce lokalizacji szablonu;URL lokalizacji szablonu;URL szablonu;szablon="
+msgstr "miejsce lokalizacji szablonu;URL lokalizacji szablonu;URL szablonu;szablon="
 
 #: /views/index.handlebars
 msgid "URL:"
 msgstr "URL:"
 
 #: /views/index.handlebars
-msgid ""
-"template position;template x;template y;template location; template "
-"vertical; template horizontal;ox=;oy="
-msgstr ""
-"pozycja szablonu;x szablonu;y szablonu,lokalizacja szablonu;pion "
-"szablonu;poziom szablonu;ox=;oy="
+msgid "template position;template x;template y;template location; template vertical; template horizontal;ox=;oy="
+msgstr "pozycja szablonu;x szablonu;y szablonu,lokalizacja szablonu;pion szablonu;poziom szablonu;ox=;oy="
 
 #: /views/index.handlebars
 msgid "Horizontal position:"
@@ -497,11 +445,8 @@ msgid "Custom…"
 msgstr "Personalizowany..."
 
 #: /views/index.handlebars
-msgid ""
-"template style source;template style URL;custom style URL;custom template"
-msgstr ""
-"Styl źródłowy szablonu;URL stylu szablonu;URL niestandarowego "
-"stylu;niestandarowy szablon"
+msgid "template style source;template style URL;custom style URL;custom template"
+msgstr "Styl źródłowy szablonu;URL stylu szablonu;URL niestandarowego stylu;niestandarowy szablon"
 
 #: /views/index.handlebars
 msgid "Custom style URL:"
@@ -568,6 +513,10 @@ msgid "German"
 msgstr "Niemiecki"
 
 #: /views/index.handlebars
+msgid "Polish"
+msgstr "Polski"
+
+#: /views/index.handlebars
 msgid "Russian"
 msgstr "Rosyjski"
 
@@ -596,12 +545,8 @@ msgid "Default"
 msgstr "Domyślny"
 
 #: /views/index.handlebars
-msgid ""
-"hide reticule;hide reticle;reticule shown reticle shown;reticule "
-"hidden;reticle hidden"
-msgstr ""
-"schowaj kratki;showaj kratki;pokaż kratki pokaż kratki;kratki "
-"schowane;kratki showane"
+msgid "hide reticule;hide reticle;reticule shown reticle shown;reticule hidden;reticle hidden"
+msgstr "schowaj kratki;showaj kratki;pokaż kratki pokaż kratki;kratki schowane;kratki showane"
 
 #: /views/index.handlebars
 msgid "Show reticule"
@@ -625,9 +570,7 @@ msgstr "Dopuść jasność kolorów"
 
 #: /views/index.handlebars
 msgid "Warning: Known to cause fuzziness in Chrome on some Mac/Linux installs"
-msgstr ""
-"Ostrzeżenie: Wiadomo, że powoduje problemy w przeglądarce Chrome na "
-"niektórych komputerach Mac/Linux"
+msgstr "Ostrzeżenie: Wiadomo, że powoduje problemy w przeglądarce Chrome na niektórych komputerach Mac/Linux"
 
 #: /views/index.handlebars
 msgid "Color brightness:"
@@ -650,9 +593,7 @@ msgid "Enable scrolling on the palette to switch colors"
 msgstr "Dopuść scroll'owanie palety kolorów w celu przełączania kolorów"
 
 #: /views/index.handlebars
-msgid ""
-"reverse scrolling;mousewheel;palette scrolling;enable scrolling on the "
-"palette to switch colors"
+msgid "reverse scrolling;mousewheel;palette scrolling;enable scrolling on the palette to switch colors"
 msgstr "scroll'owanie do siebie;przycisk scrolowania;"
 
 #: /views/index.handlebars
@@ -893,9 +834,7 @@ msgstr "Pomiń linki zewnętrzne"
 
 #: /views/index.handlebars
 msgid "Note: Has no effect if external link popups are disabled by the server."
-msgstr ""
-"Notka: Nie ma wpływu, jeśli wyskakujące okienka linków zewnętrznych są "
-"wyłączone przez serwer."
+msgstr "Notka: Nie ma wpływu, jeśli wyskakujące okienka linków zewnętrznych są wyłączone przez serwer."
 
 #: /views/index.handlebars
 msgid "chat icon;chat notifications;chat ping"
@@ -927,8 +866,7 @@ msgstr "Tryb wyróżnienia ikony czatu:"
 
 #: /views/index.handlebars
 msgid "ignored;ignores;unignore;blocked;blocking;unblock"
-msgstr ""
-"zignorowano;ignoruje;przestań ignorować;zablokowano;blokowanie;odblokowano"
+msgstr "zignorowano;ignoruje;przestań ignorować;zablokowano;blokowanie;odblokowano"
 
 #: /views/index.handlebars
 msgid "Ignores"
@@ -980,8 +918,7 @@ msgstr "(skrót klawiszowy: <kbd>O</kbd>)"
 
 #: /views/index.handlebars
 msgid "overlays;user activity;pixels placed pixels;transparency"
-msgstr ""
-"nakładki;aktywność użytkownika;piksele umieszczone piksele;przezroczystość"
+msgstr "nakładki;aktywność użytkownika;piksele umieszczone piksele;przezroczystość"
 
 #: /views/index.handlebars
 msgid "Heatmap background opacity:"
@@ -1005,8 +942,7 @@ msgstr "(przełączanie za pomocą <kbd>X</kbd>)"
 
 #: /views/index.handlebars
 msgid "overlays;user activity;pixels unplaced pixels;transparency"
-msgstr ""
-"nakładki;aktywność użytkownika;piksele nieumieszczone piksele;przezroczystość"
+msgstr "nakładki;aktywność użytkownika;piksele nieumieszczone piksele;przezroczystość"
 
 #: /views/index.handlebars
 msgid "Virginmap background opacity:"
@@ -1014,8 +950,7 @@ msgstr "Krycie tła mapy nieużywanej:"
 
 #: /views/index.handlebars
 msgid "overlays;activity;pixels unplaced pixels;wipe;clean"
-msgstr ""
-"nakładki;aktywność;piksele nieumieszczone piksele;wycieranie;czyszczenie"
+msgstr "nakładki;aktywność;piksele nieumieszczone piksele;wycieranie;czyszczenie"
 
 #: /views/index.handlebars
 msgid "Clear virginmap"
@@ -1070,11 +1005,8 @@ msgid "Zoom sensitivity:"
 msgstr "Czułość zoomu:"
 
 #: /views/index.handlebars
-msgid ""
-"zooming limit;scrolling limit;mousewheel;zooming minimum;zooming maximum"
-msgstr ""
-"limit przybliżenia;limit scrollowania;scroll;minimalne "
-"przybliżenie;maksymalne przybliżenie"
+msgid "zooming limit;scrolling limit;mousewheel;zooming minimum;zooming maximum"
+msgstr "limit przybliżenia;limit scrollowania;scroll;minimalne przybliżenie;maksymalne przybliżenie"
 
 #: /views/index.handlebars
 msgid "Minimum scale:"
@@ -1086,9 +1018,7 @@ msgstr "Maksymalna skala:"
 
 #: /views/index.handlebars
 msgid "rounding;zooming;scrolling;mousewheel;integer;decimal"
-msgstr ""
-"zaokrąglanie;powiększanie;przewijanie;kółko myszy;liczba całkowita;liczba "
-"dziesiętna"
+msgstr "zaokrąglanie;powiększanie;przewijanie;kółko myszy;liczba całkowita;liczba dziesiętna"
 
 #: /views/index.handlebars
 msgid "Round zoom values to nearest whole number"
@@ -1100,9 +1030,7 @@ msgstr "elementy sterujące;różne"
 
 #: /views/index.handlebars
 msgid "Lock the canvas (disallow canvas drag/zoom with mouse/fingers)"
-msgstr ""
-"Zablokuj płótno (zabroń przeciągania/powiększania płótna za pomocą myszy/"
-"palców)"
+msgstr "Zablokuj płótno (zabroń przeciągania/powiększania płótna za pomocą myszy/palców)"
 
 #: /views/index.handlebars
 msgid "MMB picker;mouse picker;selection;palette picker"
@@ -1205,11 +1133,8 @@ msgid "Pixel Ready Notification"
 msgstr "Powiadomienie o gotowości piksela"
 
 #: /views/index.handlebars
-msgid ""
-"alert source;notify url;notify source;notification url;notification source"
-msgstr ""
-"źródło alertu;url powiadomienia;źródło powiadomienia;url powiadomień;źródło "
-"powiadomień"
+msgid "alert source;notify url;notify source;notification url;notification source"
+msgstr "źródło alertu;url powiadomienia;źródło powiadomienia;url powiadomień;źródło powiadomień"
 
 #: /views/index.handlebars
 msgid "Alert URL:"
@@ -1232,11 +1157,8 @@ msgid "Volume:"
 msgstr "Głośność:"
 
 #: /views/index.handlebars
-msgid ""
-"alert forewarning;alert delay; notification delay; notification forewarning"
-msgstr ""
-"ostrzeżenie o alercie; opóźnienie alertu; opóźnienie powiadomienia; "
-"ostrzeżenie o powiadomieniu"
+msgid "alert forewarning;alert delay; notification delay; notification forewarning"
+msgstr "ostrzeżenie o alercie; opóźnienie alertu; opóźnienie powiadomienia; ostrzeżenie o powiadomieniu"
 
 #: /views/index.handlebars
 msgid "Delay (seconds):"
@@ -1290,448 +1212,15 @@ msgstr "Pomoc"
 msgid "Notifications"
 msgstr "Powiadomienia"
 
-#: /views/partials/faq.handlebars
-msgid "FAQ"
-msgstr "FAQ"
-
-#: /views/partials/faq.handlebars
-msgid "Why is the cooldown as long as it is?"
-msgstr "Dlaczego odnowienie jest takie długie?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"The time it takes to get a pixel is dynamic, and changes based on how many "
-"people are online. The cooldown time is longer when more users are online."
-msgstr ""
-"Czas potrzebny na odzyskanie piksela jest dynamiczny i zmienia się w "
-"zależności od liczby osób online. Czas odnowienia jest dłuższy, gdy więcej "
-"użytkowników jest online."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it say 0/6 pixels?"
-msgstr "Dlaczego jest napisane 0/6 pikseli?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"This means that you are waiting for your next pixel. When you place a pixel, "
-"there is a cooldown for when you can place the next one. Over time, you can "
-"gain up to 6 \"stacked\" pixels to place at once."
-msgstr ""
-"Oznacza to, że czekasz na następny piksel. Po umieszczeniu piksela następuje "
-"czas odnowienia, po którym można umieścić następny. Z czasem można uzyskać "
-"do 6 \"skumulowanych\" pikseli do umieszczenia jednocześnie."
-
-#: /views/partials/faq.handlebars
-msgid "Why does it take so long to \"stack\" pixels?"
-msgstr "Dlaczego \"kumulowanie\" pikseli trwa tak długo?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"This is by design. It is better to place a pixel as soon as you get one. "
-"Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It "
-"takes around 20-30 minutes to get a full 6/6 pixels, but it only takes "
-"around 3 minutes to place 6 pixels if you place them as soon as possible."
-msgstr ""
-"Tak ma być. Najlepiej stawiać piksel od razu, gdy się pojawi. "
-"\"Kumulowanie\" pikseli ma tylko trochę pomóc po krótkiej przerwie. Zebranie "
-"pełnych 6/6 pikseli trwa około 20-30 minut, a postawienie 6 pikseli na "
-"bieżąco, każdego zaraz po odnowieniu, zajmuje tylko około 3 minut."
-
-#: /views/partials/faq.handlebars
-msgid "How do I appeal a ban?"
-msgstr "Jak odwołać się od bana?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Contact us on <a href=\"https://pxls.space/discord\" "
-"target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://"
-"pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the "
-"rules in the site's info panel."
-msgstr ""
-"Skontaktuj się z nami na <a href=\"https://discord.gg/HYdYnGqfgd\" "
-"target=\"_blank\">Discord</a> lub wyślij odwołanie na naszym <a "
-"href=\"https://twitter.com/plvtuberpl\" target=\"_blank\">X'sie</a> po "
-"przeczytaniu zasad w panelu informacyjnym witryny."
-
-#: /views/partials/faq.handlebars
-msgid "How do I make a template?"
-msgstr "Jak utworzyć szablon?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"A template is an image link that is posted in the template textbox in the "
-"settings panel so you can place over it on the canvas. You may use a regular "
-"image link to your pixel art, but many people use 3rd party tools like <a "
-"href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn "
-"pixel art into a fancier link. If you need to make pixel art yourself, you "
-"can use <a href=\"https://www.piskelapp.com/p/create\" "
-"target=\"_blank\">Piskel</a> to create art to put into Clueless."
-msgstr ""
-
-#: /views/partials/faq.handlebars
-msgid "How do I move a template?"
-msgstr "Jak przesunąć szablon?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to "
-"move it around. On mobile, you can tap and hold where you want to move the "
-"template and click \"Move Template Here\" in the pop-up."
-msgstr ""
-"Przytrzymaj klawisz <kbd>CTRL</kbd> (lub <kbd>OPTION</kbd> na macOS), a "
-"następnie kliknij i przeciągnij, aby ją przesunąć. Na urządzeniach mobilnych "
-"możesz dotknąć i przytrzymać miejsce, w którym chcesz przenieść szablon, a "
-"następnie kliknąć \"Przenieś szablon tutaj\" w wyskakującym okienku."
-
-#: /views/partials/faq.handlebars
-msgid "Does the canvas reset? When?"
-msgstr "Czy płótno jest resetowane? Kiedy?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Yes. The canvas resets when it is completely full. A reset date is not "
-"usually decided until the canvas is full, but the average canvas life-span "
-"is around 1 month. Updates are posted in our <a href=\"https://pxls.space/"
-"discord\" target=\"_blank\">Discord server</a> when a reset date is set."
-msgstr ""
-"Tak, płótno jest resetowane po całkowitym zapełnieniu. Data resetowania nie "
-"jest zwykle ustalana, dopóki płótno nie zostanie zapełnione, ale średnia "
-"żywotność płótna wynosi około 2 tygodnie."
-
-#: /views/partials/faq.handlebars
-msgid "Where can I see the past canvases?"
-msgstr "Gdzie mogę zobaczyć poprzednie płótna?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"The past canvases are featured on our <a href=\"https://pxls.space/discord\" "
-"target=\"_blank\">Discord server</a>, or the <a href=\"https://"
-"archives.pxls.space\" target=\"_blank\">archives</a>, which records "
-"timelapses and a lot of useful information on each canvas."
-msgstr ""
-
-#: /views/partials/faq.handlebars
-msgid "How do I see who placed a pixel?"
-msgstr "Jak sprawdzić, kto umieścił piksel?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"By shift-clicking (or tap and hold on mobile) a pixel, you can see who "
-"placed a pixel, how many pixels they have placed, and when they placed it."
-msgstr ""
-"Klikając z wciśniętym klawiszem Shift (lub dotykając i przytrzymując na "
-"urządzeniu mobilnym) piksel, można zobaczyć, kto umieścił piksel, ile "
-"pikseli umieścił i kiedy go umieścił."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report someone?"
-msgstr "Jak zgłosić kogoś?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Shift-click (or tap and hold on mobile) on a pixel, and click the Report "
-"button."
-msgstr ""
-"Kliknij piksel z wciśniętym klawiszem Shift (lub dotknij i przytrzymaj na "
-"urządzeniu mobilnym) i kliknij przycisk Zgłoś."
-
-#: /views/partials/faq.handlebars
-msgid "How do I change the color of my name in the chat?"
-msgstr "Jak zmienić kolor mojej nazwy na czacie?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"There is a \"Username Color\" option near the bottom of the settings panel."
-msgstr ""
-"W dolnej części panelu ustawień znajduje się opcja \"Kolor nazwy "
-"użytkownika\"."
-
-#: /views/partials/faq.handlebars
-msgid "What is a \"virginmap\"?"
-msgstr "Co to jest mapa nietkniętych pikseli?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"The virginmap shows which pixels have not yet been placed on (or “virgin” "
-"pixels)."
-msgstr ""
-"Mapa nietkniętych pokazuje piksele, które nie zostały jeszcze umieszczone "
-"(lub piksele których nikt jeszcze nie dotykał)."
-
-#: /views/partials/faq.handlebars
-msgid "How do I report bugs?"
-msgstr "Jak zgłosić błędy?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Submit bugs to the #dev-and-bugs forum in the <a href=\"https://pxls.space/"
-"discord\" target=\"_blank\">Discord server</a>. If you have found an "
-"exploit, please message one of the staff members privately (through DMs) or "
-"open a modmail by DMing pxls.mail#8384."
-msgstr ""
-
-#: /views/partials/faq.handlebars
-msgid "How do I get more info or contact staff?"
-msgstr "Jak uzyskać więcej informacji lub skontaktować się z personelem?"
-
-#: /views/partials/faq.handlebars
-msgid ""
-"Check the info panel (the icon on the top left) for more details and links, "
-"or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord "
-"server</a>, where a staff member will gladly respond."
-msgstr ""
-"Sprawdź panel informacyjny (ikona w lewym górnym rogu), aby uzyskać więcej "
-"szczegółów i linków, lub dołącz do naszego <a href=\"https://discord.gg/"
-"HYdYnGqfgd\" target=\"_blank\">serwera Discord</a>, gdzie członek personelu "
-"chętnie odpowie."
-
-#: /views/partials/info.handlebars
-msgid "Welcome!"
-msgstr "Witamy!"
-
-#: /views/partials/info.handlebars
-msgid ""
-"Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas "
-"based on Reddit's <a href=\"https://www.reddit.com/r/place\" "
-"target=\"_blank\">r/place</a> event from 2017 that allows you to create "
-"anything you can imagine, one pixel at a time. Join hundreds of other "
-"players in the Pxls community and create amazing works of art together as a "
-"team, or solo."
-msgstr ""
-"Witamy na pxls.space! Pxls to wieloosobowe płotna oparta na wydarzeniu "
-"Reddit'a <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/"
-"place</a> z 2017 roku, która pozwala tworzyć wszystko, co możesz sobie "
-"wyobrazić, jeden piksel na raz. Dołącz do setek innych graczy w społeczności "
-"Pxls i twórz niesamowite dzieła sztuki razem jako zespół lub solo."
-
-#: /views/partials/info.handlebars
-msgid "The best place to reach staff and fellow community is in the discord!"
-msgstr ""
-"Najlepszym miejscem do kontaktu z personelem i innymi członkami społeczności "
-"jest discord!"
-
-#: /views/partials/info.handlebars
-msgid ""
-"Check out our social media pages, and please take the time to read the rules "
-"below. Have fun creating (or changing) art!"
-msgstr ""
-"Sprawdź nasze strony w mediach społecznościowych i zapoznaj się z poniższymi "
-"zasadami. Miłego tworzenia (lub zmieniania) dzieł sztuki!"
-
-#: /views/partials/info.handlebars
-msgid "Canvas Rules"
-msgstr "Zasady płótna"
-
-#: /views/partials/info.handlebars
-msgid ""
-"We pride ourselves on trying to keep an open canvas for all free from "
-"outside interference on our end, and especially censorship. However, for the "
-"good of the community and on accounts of our own beliefs, please acknowledge "
-"and obey the following guidelines:"
-msgstr ""
-"Jesteśmy dumni z tego, że staramy się zachować otwartą przestrzeń dla "
-"wszystkich, wolną od ingerencji z zewnątrz, a zwłaszcza cenzury. Jednakże, "
-"dla dobra społeczności i ze względu na nasze własne przekonania, prosimy o "
-"przyjęcie do wiadomości i przestrzeganie poniższych wytycznych:"
-
-#: /views/partials/info.handlebars
-msgid ""
-"No hateful imagery or derogatory speech. This includes but is not limited to "
-"words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, "
-"Hammer and Sickle, and any symbols of terrorism."
-msgstr ""
-"Zakaz nienawistnych obrazów lub obraźliwych wypowiedzi. Obejmuje to między "
-"innymi słowa takie jak <i>c**l</i>, <i>n****r</i> itp., a także swastykę, "
-"młot i sierp oraz wszelkie symbole terroryzmu."
-
-#: /views/partials/info.handlebars
-msgid "No NSFW or NSFL content."
-msgstr "Zakaz treści NSFW lub NSFL."
-
-#: /views/partials/info.handlebars
-msgid "No nudity or otherwise sexually explicit content"
-msgstr "Zakaz nagości lub treści o charakterze jednoznacznie seksualnym"
-
-#: /views/partials/info.handlebars
-msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
-msgstr ""
-"Zakaz kobiecych sutków/obnażonych piersi, genitaliów, płynów seksualnych"
-
-#: /views/partials/info.handlebars
-msgid "No sexual imagery/erotica"
-msgstr "Zakaz obrazowania seksualnego/erotyki"
-
-#: /views/partials/info.handlebars
-msgid "No excessive blood or otherwise obscene/shocking content"
-msgstr ""
-"Zakaz nadmiernej ilości krwi lub innych nieprzyzwoitych/szokujących treści."
-
-#: /views/partials/info.handlebars
-msgid ""
-"No more than <b>one</b> account per user, no exceptions. Multiple account "
-"users will be banned from creating art on the canvas."
-msgstr ""
-"Zakaz multikont. Tylko <b>jedno</b> konto na użytkownika, bez wyjątków."
-
-#: /views/partials/info.handlebars
-msgid ""
-"No auto-placement tools of any kind, you must place the pixels manually."
-msgstr ""
-"Zakaz używania jakichkolwiek narzędzi do automatycznego umieszczania "
-"pikseli, piksele należy umieszczać ręcznie."
-
-#: /views/partials/info.handlebars
-msgid ""
-"Do not abuse site functionality, such as reports or lookups. (e.g. automated "
-"reporting/lookups, etc.)"
-msgstr ""
-"Nie nadużywaj funkcji witryny, takich jak zgłoszenia lub wyszukiwania. (np. "
-"automatyczne zgłoszenia/wyszukiwanie itp.)."
-
-#: /views/partials/info.handlebars
-msgid ""
-"Any automated aggregation of data from user lookups is not allowed, and will "
-"result in a ban."
-msgstr ""
-"Jakiekolwiek automatyczne zbieranie danych pochodzących z wyszukiwań "
-"użytkowników jest niedozwolone i będzie skutkować zablokowaniem konta."
-
-#: /views/partials/info.handlebars
-msgid "Staff have final say in any rule disputes"
-msgstr ""
-"Ostatnie słowo w przypadku sporów dotyczących zasad należy do moderacji."
-
-#: /views/partials/info.handlebars
-msgid ""
-"If you feel a moderator has acted inappropriately, please report it to an "
-"administrator."
-msgstr ""
-"Jeśli uważasz, że moderator postąpił niewłaściwie, zgłoś to administratorowi."
-
-#: /views/partials/info.handlebars
-msgid ""
-"If you believe you have been falsely banned you may contact a moderator or "
-"administrator."
-msgstr ""
-"Jeśli blokada wydaje się niesłuszna, skontaktuj się z moderatorem lub "
-"administratorem."
-
-#: /views/partials/info.handlebars
-msgid "Chat Rules"
-msgstr "Zasady czatu"
-
-#: /views/partials/info.handlebars
-msgid ""
-"Keep chat civil. No harassment or homophobic/transphobic/disablist language."
-msgstr "Zachowaj porządek na czacie. Zakaz nękania."
-
-#: /views/partials/info.handlebars
-msgid "No hate speech. This includes emoji/symbols/ASCII art."
-msgstr "Zakaz mowy nienawiści, obejmuje to emoji/symbole/arty ASCII."
-
-#: /views/partials/info.handlebars
-msgid "Normal swearing/etc is allowed"
-msgstr "Zwykłe przekleństwa/etc są dozwolone"
-
-#: /views/partials/info.handlebars
-msgid "No spamming"
-msgstr "Zakaz spamowania"
-
-#: /views/partials/info.handlebars
-msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
-msgstr "Obejmuje to nadmierną ilość grafiki ASCII/emojis/symboli/spacji."
-
-#: /views/partials/info.handlebars
-msgid "No \"copy pasta\"s"
-msgstr "Zakaz \"copy past\""
-
-#: /views/partials/info.handlebars
-msgid ""
-"No links to sites that actively break the canvas or chat rules (e.g. porn "
-"sites)"
-msgstr "Zakaz linków do stron, które aktywnie łamią zasady płótna lub czatu."
-
-#: /views/partials/info.handlebars
-msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
-msgstr "Zakaz symboliki łamiącej zasady płótna lub czatu (np. NSFW ASCII art)"
-
-#: /views/partials/info.handlebars
-msgid "No personal information"
-msgstr "Zakaz danych personalnych"
-
-#: /views/partials/info.handlebars
-msgid "Links"
-msgstr "Linki"
-
-#: /views/partials/info.handlebars
-msgid "Terms of Service"
-msgstr "Warunki świadczenia usług"
-
-#: /views/partials/info.handlebars
-msgid "Privacy Policy"
-msgstr "Polityka prywatności"
-
-#: /views/partials/info.handlebars
-msgid "Discord (main hub)"
-msgstr "Discord"
-
-#: /views/partials/info.handlebars
-msgid "Twitter"
-msgstr "Twitter"
-
-#: /views/partials/info.handlebars
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: /views/partials/info.handlebars
-msgid "GitHub (back end)"
-msgstr "GitHub (back end)"
-
-#: /views/partials/info.handlebars
-msgid "GitHub (front end)"
-msgstr "GitHub (front end)"
-
-#: /views/partials/info.handlebars
-msgid "Single-player mode"
-msgstr "Tryb dla jednego gracza"
-
-#: /views/partials/info.handlebars
-msgid "Statistics"
-msgstr "Statystyki"
-
-#: /views/partials/info.handlebars
-msgid "Profile (user info, factions, etc.)"
-msgstr "Profil (informacje o użytkowniku, frakcje itp.)"
-
-#: /views/partials/info.handlebars
-msgid "Wiki"
-msgstr "Wiki"
-
-#: /views/partials/info.handlebars
-msgid "Archives"
-msgstr "Archiwum"
-
-#: /views/partials/info.handlebars
-msgid "Donate"
-msgstr "Creadits"
-
-#: /views/partials/info.handlebars
-msgid ""
-"Donations are not accepted at this time, but this panel will be updated when "
-"they're open again!"
-msgstr ""
-"Pomysłodawca trybu: Shiruba_sama.Tryb został stworzony w oparciu o https://"
-"github.com/pxlsspace/pxls-web"
+#: /views/index.handlebars /public/admin/admin.js
+msgid "Templates"
+msgstr "Szablony"
 
 #: /views/profile.handlebars
 msgid "{0}'s Profile"
 msgstr "Profil {0}"
 
-#: /views/profile.handlebars
-msgid "My Data"
-msgstr "Moje Dane"
-
-#: /views/profile.handlebars
+#: /views/profile.handlebars /public/admin/admin.js
 msgid "Reports"
 msgstr "Zgłoszenia"
 
@@ -1784,11 +1273,6 @@ msgid "Chat Ban Expiry"
 msgstr "Wygaśnięcie bana czatu"
 
 #: /views/profile.handlebars
-msgid "View rankings and other stats <a href=\"/stats\">here</a>."
-msgstr ""
-"Rankingi i inne statystyki możesz zobaczyć <a href=\"/stats\">tutaj</a>."
-
-#: /views/profile.handlebars
 msgid "You must be logged in to view your reports."
 msgstr "Zaloguj się, aby przeglądać zgłoszenia."
 
@@ -1828,20 +1312,12 @@ msgid "You must be logged in to manage your factions."
 msgstr "Zaloguj się, aby zarządzać swoimi frakcjami."
 
 #: /views/profile.handlebars
-msgid ""
-"You are faction restricted and cannot create new factions. If you believe "
-"this is an error, please contact a moderator."
-msgstr ""
-"Jesteś objęty blokadą frakcji i nie możesz tworzyć nowych frakcji. Jeśli "
-"uważasz, że to błąd, skontaktuj się z moderatorem."
+msgid "You are faction restricted and cannot create new factions. If you believe this is an error, please contact a moderator."
+msgstr "Jesteś objęty blokadą frakcji i nie możesz tworzyć nowych frakcji. Jeśli uważasz, że to błąd, skontaktuj się z moderatorem."
 
 #: /views/profile.handlebars
-msgid ""
-"You are canvas banned and cannot create new factions. If you believe this is "
-"an error, please contact a moderator."
-msgstr ""
-"Konto ma blokadę płótna, więc nie można tworzyć nowych frakcji. Jeśli to "
-"błąd, skontaktuj się z moderatorem."
+msgid "You are canvas banned and cannot create new factions. If you believe this is an error, please contact a moderator."
+msgstr "Konto ma blokadę płótna, więc nie można tworzyć nowych frakcji. Jeśli to błąd, skontaktuj się z moderatorem."
 
 #: /views/profile.handlebars
 msgid "You must have at least {0} all-time pixels to create a faction."
@@ -1887,6 +1363,7 @@ msgid "Edit"
 msgstr "Zmień"
 
 #: /views/profile.handlebars /public/include/chat.js
+#: /public/include/templateShare.js
 msgid "Delete"
 msgstr "Usuń"
 
@@ -1907,18 +1384,8 @@ msgid "Log Keys"
 msgstr "Log Keys"
 
 #: /views/profile.handlebars
-msgid ""
-"Log keys can be used by those who have them to tell which pixels you placed "
-"on previous canvases."
-msgstr ""
-"Log Keys mogą być używane przez osoby je posiadające w celu sprawdzenia, "
-"które piksele zostały umieszczone na poprzednich płótnach."
-
-#: /views/profile.handlebars
-msgid ""
-"You can see the public <a href=\"https://pxls.space/extra/logs/\" "
-"target=\"_blank\">Pxls Logs</a> to learn more."
-msgstr ""
+msgid "Log keys can be used by those who have them to tell which pixels you placed on previous canvases."
+msgstr "Log Keys mogą być używane przez osoby je posiadające w celu sprawdzenia, które piksele zostały umieszczone na poprzednich płótnach."
 
 #: /views/profile.handlebars
 msgid "Canvas Code"
@@ -2108,7 +1575,7 @@ msgstr "Wszystkie umieszczone piksele"
 msgid "Rename Requested"
 msgstr "Zażądano zmianę nazwy"
 
-#: /public/admin/admin.js /public/include/user.js
+#: /public/admin/admin.js
 msgid "Banned"
 msgstr "Zbanowani"
 
@@ -2170,8 +1637,425 @@ msgid "Unbanning ${username}"
 msgstr "Odblokowanie użytkownika ${username}"
 
 #: /public/admin/admin.js /public/include/chat.js /public/include/lookup.js
+#: /public/include/templateShare.js
 msgid "Cancel"
 msgstr "Anuluj"
+
+#: /public/admin/admin.js
+msgid "Canvas"
+msgstr "Płótno"
+
+#: /public/admin/admin.js
+msgid "Automatic (IP match)"
+msgstr "Automatyczne (to samo IP)"
+
+#: /public/admin/admin.js
+msgid "Account banned"
+msgstr "Konto zbanowane"
+
+#: /public/admin/admin.js
+msgid "No rule broken"
+msgstr "Bez naruszenia zasad"
+
+#: /public/admin/admin.js
+msgid "Duplicate of another report"
+msgstr "Duplikat innego zgłoszenia"
+
+#: /public/admin/admin.js
+msgid "Already handled"
+msgstr "Już załatwione"
+
+#: /public/admin/admin.js
+msgid "A new chat report has been received."
+msgstr "Nowe zgłoszenie z czatu."
+
+#: /public/admin/admin.js
+msgid "A new canvas report has been received."
+msgstr "Nowe zgłoszenie z płótna."
+
+#: /public/admin/admin.js
+msgid "Open reports"
+msgstr "Otwórz zgłoszenia"
+
+#: /public/admin/admin.js
+msgid "Check user"
+msgstr "Sprawdź usera"
+
+#: /public/admin/admin.js
+msgid "permanent ban"
+msgstr "ban na stałe"
+
+#: /public/admin/admin.js
+msgid "banned"
+msgstr "ban"
+
+#: /public/admin/admin.js
+msgid "What was done? (required)"
+msgstr "Co zostało zrobione? (wymagane)"
+
+#: /public/admin/admin.js
+msgid "Close report"
+msgstr "Zamknij zgłoszenie"
+
+#: /public/admin/admin.js
+msgid "No data."
+msgstr "Brak danych."
+
+#: /public/admin/admin.js
+msgid "Accounts that used the same IP (IPs shown as short hashes):"
+msgstr "Konta, które używały tego samego IP (adresy pokazane jako krótkie skróty):"
+
+#: /public/admin/admin.js
+msgid "No other account used the same IP."
+msgstr "Żadne inne konto nie używało tego IP."
+
+#: /public/admin/admin.js
+msgid "Joined"
+msgstr "Konto od"
+
+#: /public/admin/admin.js
+msgid "Days together"
+msgstr "Dni razem"
+
+#: /public/admin/admin.js
+msgid "IP"
+msgstr "IP"
+
+#: /public/admin/admin.js
+msgid "(this account)"
+msgstr "(to konto)"
+
+#: /public/admin/admin.js
+msgid "Could not load the accounts."
+msgstr "Nie udało się wczytać kont."
+
+#: /public/admin/admin.js
+msgid "Repeats"
+msgstr "Powtarza się"
+
+#: /public/admin/admin.js /public/include/user.js
+msgid "days"
+msgstr "dni"
+
+#: /public/admin/admin.js
+msgid "First time"
+msgstr "Pierwszy raz"
+
+#: /public/admin/admin.js
+msgid "Claimed by"
+msgstr "Przejęte przez"
+
+#: /public/admin/admin.js
+msgid "Reported by"
+msgstr "Zgłasza"
+
+#: /public/admin/admin.js
+msgid "Chat filter"
+msgstr "Filtr czatu"
+
+#: /public/admin/admin.js
+msgid "Account"
+msgstr "Konto"
+
+#: /public/admin/admin.js
+msgid "Reported"
+msgstr "Zgłoszone konto"
+
+#: /public/admin/admin.js
+msgid "(message not found)"
+msgstr "(nie znaleziono wiadomości)"
+
+#: /public/admin/admin.js
+msgid "The reported pixel has been painted over since."
+msgstr "Zgłoszony piksel został już zamalowany."
+
+#: /public/admin/admin.js
+msgid "Show on the canvas"
+msgstr "Pokaż na płótnie"
+
+#: /public/admin/admin.js
+msgid "Same IP"
+msgstr "To samo IP"
+
+#: /public/admin/admin.js
+msgid "Claim"
+msgstr "Przejmij"
+
+#: /public/admin/admin.js
+msgid "Release"
+msgstr "Zwolnij"
+
+#: /public/admin/admin.js
+msgid "Take over"
+msgstr "Przejmij od innego moda"
+
+#: /public/admin/admin.js
+msgid "Close…"
+msgstr "Zamknij…"
+
+#: /public/admin/admin.js
+msgid "Reopen"
+msgstr "Otwórz ponownie"
+
+#: /public/admin/admin.js
+msgid "Closed"
+msgstr "Zamknięte"
+
+#: /public/admin/admin.js
+msgid "Earlier note"
+msgstr "Wcześniejsza notatka"
+
+#: /public/admin/admin.js
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: /public/admin/admin.js
+msgid "Could not load the reports."
+msgstr "Nie udało się wczytać zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "No open reports."
+msgstr "Brak otwartych zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "No closed reports."
+msgstr "Brak zamkniętych zgłoszeń."
+
+#: /public/admin/admin.js
+msgid "Open"
+msgstr "Otwarte"
+
+#: /public/admin/admin.js
+msgid "90 days"
+msgstr "90 dni"
+
+#: /public/admin/admin.js
+msgid "30 days"
+msgstr "30 dni"
+
+#: /public/admin/admin.js
+msgid "1 year"
+msgstr "1 rok"
+
+#: /public/admin/admin.js
+msgid "No expiry"
+msgstr "Bez końca"
+
+#: /public/admin/admin.js
+msgid "API tokens"
+msgstr "Tokeny API"
+
+#: /public/admin/admin.js
+msgid "Name, e.g. laptop"
+msgstr "Nazwa, np. laptop"
+
+#: /public/admin/admin.js
+msgid "Create token"
+msgstr "Utwórz token"
+
+#: /public/admin/admin.js
+msgid "Copy"
+msgstr "Kopiuj"
+
+#: /public/admin/admin.js
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: /public/admin/admin.js
+msgid "Copy the token now. It will not be shown again."
+msgstr "Skopiuj token teraz. Nie pokażemy go ponownie."
+
+#: /public/admin/admin.js
+msgid "In a terminal: pixelki login, then paste the token."
+msgstr "W terminalu: pixelki login, potem wklej token."
+
+#: /public/admin/admin.js
+msgid "revoked"
+msgstr "unieważniony"
+
+#: /public/admin/admin.js
+msgid "expired"
+msgstr "wygasł"
+
+#: /public/admin/admin.js
+msgid "Revoke"
+msgstr "Unieważnij"
+
+#: /public/admin/admin.js
+msgid "Could not load the tokens."
+msgstr "Nie udało się wczytać tokenów."
+
+#: /public/admin/admin.js
+msgid "No active tokens."
+msgstr "Brak aktywnych tokenów."
+
+#: /public/admin/admin.js
+msgid "Name"
+msgstr "Nazwa"
+
+#: /public/admin/admin.js
+msgid "Owner"
+msgstr "Właściciel"
+
+#: /public/admin/admin.js
+msgid "Created"
+msgstr "Utworzony"
+
+#: /public/admin/admin.js
+msgid "Expires"
+msgstr "Wygasa"
+
+#: /public/admin/admin.js
+msgid "Last used"
+msgstr "Ostatnio użyty"
+
+#: /public/admin/admin.js
+msgid "All staff"
+msgstr "Cała ekipa"
+
+#: /public/admin/admin.js
+msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
+msgstr "Token pozwala narzędziu pixelki w terminalu działać w Twoim imieniu, z Twoimi uprawnieniami, tylko przy akcjach moderacji. Nie pokazuj go nikomu i unieważnij, jeśli wycieknie."
+
+#: /public/admin/admin.js
+msgid "7 days"
+msgstr "7 dni"
+
+#: /public/admin/admin.js
+msgid "1 day"
+msgstr "1 dzień"
+
+#: /public/admin/admin.js
+msgid "Until lifted"
+msgstr "Do odwołania"
+
+#: /public/admin/admin.js
+msgid "IP bans"
+msgstr "Bany IP"
+
+#: /public/admin/admin.js
+msgid "Ban this IP"
+msgstr "Zbanuj to IP"
+
+#: /public/admin/admin.js
+msgid "IP code, e.g. 1a2b3c4d"
+msgstr "Kod IP, np. 1a2b3c4d"
+
+#: /public/admin/admin.js
+msgid "Reason (required)"
+msgstr "Powód (wymagany)"
+
+#: /public/admin/admin.js
+msgid "Ban IP"
+msgstr "Zbanuj IP"
+
+#: /public/admin/admin.js
+msgid "Accounts that used this IP:"
+msgstr "Konta, które używały tego IP:"
+
+#: /public/admin/admin.js
+msgid "No player account has used this IP code."
+msgstr "Żadne konto gracza nie używało tego kodu IP."
+
+#: /public/admin/admin.js
+msgid "active"
+msgstr "aktywny"
+
+#: /public/admin/admin.js
+msgid "lifted"
+msgstr "zdjęty"
+
+#: /public/admin/admin.js
+msgid "Lift"
+msgstr "Zdejmij"
+
+#: /public/admin/admin.js
+msgid "until lifted"
+msgstr "do odwołania"
+
+#: /public/admin/admin.js
+msgid "Could not load the IP bans."
+msgstr "Nie udało się wczytać banów IP."
+
+#: /public/admin/admin.js
+msgid "No IP bans."
+msgstr "Brak banów IP."
+
+#: /public/admin/admin.js /public/include/chat.js
+msgid "Reason"
+msgstr "Powód"
+
+#: /public/admin/admin.js
+msgid "Banned by"
+msgstr "Kto zbanował"
+
+#: /public/admin/admin.js
+msgid "Until"
+msgstr "Do kiedy"
+
+#: /public/admin/admin.js
+msgid "Accounts caught"
+msgstr "Złapane konta"
+
+#: /public/admin/admin.js
+msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
+msgstr "Każde konto, które połączy się z zablokowanego IP, dostaje bana do końca bana IP. Jego piksele z ostatnich 48 godzin są cofane i powstaje zgłoszenie. Konta ekipy nie są objęte. Zdjęcie bana IP nie odbanowuje kont, które złapał."
+
+#: /public/admin/admin.js
+msgid "Shared"
+msgstr "Udostępnione"
+
+#: /public/admin/admin.js
+msgid "Taken down"
+msgstr "Zdjęty"
+
+#: /public/admin/admin.js
+msgid "Shared templates"
+msgstr "Udostępnione szablony"
+
+#: /public/admin/admin.js
+msgid "Reason (the author sees it)"
+msgstr "Powód (autor go zobaczy)"
+
+#: /public/admin/admin.js
+msgid "Take down"
+msgstr "Zdejmij"
+
+#: /public/admin/admin.js
+msgid "Show on canvas"
+msgstr "Pokaż na płótnie"
+
+#: /public/admin/admin.js
+msgid "Restore"
+msgstr "Przywróć"
+
+#: /public/admin/admin.js
+msgid "Open the image"
+msgstr "Otwórz obrazek"
+
+#: /public/admin/admin.js
+msgid "shown at"
+msgstr "wyświetlany w"
+
+#: /public/admin/admin.js
+msgid "Could not load the templates."
+msgstr "Nie udało się wczytać szablonów."
+
+#: /public/admin/admin.js
+msgid "Nothing here."
+msgstr "Nic tu nie ma."
+
+#: /public/admin/admin.js
+msgid "Image"
+msgstr "Obrazek"
+
+#: /public/admin/admin.js
+msgid "Author"
+msgstr "Autor"
+
+#: /public/admin/admin.js
+msgid "Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why."
+msgstr "Szablony, które gracze udostępnili jako pliki z komputera, od najnowszych. Linki działają od razu, nic nie jest sprawdzane. Zdejmij link, jeśli ktoś go nadużywa: przestanie się otwierać, a autor dostanie powód."
 
 #. Moderator panel label
 #: /public/admin/admin.js
@@ -2197,10 +2081,6 @@ msgstr "Zbanuj użytkownika (24h)"
 #: /public/admin/admin.js
 msgid "Unban user"
 msgstr "Odblokuj użytkownika"
-
-#: /public/admin/admin.js
-msgid "Check user"
-msgstr "Sprawdź usera"
 
 #: /public/admin/admin.js
 msgid "profile"
@@ -2245,10 +2125,8 @@ msgid "Jump to coordinates without replacing template"
 msgstr "Skocz do współrzędnych bez zamiany szablonu"
 
 #: /public/include/chat.js
-msgid "Please upload your template image to a third-party image host."
-msgstr ""
-"Prześlij obraz szablonu do zewnętrznego usługodawcy zajmującego się "
-"przechowywaniem obrazów."
+msgid "This is a file. Use Copy link in the Templates panel and paste the link here."
+msgstr "To jest plik. Kliknij Kopiuj link w panelu Szablony i wklej tu link."
 
 #: /public/include/chat.js
 msgid "You must have at least "
@@ -2287,12 +2165,8 @@ msgid "This link is taking you to the following website:"
 msgstr "Ten link przeniesie Cię do następującej witryny:"
 
 #: /public/include/chat.js
-msgid ""
-"The operators of this website have no responsibility or control over the "
-"contents hosted at {0}. Are you sure you want to go there?"
-msgstr ""
-"Operatorzy tej strony nie ponoszą odpowiedzialności ani nie mają kontroli "
-"nad zawartością hostowaną na {0}. Jesteś pewien, że chcesz tam iść?"
+msgid "The operators of this website have no responsibility or control over the contents hosted at {0}. Are you sure you want to go there?"
+msgstr "Operatorzy tej strony nie ponoszą odpowiedzialności ani nie mają kontroli nad zawartością hostowaną na {0}. Jesteś pewien, że chcesz tam iść?"
 
 #: /public/include/chat.js
 msgid "Note: You can disable this popup in settings."
@@ -2323,17 +2197,12 @@ msgid "Open Template"
 msgstr "Otwórz szablon"
 
 #: /public/include/chat.js
-msgid ""
-"This link will overwrite your current template. What would you like to do?"
+msgid "This link will overwrite your current template. What would you like to do?"
 msgstr "Ten link nadpisze Twój obecny szablon. Co chcesz zrobić?"
 
 #: /public/include/chat.js
-msgid ""
-"Note: You can set a default action in the settings menu which bypasses this "
-"popup completely."
-msgstr ""
-"Notka: W ustawieniach można zmienić domyślną akcję, która całkowicie pomija "
-"to wyskakujące okienko."
+msgid "Note: You can set a default action in the settings menu which bypasses this popup completely."
+msgstr "Notka: W ustawieniach można zmienić domyślną akcję, która całkowicie pomija to wyskakujące okienko."
 
 #: /public/include/chat.js
 msgid "OK"
@@ -2389,17 +2258,11 @@ msgstr "Zgłoś użytkownika"
 
 #: /public/include/chat.js
 msgid "User ignored. You can unignore from chat settings."
-msgstr ""
-"Użytkownik zignorowany. Możesz anulować ignorowanie w ustawieniach czatu."
+msgstr "Użytkownik zignorowany. Możesz anulować ignorowanie w ustawieniach czatu."
 
 #: /public/include/chat.js
-msgid ""
-"Failed to ignore user. Either they\\'re already ignored, or an error "
-"occurred. If the problem persists, contact a developer."
-msgstr ""
-"Nie udało się zignorować użytkownika. Albo jest już ignorowany, albo "
-"wystąpił błąd. Jeśli problem będzie się powtarzał, skontaktuj się z "
-"deweloperem."
+msgid "Failed to ignore user. Either they\\'re already ignored, or an error occurred. If the problem persists, contact a developer."
+msgstr "Nie udało się zignorować użytkownika. Albo jest już ignorowany, albo wystąpił błąd. Jeśli problem będzie się powtarzał, skontaktuj się z deweloperem."
 
 #: /public/include/chat.js
 msgid "Permanent"
@@ -2440,10 +2303,6 @@ msgstr "Wiadomość:"
 #: /public/include/chat.js
 msgid "Ban Length"
 msgstr "Długość banu"
-
-#: /public/include/chat.js
-msgid "Reason"
-msgstr "Powód"
 
 #: /public/include/chat.js
 msgid "Purge Messages"
@@ -2530,11 +2389,8 @@ msgid "Toggle Rename Request"
 msgstr "Przełącz prośbę zmiany nazwy"
 
 #: /public/include/chat.js
-msgid ""
-"Select one of the options below to set the current rename request state."
-msgstr ""
-"Wybierz jedną z poniższych opcji, aby ustawić bieżący stan prośby zmiany "
-"nazwy."
+msgid "Select one of the options below to set the current rename request state."
+msgstr "Wybierz jedną z poniższych opcji, aby ustawić bieżący stan prośby zmiany nazwy."
 
 #: /public/include/chat.js
 msgid "Rename request updated"
@@ -2549,12 +2405,8 @@ msgid "New Name: "
 msgstr "Nowa nazwa: "
 
 #: /public/include/chat.js
-msgid ""
-"Enter the new name for the user below. Please note that if you\\'re trying "
-"to change the caps, you\\'ll have to rename to something else first."
-msgstr ""
-"Wprowadź nową nazwę użytkownika poniżej. Pamiętaj, że jeśli próbujesz "
-"zmienić wielkie litery, musisz najpierw zmienić nazwę na coś innego."
+msgid "Enter the new name for the user below. Please note that if you\\'re trying to change the caps, you\\'ll have to rename to something else first."
+msgstr "Wprowadź nową nazwę użytkownika poniżej. Pamiętaj, że jeśli próbujesz zmienić wielkie litery, musisz najpierw zmienić nazwę na coś innego."
 
 #: /public/include/chat.js
 msgid "User renamed"
@@ -2593,12 +2445,8 @@ msgid "Move Template Here"
 msgstr "Przenieś szablon tutaj"
 
 #: /public/include/lookup.js
-msgid ""
-"An error occurred, either you aren't logged in or you may be attempting to "
-"look up users too fast. Please try again in 60 seconds"
-msgstr ""
-"Wystąpił błąd: brak zalogowania albo zbyt szybkie wyszukiwanie "
-"użytkowników. Spróbuj ponownie za 60 sekund"
+msgid "An error occurred, either you aren't logged in or you may be attempting to look up users too fast. Please try again in 60 seconds"
+msgstr "Wystąpił błąd: brak zalogowania albo zbyt szybkie wyszukiwanie użytkowników. Spróbuj ponownie za 60 sekund"
 
 #: /public/include/lookup.js
 msgid "Coords"
@@ -2618,8 +2466,7 @@ msgstr "Część nuke'a"
 
 #: /public/include/lookup.js
 msgid "Placed by a staff member using placement overrides"
-msgstr ""
-"Umieszczone przez członka personelu za pomocą nadpisywania umieszczenia"
+msgstr "Umieszczone przez członka personelu za pomocą nadpisywania umieszczenia"
 
 #: /public/include/lookup.js
 msgid "Time"
@@ -2641,9 +2488,145 @@ msgstr "Wysłano przez ${notification.who}"
 msgid "Expires ${expiry}"
 msgstr "Wygasa ${expiry}"
 
+#: /public/include/place.js
+msgid "Deselect color (Esc)"
+msgstr "Odznacz kolor (Esc)"
+
+#: /public/include/template.js
+msgid "This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer."
+msgstr "To nie jest link do obrazka. Wklej adres obrazka (zaczyna się od https://) albo wybierz plik z komputera."
+
+#: /public/include/template.js
+msgid "Could not load the template image:"
+msgstr "Nie udało się wczytać obrazka szablonu:"
+
+#: /public/include/template.js
+msgid "This template link is not complete. Ask for the link again."
+msgstr "Ten link do szablonu jest niepełny. Poproś o link jeszcze raz."
+
+#: /public/include/template.js
+msgid "Could not open the template:"
+msgstr "Nie udało się otworzyć szablonu:"
+
 #: /public/include/template.js
 msgid "There was an error getting the image"
 msgstr "Wystąpił błąd przy pobieraniu obrazka"
+
+#: /public/include/templateShare.js
+msgid "Too many attempts, try again in a few minutes."
+msgstr "Za dużo prób, spróbuj za kilka minut."
+
+#: /public/include/templateShare.js
+msgid "Link copied. Paste it in chat, on Discord or on stream."
+msgstr "Link skopiowany. Wklej go na czacie, na Discordzie albo na streamie."
+
+#: /public/include/templateShare.js
+msgid "Copied!"
+msgstr "Skopiowano!"
+
+#: /public/include/templateShare.js
+msgid "Template link"
+msgstr "Link do szablonu"
+
+#: /public/include/templateShare.js
+msgid "Copy this link:"
+msgstr "Skopiuj ten link:"
+
+#: /public/include/templateShare.js
+msgid "There is no template on the canvas."
+msgstr "Na płótnie nie ma szablonu."
+
+#: /public/include/templateShare.js
+msgid "This template link no longer works. Add the image again and copy a new link."
+msgstr "Ten link do szablonu już nie działa. Dodaj obrazek jeszcze raz i skopiuj nowy link."
+
+#: /public/include/templateShare.js
+msgid "This template is a file from your computer. Sign in to share it as a link."
+msgstr "Ten szablon to plik z Twojego komputera. Zaloguj się, żeby udostępnić go jako link."
+
+#: /public/include/templateShare.js
+msgid "Your account cannot share templates."
+msgstr "Twoje konto nie może udostępniać szablonów."
+
+#: /public/include/templateShare.js
+msgid "Could not read the template image."
+msgstr "Nie udało się odczytać obrazka szablonu."
+
+#: /public/include/templateShare.js
+msgid "The image file is too big to share (at most {n} KB). Use a smaller image, e.g. pixel art at 1 pixel per square."
+msgstr "Plik obrazka jest za duży, żeby go udostępnić (najwyżej {n} KB). Użyj mniejszego obrazka, np. pixel artu w skali 1 piksel na kratkę."
+
+#: /public/include/templateShare.js
+msgid "Position saved. The link opens the template there now."
+msgstr "Pozycja zapisana. Link otwiera teraz szablon w tym miejscu."
+
+#: /public/include/templateShare.js
+msgid "Link deleted."
+msgstr "Link usunięty."
+
+#: /public/include/templateShare.js
+msgid "Delete link"
+msgstr "Usuń link"
+
+#: /public/include/templateShare.js
+msgid "Delete the link to \"{title}\"? Anyone who has it will no longer be able to open it."
+msgstr "Usunąć link do „{title}”? Nikt, kto go ma, już go nie otworzy."
+
+#: /public/include/templateShare.js
+msgid "Show"
+msgstr "Pokaż"
+
+#: /public/include/templateShare.js
+msgid "Put this template on your canvas"
+msgstr "Pokaż ten szablon na swoim płótnie"
+
+#: /public/include/templateShare.js
+msgid "Copy link"
+msgstr "Kopiuj link"
+
+#: /public/include/templateShare.js
+msgid "Save position"
+msgstr "Zapisz pozycję"
+
+#: /public/include/templateShare.js
+msgid "The link will open the template where it is on your canvas now, in your template style"
+msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie, w Twoim stylu szablonu"
+
+#: /public/include/templateShare.js
+msgid "Taken down by moderators"
+msgstr "Zdjęty przez moderację"
+
+#: /public/include/templateShare.js
+msgid "Reason:"
+msgstr "Powód:"
+
+#: /public/include/templateShare.js
+msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
+msgstr "Wklej obrazek albo link na płótnie (Ctrl+V) albo upuść na nie obrazek. Potem skopiuj link i wyślij go innym."
+
+#: /public/include/templateShare.js
+msgid "A file from your computer: copying the link uploads it, so others can open it."
+msgstr "Plik z Twojego komputera: skopiowanie linku wysyła go na serwer, żeby inni mogli go otworzyć."
+
+#: /public/include/templateShare.js
+msgid "Copy the link and send it to others: it opens this template in the same place."
+msgstr "Skopiuj link i wyślij go innym: otworzy ten szablon w tym samym miejscu."
+
+#: /public/include/templateShare.js
+msgid "Your template"
+msgstr "Twój szablon"
+
+#: /public/include/templateShare.js
+msgid "Your links"
+msgstr "Twoje linki"
+
+#: /public/include/templateShare.js
+msgid "Links to files from your computer appear here, so you can copy them again, move or delete them."
+msgstr "Tu pojawiają się linki do plików z Twojego komputera. Możesz je skopiować ponownie, przesunąć albo usunąć."
+
+#: /public/include/templateShare.js
+msgid "Could not load your links."
+msgstr "Nie udało się wczytać Twoich linków."
 
 #: /public/include/timer.js
 msgid "ex"
@@ -2700,14 +2683,8 @@ msgid "Pink"
 msgstr "Różowy"
 
 #: /public/include/uiHelper.js
-msgid "A new ${type} report has been received."
-msgstr "Otrzymano nowe zgłoszenie typu ${type}."
-
-#: /public/include/uiHelper.js
 msgid "Cannot fetch local files. Use the file selector in template settings."
-msgstr ""
-"Nie można pobrać plików lokalnych. Użyj selektora plików w ustawieniach "
-"szablonu."
+msgstr "Nie można pobrać plików lokalnych. Użyj selektora plików w ustawieniach szablonu."
 
 #: /public/include/uiHelper.js
 msgid "Redirect Warning"
@@ -2721,15 +2698,25 @@ msgstr "Na pewno otworzyć ten link?"
 msgid "Drag and dropped file must be a valid image."
 msgstr "Plik musi być obrazkiem."
 
+#: /public/include/uiHelper.js
+msgid "Template pasted. To share it, use Copy link in the Templates panel."
+msgstr "Szablon wklejony. Żeby go udostępnić, kliknij Kopiuj link w panelu Szablony."
+
+#: /public/include/uiHelper.js
+msgid "Template link opened."
+msgstr "Otwarto link do szablonu."
+
+#: /public/include/uiHelper.js
+msgid "This link has no template."
+msgstr "Ten link nie zawiera szablonu."
+
+#: /public/include/uiHelper.js
+msgid "Template pasted."
+msgstr "Szablon wklejony."
+
 #: /public/include/user.js
-msgid ""
-"By logging in or registering, you agree to the <a href=\"{0}\" "
-"target=\"_blank\">terms of use</a> and <a href=\"{1}\" "
-"target=\"_blank\">privacy policy</a>."
-msgstr ""
-"Logując się lub rejestrując, wyrażasz zgodę na <a href=\"{0}\" "
-"target=\"_blank\">warunki użytkowania</a> i <a href=\"{1}\" "
-"target=\"_blank\">politykę prywatności</a>."
+msgid "By logging in or registering, you agree to the <a href=\"{0}\" target=\"_blank\">terms of use</a> and <a href=\"{1}\" target=\"_blank\">privacy policy</a>."
+msgstr "Logując się lub rejestrując, wyrażasz zgodę na <a href=\"{0}\" target=\"_blank\">warunki użytkowania</a> i <a href=\"{1}\" target=\"_blank\">politykę prywatności</a>."
 
 #: /public/include/user.js
 msgid "Sign Out"
@@ -2744,9 +2731,7 @@ msgid "You are permanently banned."
 msgstr "Konto jest zablokowane bezterminowo."
 
 #: /public/include/user.js
-msgid ""
-"You are temporarily banned and will not be allowed to place until $"
-"{timestamp}"
+msgid "You are temporarily banned and will not be allowed to place until ${timestamp}"
 msgstr "Konto jest czasowo zablokowane. Stawianie pikseli będzie możliwe od ${timestamp}"
 
 #: /public/include/user.js
@@ -2754,16 +2739,24 @@ msgid "You can contact us using one of the links in the info menu."
 msgstr "Możesz się skontaktować używając linków w panelu informacyjnym."
 
 #: /public/include/user.js
-msgid ""
-"If you think this was an error, please contact us using one of the links in "
-"the info tab."
-msgstr ""
-"Jeśli uważasz, że to błąd, skontaktuj się korzystając z linków w panelu "
-"informacyjnym"
+msgid "Your pixels placed shortly before the ban were undone (last ${rollback})."
+msgstr "Piksele postawione tuż przed blokadą zostały cofnięte (ostatnie ${rollback})."
+
+#: /public/include/user.js
+msgid "If you think this was an error, please contact us using one of the links in the info tab."
+msgstr "Jeśli uważasz, że to błąd, skontaktuj się korzystając z linków w panelu informacyjnym"
 
 #: /public/include/user.js
 msgid "Ban reason:"
 msgstr "Powód banu:"
+
+#: /public/include/user.js
+msgid "Account blocked"
+msgstr "Konto zablokowane"
+
+#: /public/include/user.js
+msgid "Your ban was lifted. You can place pixels again."
+msgstr "Blokada została zdjęta. Możesz znowu stawiać piksele."
 
 #: /public/include/user.js
 msgid "An unknown error occurred. Please contact staff on discord"
@@ -2774,30 +2767,16 @@ msgid "You may now change your username."
 msgstr "Teraz można zmienić nazwę użytkownika."
 
 #: /public/include/user.js
-msgid ""
-"If you just signed up, this is because your preferred name was taken "
-"already. You have been assigned a new username with a number added to your "
-"desired username. You may enter that username to keep it."
-msgstr ""
-"Jeśli konto zostało właśnie utworzone, to wybrana nazwa była już zajęta i "
-"dostała dopisany numer. Można wpisać tę nazwę, żeby ją zachować, albo wybrać "
-"inną."
+msgid "If you just signed up, this is because your preferred name was taken already. You have been assigned a new username with a number added to your desired username. You may enter that username to keep it."
+msgstr "Jeśli konto zostało właśnie utworzone, to wybrana nazwa była już zajęta i dostała dopisany numer. Można wpisać tę nazwę, żeby ją zachować, albo wybrać inną."
 
 #: /public/include/user.js
-msgid ""
-"If you did not immediately get this message on signing up and did not "
-"request a rename manually, then your username breaks our rules. Please "
-"choose a new one."
-msgstr ""
-"Jeśli ta wiadomość nie pojawiła się zaraz po utworzeniu konta, a zmiana "
-"nazwy nie była zgłaszana ręcznie, to nazwa użytkownika łamie zasady. Prosimy "
-"wybrać nową."
+msgid "If you did not immediately get this message on signing up and did not request a rename manually, then your username breaks our rules. Please choose a new one."
+msgstr "Jeśli ta wiadomość nie pojawiła się zaraz po utworzeniu konta, a zmiana nazwy nie była zgłaszana ręcznie, to nazwa użytkownika łamie zasady. Prosimy wybrać nową."
 
 #: /public/include/user.js
 msgid "If you disagree, please contact us on Discord (link in the info panel)."
-msgstr ""
-"Jeśli się nie zgadzasz, skontaktuj się na Discordzie (link w panelu "
-"informacyjnym)"
+msgstr "Jeśli się nie zgadzasz, skontaktuj się na Discordzie (link w panelu informacyjnym)"
 
 #: /public/include/user.js
 msgid "New Username:"
@@ -2810,6 +2789,30 @@ msgstr "Nie teraz"
 #: /public/include/user.js
 msgid "Change"
 msgstr "Zmień"
+
+#: /public/include/user.js
+msgid "less than a minute"
+msgstr "niecała minuta"
+
+#: /public/include/user.js
+msgid "day"
+msgstr "dzień"
+
+#: /public/include/user.js
+msgid "hr"
+msgstr "godz."
+
+#: /public/include/user.js
+msgid "min"
+msgstr "min"
+
+#: /public/include/user.js
+msgid "Your ban has ended. You can place pixels again."
+msgstr "Blokada minęła. Możesz znowu stawiać piksele."
+
+#: /public/include/user.js
+msgid "Time left:"
+msgstr "Zostało:"
 
 #: /public/include/user.js
 msgid "You must change your username."
@@ -2826,6 +2829,234 @@ msgstr "Brak uprawnień do ustawiania widoczności kont."
 #: /public/pxls.js
 msgid "Alert"
 msgstr "Uwaga"
+
+#~ msgid "My Factions"
+#~ msgstr "Moje frakcje"
+
+#~ msgid "Place pixels with people to create art"
+#~ msgstr "Umieszczaj piksele z ludźmi, by tworzyć sztukę"
+
+#~ msgid "FAQ"
+#~ msgstr "FAQ"
+
+#~ msgid "Why is the cooldown as long as it is?"
+#~ msgstr "Dlaczego odnowienie jest takie długie?"
+
+#~ msgid "The time it takes to get a pixel is dynamic, and changes based on how many people are online. The cooldown time is longer when more users are online."
+#~ msgstr "Czas potrzebny na odzyskanie piksela jest dynamiczny i zmienia się w zależności od liczby osób online. Czas odnowienia jest dłuższy, gdy więcej użytkowników jest online."
+
+#~ msgid "Why does it say 0/6 pixels?"
+#~ msgstr "Dlaczego jest napisane 0/6 pikseli?"
+
+#~ msgid "This means that you are waiting for your next pixel. When you place a pixel, there is a cooldown for when you can place the next one. Over time, you can gain up to 6 \"stacked\" pixels to place at once."
+#~ msgstr "Oznacza to, że czekasz na następny piksel. Po umieszczeniu piksela następuje czas odnowienia, po którym można umieścić następny. Z czasem można uzyskać do 6 \"skumulowanych\" pikseli do umieszczenia jednocześnie."
+
+#~ msgid "Why does it take so long to \"stack\" pixels?"
+#~ msgstr "Dlaczego \"kumulowanie\" pikseli trwa tak długo?"
+
+#~ msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 20-30 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
+#~ msgstr "Tak ma być. Najlepiej stawiać piksel od razu, gdy się pojawi. \"Kumulowanie\" pikseli ma tylko trochę pomóc po krótkiej przerwie. Zebranie pełnych 6/6 pikseli trwa około 20-30 minut, a postawienie 6 pikseli na bieżąco, każdego zaraz po odnowieniu, zajmuje tylko około 3 minut."
+
+#~ msgid "How do I appeal a ban?"
+#~ msgstr "Jak odwołać się od bana?"
+
+#~ msgid "Contact us on <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord</a> or send an appeal to our <a href=\"https://pxls.space/appeal\" target=\"_blank\">Google form</a> after reading the rules in the site's info panel."
+#~ msgstr "Skontaktuj się z nami na <a href=\"https://discord.gg/HYdYnGqfgd\" target=\"_blank\">Discord</a> lub wyślij odwołanie na naszym <a href=\"https://twitter.com/plvtuberpl\" target=\"_blank\">X'sie</a> po przeczytaniu zasad w panelu informacyjnym witryny."
+
+#~ msgid "How do I make a template?"
+#~ msgstr "Jak utworzyć szablon?"
+
+#~ msgid "How do I move a template?"
+#~ msgstr "Jak przesunąć szablon?"
+
+#~ msgid "Hold <kbd>CTRL</kbd> (or <kbd>OPTION</kbd> on macOS) and click and drag to move it around. On mobile, you can tap and hold where you want to move the template and click \"Move Template Here\" in the pop-up."
+#~ msgstr "Przytrzymaj klawisz <kbd>CTRL</kbd> (lub <kbd>OPTION</kbd> na macOS), a następnie kliknij i przeciągnij, aby ją przesunąć. Na urządzeniach mobilnych możesz dotknąć i przytrzymać miejsce, w którym chcesz przenieść szablon, a następnie kliknąć \"Przenieś szablon tutaj\" w wyskakującym okienku."
+
+#~ msgid "Does the canvas reset? When?"
+#~ msgstr "Czy płótno jest resetowane? Kiedy?"
+
+#~ msgid "Yes. The canvas resets when it is completely full. A reset date is not usually decided until the canvas is full, but the average canvas life-span is around 1 month. Updates are posted in our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a> when a reset date is set."
+#~ msgstr "Tak, płótno jest resetowane po całkowitym zapełnieniu. Data resetowania nie jest zwykle ustalana, dopóki płótno nie zostanie zapełnione, ale średnia żywotność płótna wynosi około 2 tygodnie."
+
+#~ msgid "Where can I see the past canvases?"
+#~ msgstr "Gdzie mogę zobaczyć poprzednie płótna?"
+
+#~ msgid "How do I see who placed a pixel?"
+#~ msgstr "Jak sprawdzić, kto umieścił piksel?"
+
+#~ msgid "By shift-clicking (or tap and hold on mobile) a pixel, you can see who placed a pixel, how many pixels they have placed, and when they placed it."
+#~ msgstr "Klikając z wciśniętym klawiszem Shift (lub dotykając i przytrzymując na urządzeniu mobilnym) piksel, można zobaczyć, kto umieścił piksel, ile pikseli umieścił i kiedy go umieścił."
+
+#~ msgid "How do I report someone?"
+#~ msgstr "Jak zgłosić kogoś?"
+
+#~ msgid "Shift-click (or tap and hold on mobile) on a pixel, and click the Report button."
+#~ msgstr "Kliknij piksel z wciśniętym klawiszem Shift (lub dotknij i przytrzymaj na urządzeniu mobilnym) i kliknij przycisk Zgłoś."
+
+#~ msgid "How do I change the color of my name in the chat?"
+#~ msgstr "Jak zmienić kolor mojej nazwy na czacie?"
+
+#~ msgid "There is a \"Username Color\" option near the bottom of the settings panel."
+#~ msgstr "W dolnej części panelu ustawień znajduje się opcja \"Kolor nazwy użytkownika\"."
+
+#~ msgid "What is a \"virginmap\"?"
+#~ msgstr "Co to jest mapa nietkniętych pikseli?"
+
+#~ msgid "The virginmap shows which pixels have not yet been placed on (or “virgin” pixels)."
+#~ msgstr "Mapa nietkniętych pokazuje piksele, które nie zostały jeszcze umieszczone (lub piksele których nikt jeszcze nie dotykał)."
+
+#~ msgid "How do I report bugs?"
+#~ msgstr "Jak zgłosić błędy?"
+
+#~ msgid "How do I get more info or contact staff?"
+#~ msgstr "Jak uzyskać więcej informacji lub skontaktować się z personelem?"
+
+#~ msgid "Check the info panel (the icon on the top left) for more details and links, or join our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, where a staff member will gladly respond."
+#~ msgstr "Sprawdź panel informacyjny (ikona w lewym górnym rogu), aby uzyskać więcej szczegółów i linków, lub dołącz do naszego <a href=\"https://discord.gg/HYdYnGqfgd\" target=\"_blank\">serwera Discord</a>, gdzie członek personelu chętnie odpowie."
+
+#~ msgid "Welcome!"
+#~ msgstr "Witamy!"
+
+#~ msgid "Welcome to pxls.space! Pxls is a multiplayer online collaborative canvas based on Reddit's <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> event from 2017 that allows you to create anything you can imagine, one pixel at a time. Join hundreds of other players in the Pxls community and create amazing works of art together as a team, or solo."
+#~ msgstr "Witamy na pxls.space! Pxls to wieloosobowe płotna oparta na wydarzeniu Reddit'a <a href=\"https://www.reddit.com/r/place\" target=\"_blank\">r/place</a> z 2017 roku, która pozwala tworzyć wszystko, co możesz sobie wyobrazić, jeden piksel na raz. Dołącz do setek innych graczy w społeczności Pxls i twórz niesamowite dzieła sztuki razem jako zespół lub solo."
+
+#~ msgid "The best place to reach staff and fellow community is in the discord!"
+#~ msgstr "Najlepszym miejscem do kontaktu z personelem i innymi członkami społeczności jest discord!"
+
+#~ msgid "Check out our social media pages, and please take the time to read the rules below. Have fun creating (or changing) art!"
+#~ msgstr "Sprawdź nasze strony w mediach społecznościowych i zapoznaj się z poniższymi zasadami. Miłego tworzenia (lub zmieniania) dzieł sztuki!"
+
+#~ msgid "Canvas Rules"
+#~ msgstr "Zasady płótna"
+
+#~ msgid "We pride ourselves on trying to keep an open canvas for all free from outside interference on our end, and especially censorship. However, for the good of the community and on accounts of our own beliefs, please acknowledge and obey the following guidelines:"
+#~ msgstr "Jesteśmy dumni z tego, że staramy się zachować otwartą przestrzeń dla wszystkich, wolną od ingerencji z zewnątrz, a zwłaszcza cenzury. Jednakże, dla dobra społeczności i ze względu na nasze własne przekonania, prosimy o przyjęcie do wiadomości i przestrzeganie poniższych wytycznych:"
+
+#~ msgid "No hateful imagery or derogatory speech. This includes but is not limited to words such as <i>f****t</i>, <i>n****r</i>, etc; as well as the Swastika, Hammer and Sickle, and any symbols of terrorism."
+#~ msgstr "Zakaz nienawistnych obrazów lub obraźliwych wypowiedzi. Obejmuje to między innymi słowa takie jak <i>c**l</i>, <i>n****r</i> itp., a także swastykę, młot i sierp oraz wszelkie symbole terroryzmu."
+
+#~ msgid "No NSFW or NSFL content."
+#~ msgstr "Zakaz treści NSFW lub NSFL."
+
+#~ msgid "No nudity or otherwise sexually explicit content"
+#~ msgstr "Zakaz nagości lub treści o charakterze jednoznacznie seksualnym"
+
+#~ msgid "No female-presenting nipples/bare breasts, genitalia, sexual fluids"
+#~ msgstr "Zakaz kobiecych sutków/obnażonych piersi, genitaliów, płynów seksualnych"
+
+#~ msgid "No sexual imagery/erotica"
+#~ msgstr "Zakaz obrazowania seksualnego/erotyki"
+
+#~ msgid "No excessive blood or otherwise obscene/shocking content"
+#~ msgstr "Zakaz nadmiernej ilości krwi lub innych nieprzyzwoitych/szokujących treści."
+
+#~ msgid "No more than <b>one</b> account per user, no exceptions. Multiple account users will be banned from creating art on the canvas."
+#~ msgstr "Zakaz multikont. Tylko <b>jedno</b> konto na użytkownika, bez wyjątków."
+
+#~ msgid "No auto-placement tools of any kind, you must place the pixels manually."
+#~ msgstr "Zakaz używania jakichkolwiek narzędzi do automatycznego umieszczania pikseli, piksele należy umieszczać ręcznie."
+
+#~ msgid "Do not abuse site functionality, such as reports or lookups. (e.g. automated reporting/lookups, etc.)"
+#~ msgstr "Nie nadużywaj funkcji witryny, takich jak zgłoszenia lub wyszukiwania. (np. automatyczne zgłoszenia/wyszukiwanie itp.)."
+
+#~ msgid "Any automated aggregation of data from user lookups is not allowed, and will result in a ban."
+#~ msgstr "Jakiekolwiek automatyczne zbieranie danych pochodzących z wyszukiwań użytkowników jest niedozwolone i będzie skutkować zablokowaniem konta."
+
+#~ msgid "Staff have final say in any rule disputes"
+#~ msgstr "Ostatnie słowo w przypadku sporów dotyczących zasad należy do moderacji."
+
+#~ msgid "If you feel a moderator has acted inappropriately, please report it to an administrator."
+#~ msgstr "Jeśli uważasz, że moderator postąpił niewłaściwie, zgłoś to administratorowi."
+
+#~ msgid "If you believe you have been falsely banned you may contact a moderator or administrator."
+#~ msgstr "Jeśli blokada wydaje się niesłuszna, skontaktuj się z moderatorem lub administratorem."
+
+#~ msgid "Chat Rules"
+#~ msgstr "Zasady czatu"
+
+#~ msgid "Keep chat civil. No harassment or homophobic/transphobic/disablist language."
+#~ msgstr "Zachowaj porządek na czacie. Zakaz nękania."
+
+#~ msgid "No hate speech. This includes emoji/symbols/ASCII art."
+#~ msgstr "Zakaz mowy nienawiści, obejmuje to emoji/symbole/arty ASCII."
+
+#~ msgid "Normal swearing/etc is allowed"
+#~ msgstr "Zwykłe przekleństwa/etc są dozwolone"
+
+#~ msgid "No spamming"
+#~ msgstr "Zakaz spamowania"
+
+#~ msgid "This includes excessive ASCII art/emojis/symbols/whitespace"
+#~ msgstr "Obejmuje to nadmierną ilość grafiki ASCII/emojis/symboli/spacji."
+
+#~ msgid "No \"copy pasta\"s"
+#~ msgstr "Zakaz \"copy past\""
+
+#~ msgid "No links to sites that actively break the canvas or chat rules (e.g. porn sites)"
+#~ msgstr "Zakaz linków do stron, które aktywnie łamią zasady płótna lub czatu."
+
+#~ msgid "No symbology which break the canvas or chat rules (e.g. NSFW ASCII art)"
+#~ msgstr "Zakaz symboliki łamiącej zasady płótna lub czatu (np. NSFW ASCII art)"
+
+#~ msgid "No personal information"
+#~ msgstr "Zakaz danych personalnych"
+
+#~ msgid "Links"
+#~ msgstr "Linki"
+
+#~ msgid "Terms of Service"
+#~ msgstr "Warunki świadczenia usług"
+
+#~ msgid "Privacy Policy"
+#~ msgstr "Polityka prywatności"
+
+#~ msgid "Discord (main hub)"
+#~ msgstr "Discord"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Bluesky"
+#~ msgstr "Bluesky"
+
+#~ msgid "GitHub (back end)"
+#~ msgstr "GitHub (back end)"
+
+#~ msgid "GitHub (front end)"
+#~ msgstr "GitHub (front end)"
+
+#~ msgid "Single-player mode"
+#~ msgstr "Tryb dla jednego gracza"
+
+#~ msgid "Statistics"
+#~ msgstr "Statystyki"
+
+#~ msgid "Profile (user info, factions, etc.)"
+#~ msgstr "Profil (informacje o użytkowniku, frakcje itp.)"
+
+#~ msgid "Wiki"
+#~ msgstr "Wiki"
+
+#~ msgid "Archives"
+#~ msgstr "Archiwum"
+
+#~ msgid "Donate"
+#~ msgstr "Creadits"
+
+#~ msgid "Donations are not accepted at this time, but this panel will be updated when they're open again!"
+#~ msgstr "Pomysłodawca trybu: Shiruba_sama.Tryb został stworzony w oparciu o https://github.com/pxlsspace/pxls-web"
+
+#~ msgid "My Data"
+#~ msgstr "Moje Dane"
+
+#~ msgid "View rankings and other stats <a href=\"/stats\">here</a>."
+#~ msgstr "Rankingi i inne statystyki możesz zobaczyć <a href=\"/stats\">tutaj</a>."
+
+#~ msgid "Please upload your template image to a third-party image host."
+#~ msgstr "Prześlij obraz szablonu do zewnętrznego usługodawcy zajmującego się przechowywaniem obrazów."
+
+#~ msgid "A new ${type} report has been received."
+#~ msgstr "Otrzymano nowe zgłoszenie typu ${type}."
 
 #~ msgid "Sign in with..."
 #~ msgstr "Zaloguj się za pomocą..."
@@ -2848,59 +3079,17 @@ msgstr "Uwaga"
 #~ msgid "Remove"
 #~ msgstr "Usuń"
 
-#~ msgid ""
-#~ "This is by design. It is better to place a pixel as soon as you get one. "
-#~ "Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. "
-#~ "It takes around 40 minutes to get a full 6/6 pixels, but it only takes "
-#~ "around 3 minutes to place 6 pixels if you place them as soon as possible."
-#~ msgstr ""
-#~ "Jest to zamierzone. Lepiej jest umieścić piksel, gdy tylko go "
-#~ "zdobędziesz. \"Kumulowanie\" pikseli ma na celu zapewnienie ci wsparcia, "
-#~ "jeśli na chwilę znikniesz z gry. Uzyskanie pełnych 6/6 pikseli zajmuje "
-#~ "około 3 minut, ale umieszczenie 6 pikseli zajmuje tylko około 10 sekund, "
-#~ "jeśli umieścisz je tak szybko, jak to możliwe."
+#~ msgid "This is by design. It is better to place a pixel as soon as you get one. Pixel \"stacking\" is meant to give you a bump if you go AFK for a bit. It takes around 40 minutes to get a full 6/6 pixels, but it only takes around 3 minutes to place 6 pixels if you place them as soon as possible."
+#~ msgstr "Jest to zamierzone. Lepiej jest umieścić piksel, gdy tylko go zdobędziesz. \"Kumulowanie\" pikseli ma na celu zapewnienie ci wsparcia, jeśli na chwilę znikniesz z gry. Uzyskanie pełnych 6/6 pikseli zajmuje około 3 minut, ale umieszczenie 6 pikseli zajmuje tylko około 10 sekund, jeśli umieścisz je tak szybko, jak to możliwe."
 
-#~ msgid ""
-#~ "A template is an image link that is posted in the template textbox in the "
-#~ "settings panel so you can place over it on the canvas. You may use a "
-#~ "regular image link to your pixel art, but many people use 3rd party tools "
-#~ "like <a href=\"https://charity.pxls.space\" target=\"_blank\">Charity</a> "
-#~ "or <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</"
-#~ "a> to turn pixel art into a fancier link. If you need to make pixel art "
-#~ "yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" "
-#~ "target=\"_blank\">Piskel</a> to create art to put into Charity or "
-#~ "Clueless."
-#~ msgstr ""
-#~ "Szablon to link do obrazu, który jest umieszczany w polu tekstowym "
-#~ "szablonu w panelu ustawień, dzięki czemu można go umieścić na płótnie. "
-#~ "Możesz użyć zwykłego linku do grafiki pikselowej, ale wiele osób korzysta "
-#~ "z narzędzi innych firm, takich jak <a href=\"https://charity.pxls.space\" "
-#~ "target=\"_blank\">Charity</a> lub <a href=\"https://discord.gg/"
-#~ "5MVDCq53vC\" target=\"blank\">Clueless</a>, aby zamienić grafikę "
-#~ "pikselową w bardziej wyszukany link. Jeśli chcesz samodzielnie stworzyć "
-#~ "grafikę pikselową, możesz użyć <a href=\"https://www.piskelapp.com/p/"
-#~ "create\" target=\"_blank\">Piskel</a>, aby utworzyć grafikę do "
-#~ "umieszczenia w Charity lub Clueless."
+#~ msgid "A template is an image link that is posted in the template textbox in the settings panel so you can place over it on the canvas. You may use a regular image link to your pixel art, but many people use 3rd party tools like <a href=\"https://charity.pxls.space\" target=\"_blank\">Charity</a> or <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a> to turn pixel art into a fancier link. If you need to make pixel art yourself, you can use <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a> to create art to put into Charity or Clueless."
+#~ msgstr "Szablon to link do obrazu, który jest umieszczany w polu tekstowym szablonu w panelu ustawień, dzięki czemu można go umieścić na płótnie. Możesz użyć zwykłego linku do grafiki pikselowej, ale wiele osób korzysta z narzędzi innych firm, takich jak <a href=\"https://charity.pxls.space\" target=\"_blank\">Charity</a> lub <a href=\"https://discord.gg/5MVDCq53vC\" target=\"blank\">Clueless</a>, aby zamienić grafikę pikselową w bardziej wyszukany link. Jeśli chcesz samodzielnie stworzyć grafikę pikselową, możesz użyć <a href=\"https://www.piskelapp.com/p/create\" target=\"_blank\">Piskel</a>, aby utworzyć grafikę do umieszczenia w Charity lub Clueless."
 
-#~ msgid ""
-#~ "The past canvases are featured on our <a href=\"https://pxls.space/"
-#~ "discord\" target=\"_blank\">Discord server</a>, or the 3rd party website "
-#~ "<a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, "
-#~ "which records timelapses and a lot of useful information on each canvas."
-#~ msgstr ""
-#~ "Dotychczasowe płótna są prezentowane na naszej stronie po zakończeniu "
-#~ "zabawy."
+#~ msgid "The past canvases are featured on our <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>, or the 3rd party website <a href=\"https://pxlsfiddle.com\" target=\"_blank\">PxlsFiddle</a>, which records timelapses and a lot of useful information on each canvas."
+#~ msgstr "Dotychczasowe płótna są prezentowane na naszej stronie po zakończeniu zabawy."
 
-#~ msgid ""
-#~ "Submit bugs to the #dev-and-bugs channel in the <a href=\"https://"
-#~ "pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have "
-#~ "found an exploit, please message one of the staff members privately "
-#~ "(through DMs)."
-#~ msgstr ""
-#~ "Zgłaszaj błędy na kanale #pixelki w <a href=\"https://discord.gg/"
-#~ "HYdYnGqfgd\" target=\"_blank\">serwerze Discord</a>. Jeśli znalazłeś "
-#~ "exploit, wyślij prywatną wiadomość do jednego z członków personelu (przez "
-#~ "DM)."
+#~ msgid "Submit bugs to the #dev-and-bugs channel in the <a href=\"https://pxls.space/discord\" target=\"_blank\">Discord server</a>. If you have found an exploit, please message one of the staff members privately (through DMs)."
+#~ msgstr "Zgłaszaj błędy na kanale #pixelki w <a href=\"https://discord.gg/HYdYnGqfgd\" target=\"_blank\">serwerze Discord</a>. Jeśli znalazłeś exploit, wyślij prywatną wiadomość do jednego z członków personelu (przez DM)."
 
 #~ msgid "Generator, progress checker, and monitor for Pxls templates"
 #~ msgstr "Generator, sprawdzanie postępu i monitorowanie szablonów Pxls"
@@ -2944,22 +3133,14 @@ msgstr "Uwaga"
 #~ msgid "online"
 #~ msgstr "Online"
 
-#~ msgid ""
-#~ "Staff have required you to change your username, this usually means your "
-#~ "name breaks one of our rules."
-#~ msgstr ""
-#~ "Zespół wymaga abyś zmienił nazwę, zazwyczaj oznacza to, że jest ona "
-#~ "niezgodna z regulaminem"
+#~ msgid "Staff have required you to change your username, this usually means your name breaks one of our rules."
+#~ msgstr "Zespół wymaga abyś zmienił nazwę, zazwyczaj oznacza to, że jest ona niezgodna z regulaminem"
 
 #~ msgid "Internal Server Error"
 #~ msgstr "Wewnętrzny błąd serwera"
 
-#~ msgid ""
-#~ "An unexpected error occurred while processing your request. Please try "
-#~ "again later or contact a developer."
-#~ msgstr ""
-#~ "Wystąpił nieoczekiwany błąd podczas przetwarzania Twojego żądania. "
-#~ "Spróbuj ponownie później lub skontaktuj się z deweloperem."
+#~ msgid "An unexpected error occurred while processing your request. Please try again later or contact a developer."
+#~ msgstr "Wystąpił nieoczekiwany błąd podczas przetwarzania Twojego żądania. Spróbuj ponownie później lub skontaktuj się z deweloperem."
 
 #~ msgid "Your Factions"
 #~ msgstr "Twoje frakcje"
@@ -3088,8 +3269,7 @@ msgstr "Uwaga"
 #~ msgstr "Pomyślnie zaktualizowano ustawienia frakcji."
 
 #~ msgid "Error updating faction settings. Please try again later."
-#~ msgstr ""
-#~ "Błąd podczas aktualizacji ustawień frakcji. Spróbuj ponownie później."
+#~ msgstr "Błąd podczas aktualizacji ustawień frakcji. Spróbuj ponownie później."
 
 #~ msgid "Save"
 #~ msgstr "Zapisz"
@@ -3254,8 +3434,7 @@ msgstr "Uwaga"
 #~ msgstr "Kody zapasowe"
 
 #~ msgid "Use these codes if you lose access to your authenticator."
-#~ msgstr ""
-#~ "Użyj tych kodów, jeśli utracisz dostęp do aplikacji uwierzytelniającej."
+#~ msgstr "Użyj tych kodów, jeśli utracisz dostęp do aplikacji uwierzytelniającej."
 
 #~ msgid "Keep them somewhere safe!"
 #~ msgstr "Przechowuj je w bezpiecznym miejscu!"
@@ -3278,622 +3457,11 @@ msgstr "Uwaga"
 #~ msgid "Copy Codes"
 #~ msgstr "Skopiuj kody"
 
-#~ msgid "Copied!"
-#~ msgstr "Skopiowano!"
-
 #~ msgid "Error enabling 2FA. Please try again."
 #~ msgstr "Błąd podczas włączania 2FA. Spróbuj ponownie."
 
 #~ msgid "Error disabling 2FA. Please try again."
 #~ msgstr "Błąd podczas wyłączania 2FA. Spróbuj ponownie."
 
-msgid "Polish"
-msgstr "Polski"
-
-#: /public/admin/admin.js
-msgid "Account"
-msgstr "Konto"
-
-#: /public/admin/admin.js
-msgid "Accounts that used the same IP (IPs shown as short hashes):"
-msgstr "Konta, które używały tego samego IP (adresy pokazane jako krótkie skróty):"
-
-#: /public/admin/admin.js
-msgid "Already handled"
-msgstr "Już załatwione"
-
-#: /public/admin/admin.js
-msgid "A new canvas report has been received."
-msgstr "Nowe zgłoszenie z płótna."
-
-#: /public/admin/admin.js
-msgid "A new chat report has been received."
-msgstr "Nowe zgłoszenie z czatu."
-
-#: /public/admin/admin.js
-msgid "Automatic (IP match)"
-msgstr "Automatyczne (to samo IP)"
-
-#: /public/admin/admin.js
-msgid "banned"
-msgstr "ban"
-
-#: /public/admin/admin.js
-msgid "Account banned"
-msgstr "Konto zbanowane"
-
-#: /public/admin/admin.js
-msgid "Canvas"
-msgstr "Płótno"
-
-#: /public/admin/admin.js
-msgid "Claim"
-msgstr "Przejmij"
-
-#: /public/admin/admin.js
-msgid "Claimed by"
-msgstr "Przejęte przez"
-
-#: /public/admin/admin.js
-msgid "Close…"
-msgstr "Zamknij…"
-
-#: /public/admin/admin.js
-msgid "Close report"
-msgstr "Zamknij zgłoszenie"
-
-#: /public/admin/admin.js
-msgid "Could not load the accounts."
-msgstr "Nie udało się wczytać kont."
-
-#: /public/admin/admin.js
-msgid "Could not load the reports."
-msgstr "Nie udało się wczytać zgłoszeń."
-
-#: /public/admin/admin.js
-msgid "Duplicate of another report"
-msgstr "Duplikat innego zgłoszenia"
-
-#: /public/admin/admin.js
-msgid "Earlier note"
-msgstr "Wcześniejsza notatka"
-
-#: /public/admin/admin.js
-msgid "IP"
-msgstr "IP"
-
-#: /public/admin/admin.js
-msgid "Joined"
-msgstr "Konto od"
-
-#: /public/admin/admin.js
-msgid "(message not found)"
-msgstr "(nie znaleziono wiadomości)"
-
-#: /public/admin/admin.js
-msgid "No closed reports."
-msgstr "Brak zamkniętych zgłoszeń."
-
-#: /public/admin/admin.js
-msgid "No data."
-msgstr "Brak danych."
-
-#: /public/admin/admin.js
-msgid "No open reports."
-msgstr "Brak otwartych zgłoszeń."
-
-#: /public/admin/admin.js
-msgid "No other account used the same IP."
-msgstr "Żadne inne konto nie używało tego IP."
-
-#: /public/admin/admin.js
-msgid "No rule broken"
-msgstr "Bez naruszenia zasad"
-
-#: /public/admin/admin.js
-msgid "Open reports"
-msgstr "Otwórz zgłoszenia"
-
-#: /public/admin/admin.js
-msgid "permanent ban"
-msgstr "ban na stałe"
-
-#: /public/admin/admin.js
-msgid "Refresh"
-msgstr "Odśwież"
-
-#: /public/admin/admin.js
-msgid "Release"
-msgstr "Zwolnij"
-
-#: /public/admin/admin.js
-msgid "Reopen"
-msgstr "Otwórz ponownie"
-
-#: /public/admin/admin.js
-msgid "Reported"
-msgstr "Zgłoszone konto"
-
-#: /public/admin/admin.js
-msgid "Reported by"
-msgstr "Zgłasza"
-
-#: /public/admin/admin.js
-msgid "Chat filter"
-msgstr "Filtr czatu"
-
-#: /public/admin/admin.js
-msgid "Same IP"
-msgstr "To samo IP"
-
-#: /public/admin/admin.js
-msgid "Show on the canvas"
-msgstr "Pokaż na płótnie"
-
-#: /public/admin/admin.js
-msgid "Take over"
-msgstr "Przejmij od innego moda"
-
-#: /public/admin/admin.js
-msgid "The reported pixel has been painted over since."
-msgstr "Zgłoszony piksel został już zamalowany."
-
-#: /public/admin/admin.js
-msgid "(this account)"
-msgstr "(to konto)"
-
-#: /public/admin/admin.js
-msgid "What was done? (required)"
-msgstr "Co zostało zrobione? (wymagane)"
-
-#: /public/admin/admin.js
-msgid "Open"
-msgstr "Otwarte"
-
-#: /public/admin/admin.js
-msgid "Closed"
-msgstr "Zamknięte"
-
-#: /public/include/template.js
-msgid "This is not a link to an image. Paste an image address (starting with https://) or choose a file from your computer."
-msgstr "To nie jest link do obrazka. Wklej adres obrazka (zaczyna się od https://) albo wybierz plik z komputera."
-
-#: /public/include/template.js
-msgid "Could not load the template image:"
-msgstr "Nie udało się wczytać obrazka szablonu:"
-
-#: /public/admin/admin.js
-msgid "Repeats"
-msgstr "Powtarza się"
-
-#: /public/admin/admin.js
-msgid "days"
-msgstr "dni"
-
-#: /public/admin/admin.js
-msgid "First time"
-msgstr "Pierwszy raz"
-
-#: /public/admin/admin.js
-msgid "Days together"
-msgstr "Dni razem"
-
-#: /public/admin/admin.js
-msgid "90 days"
-msgstr "90 dni"
-
-#: /public/admin/admin.js
-msgid "30 days"
-msgstr "30 dni"
-
-#: /public/admin/admin.js
-msgid "1 year"
-msgstr "1 rok"
-
-#: /public/admin/admin.js
-msgid "No expiry"
-msgstr "Bez końca"
-
-#: /public/admin/admin.js
-msgid "API tokens"
-msgstr "Tokeny API"
-
-#: /public/admin/admin.js
-msgid "Name, e.g. laptop"
-msgstr "Nazwa, np. laptop"
-
-#: /public/admin/admin.js
-msgid "Create token"
-msgstr "Utwórz token"
-
-#: /public/admin/admin.js
-msgid "Copy"
-msgstr "Kopiuj"
-
-#: /public/admin/admin.js
-msgid "Copied"
-msgstr "Skopiowano"
-
-#: /public/admin/admin.js
-msgid "Copy the token now. It will not be shown again."
-msgstr "Skopiuj token teraz. Nie pokażemy go ponownie."
-
-#: /public/admin/admin.js
-msgid "In a terminal: pixelki login, then paste the token."
-msgstr "W terminalu: pixelki login, potem wklej token."
-
-#: /public/admin/admin.js
-msgid "revoked"
-msgstr "unieważniony"
-
-#: /public/admin/admin.js
-msgid "expired"
-msgstr "wygasł"
-
-#: /public/admin/admin.js
-msgid "Revoke"
-msgstr "Unieważnij"
-
-#: /public/admin/admin.js
-msgid "Could not load the tokens."
-msgstr "Nie udało się wczytać tokenów."
-
-#: /public/admin/admin.js
-msgid "No active tokens."
-msgstr "Brak aktywnych tokenów."
-
-#: /public/admin/admin.js
-msgid "Name"
-msgstr "Nazwa"
-
-#: /public/admin/admin.js
-msgid "Owner"
-msgstr "Właściciel"
-
-#: /public/admin/admin.js
-msgid "Created"
-msgstr "Utworzony"
-
-#: /public/admin/admin.js
-msgid "Expires"
-msgstr "Wygasa"
-
-#: /public/admin/admin.js
-msgid "Last used"
-msgstr "Ostatnio użyty"
-
-#: /public/admin/admin.js
-msgid "All staff"
-msgstr "Cała ekipa"
-
-#: /public/admin/admin.js
-msgid "A token lets the pixelki terminal tool act as you, with your permissions, for mod actions only. Keep it secret and revoke it if it leaks."
-msgstr "Token pozwala narzędziu pixelki w terminalu działać w Twoim imieniu, z Twoimi uprawnieniami, tylko przy akcjach moderacji. Nie pokazuj go nikomu i unieważnij, jeśli wycieknie."
-
-#: /public/include/user.js
-msgid "less than a minute"
-msgstr "niecała minuta"
-
-#: /public/include/user.js
-msgid "day"
-msgstr "dzień"
-
-#: /public/include/user.js
-msgid "hr"
-msgstr "godz."
-
-#: /public/include/user.js
-msgid "min"
-msgstr "min"
-
-#: /public/include/user.js
-msgid "Time left:"
-msgstr "Zostało:"
-
-#: /public/include/user.js
-msgid "Your ban was lifted. You can place pixels again."
-msgstr "Blokada została zdjęta. Możesz znowu stawiać piksele."
-
-#: /public/include/user.js
-msgid "Your ban has ended. You can place pixels again."
-msgstr "Blokada minęła. Możesz znowu stawiać piksele."
-
-#: /public/include/user.js
-msgid "Your pixels placed shortly before the ban were undone (last ${rollback})."
-msgstr "Piksele postawione tuż przed blokadą zostały cofnięte (ostatnie ${rollback})."
-
-#: /public/include/user.js
-msgid "Account blocked"
-msgstr "Konto zablokowane"
-
-#: /public/include/place.js
-msgid "Deselect color (Esc)"
-msgstr "Odznacz kolor (Esc)"
-
-#: /public/admin/admin.js
-msgid "7 days"
-msgstr "7 dni"
-
-#: /public/admin/admin.js
-msgid "1 day"
-msgstr "1 dzień"
-
-#: /public/admin/admin.js
-msgid "Until lifted"
-msgstr "Do odwołania"
-
-#: /public/admin/admin.js
-msgid "until lifted"
-msgstr "do odwołania"
-
-#: /public/admin/admin.js
-msgid "IP bans"
-msgstr "Bany IP"
-
-#: /public/admin/admin.js
-msgid "Ban this IP"
-msgstr "Zbanuj to IP"
-
-#: /public/admin/admin.js
-msgid "IP code, e.g. 1a2b3c4d"
-msgstr "Kod IP, np. 1a2b3c4d"
-
-#: /public/admin/admin.js
-msgid "Reason (required)"
-msgstr "Powód (wymagany)"
-
-#: /public/admin/admin.js
-msgid "Ban IP"
-msgstr "Zbanuj IP"
-
-#: /public/admin/admin.js
-msgid "Accounts that used this IP:"
-msgstr "Konta, które używały tego IP:"
-
-#: /public/admin/admin.js
-msgid "No player account has used this IP code."
-msgstr "Żadne konto gracza nie używało tego kodu IP."
-
-#: /public/admin/admin.js
-msgid "active"
-msgstr "aktywny"
-
-#: /public/admin/admin.js
-msgid "lifted"
-msgstr "zdjęty"
-
-#: /public/admin/admin.js
-msgid "Lift"
-msgstr "Zdejmij"
-
-#: /public/admin/admin.js
-msgid "Could not load the IP bans."
-msgstr "Nie udało się wczytać banów IP."
-
-#: /public/admin/admin.js
-msgid "No IP bans."
-msgstr "Brak banów IP."
-
-#: /public/admin/admin.js
-msgid "Banned by"
-msgstr "Kto zbanował"
-
-#: /public/admin/admin.js
-msgid "Until"
-msgstr "Do kiedy"
-
-#: /public/admin/admin.js
-msgid "Accounts caught"
-msgstr "Złapane konta"
-
-#: /public/admin/admin.js
-msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
-msgstr "Każde konto, które połączy się z zablokowanego IP, dostaje bana do końca bana IP. Jego piksele z ostatnich 48 godzin są cofane i powstaje zgłoszenie. Konta ekipy nie są objęte. Zdjęcie bana IP nie odbanowuje kont, które złapał."
-
-#: /public/admin/admin.js
-msgid "Author"
-msgstr "Autor"
-
-#: /public/include/templateGallery.js
-msgid "Copy link"
-msgstr "Kopiuj link"
-
-#: /public/include/templateGallery.js
-msgid "Copy this link:"
-msgstr "Skopiuj ten link:"
-
-#: /public/include/templateGallery.js /public/admin/admin.js
-msgid "Could not load the templates."
-msgstr "Nie udało się wczytać szablonów."
-
-#: /public/include/template.js
-msgid "Could not open the template:"
-msgstr "Nie udało się otworzyć szablonu:"
-
-#: /public/include/templateGallery.js
-msgid "Could not read the template image."
-msgstr "Nie udało się odczytać obrazka szablonu."
-
-#: /views/index.handlebars /public/include/templateGallery.js /public/admin/admin.js
-msgid "Templates"
-msgstr "Szablony"
-
-#: /public/admin/admin.js
-msgid "Image"
-msgstr "Obrazek"
-
-#: /public/include/templateGallery.js
-msgid "Link copied. Paste it in chat, on Discord or on stream."
-msgstr "Link skopiowany. Wklej go na czacie, na Discordzie albo na streamie."
-
-#: /public/admin/admin.js
-msgid "Nothing here."
-msgstr "Nic tu nie ma."
-
-#: /public/admin/admin.js
-msgid "Open the image"
-msgstr "Otwórz obrazek"
-
-#: /public/include/templateGallery.js
-msgid "Put this template on your canvas"
-msgstr "Pokaż ten szablon na swoim płótnie"
-
-#: /public/include/templateGallery.js
-msgid "Reason:"
-msgstr "Powód:"
-
-#: /public/admin/admin.js
-msgid "Reason (the author sees it)"
-msgstr "Powód (autor go zobaczy)"
-
-#: /public/include/templateGallery.js
-msgid "Save position"
-msgstr "Zapisz pozycję"
-
-#: /public/include/templateGallery.js
-msgid "Show"
-msgstr "Pokaż"
-
-#: /public/admin/admin.js
-msgid "shown at"
-msgstr "wyświetlany w"
-
-#: /public/admin/admin.js
-msgid "Show on canvas"
-msgstr "Pokaż na płótnie"
-
-#: /public/admin/admin.js
-msgid "Take down"
-msgstr "Zdejmij"
-
-#: /public/include/templateGallery.js /public/admin/admin.js
-msgid "Taken down"
-msgstr "Zdjęty"
-
-#: /public/include/templateGallery.js
-msgid "Template link"
-msgstr "Link do szablonu"
-
-#: /public/include/uiHelper.js
-msgid "Template link opened."
-msgstr "Otwarto link do szablonu."
-
-#: /public/include/uiHelper.js
-msgid "Template pasted."
-msgstr "Szablon wklejony."
-
-#: /public/include/templateGallery.js
-msgid "There is no template on the canvas."
-msgstr "Na płótnie nie ma szablonu."
-
-#: /public/include/uiHelper.js
-msgid "This link has no template."
-msgstr "Ten link nie zawiera szablonu."
-
-#: /public/include/templateGallery.js
-msgid "Too many attempts, try again in a few minutes."
-msgstr "Za dużo prób, spróbuj za kilka minut."
-
-#: /public/include/templateGallery.js
-msgid "Your template"
-msgstr "Twój szablon"
-
-#: /public/include/uiHelper.js
-msgid "Template pasted. To share it, use Copy link in the Templates panel."
-msgstr "Szablon wklejony. Żeby go udostępnić, kliknij Kopiuj link w panelu Szablony."
-
-#: /public/include/chat.js
-msgid "This is a file. Use Copy link in the Templates panel and paste the link here."
-msgstr "To jest plik. Kliknij Kopiuj link w panelu Szablony i wklej tu link."
-
-#: /views/index.handlebars
-msgid "To share your template, use Copy link in the Templates panel (<i class=\"fas fa-images\"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template."
-msgstr "Żeby udostępnić szablon, kliknij Kopiuj link w panelu Szablony (<i class=\"fas fa-images\"></i> w lewym górnym rogu). <kbd>Ctrl</kbd>+<kbd>V</kbd> na płótnie wkleja obrazek albo link jako szablon."
-
-#: /public/include/templateShare.js
-msgid "This template is a file from your computer. Sign in to share it as a link."
-msgstr "Ten szablon to plik z Twojego komputera. Zaloguj się, żeby udostępnić go jako link."
-
-#: /public/include/templateShare.js
-msgid "Your account cannot share templates."
-msgstr "Twoje konto nie może udostępniać szablonów."
-
-#: /public/include/templateShare.js
-msgid "The image file is too big to share (at most {n} KB). Use a smaller image, e.g. pixel art at 1 pixel per square."
-msgstr "Plik obrazka jest za duży, żeby go udostępnić (najwyżej {n} KB). Użyj mniejszego obrazka, np. pixel artu w skali 1 piksel na kratkę."
-
-#: /public/include/templateShare.js
-msgid "Position saved. The link opens the template there now."
-msgstr "Pozycja zapisana. Link otwiera teraz szablon w tym miejscu."
-
-#: /public/include/templateShare.js
-msgid "Link deleted."
-msgstr "Link usunięty."
-
-#: /public/include/templateShare.js
-msgid "Delete link"
-msgstr "Usuń link"
-
-#: /public/include/templateShare.js
-msgid "Delete the link to \"{title}\"? Anyone who has it will no longer be able to open it."
-msgstr "Usunąć link do „{title}”? Nikt, kto go ma, już go nie otworzy."
-
-#: /public/include/templateShare.js
-msgid "The link will open the template where it is on your canvas now"
-msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie"
-
-#: /public/include/templateShare.js
-msgid "Taken down by moderators"
-msgstr "Zdjęty przez moderację"
-
-#: /public/include/templateShare.js
-msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
-msgstr "Wklej obrazek albo link na płótnie (Ctrl+V) albo upuść na nie obrazek. Potem skopiuj link i wyślij go innym."
-
-#: /public/include/templateShare.js
-msgid "A file from your computer: copying the link uploads it, so others can open it."
-msgstr "Plik z Twojego komputera: skopiowanie linku wysyła go na serwer, żeby inni mogli go otworzyć."
-
-#: /public/include/templateShare.js
-msgid "Copy the link and send it to others: it opens this template in the same place."
-msgstr "Skopiuj link i wyślij go innym: otworzy ten szablon w tym samym miejscu."
-
-#: /public/include/templateShare.js
-msgid "Your links"
-msgstr "Twoje linki"
-
-#: /public/include/templateShare.js
-msgid "Links to files from your computer appear here, so you can copy them again, move or delete them."
-msgstr "Tu pojawiają się linki do plików z Twojego komputera. Możesz je skopiować ponownie, przesunąć albo usunąć."
-
-#: /public/include/templateShare.js
-msgid "Could not load your links."
-msgstr "Nie udało się wczytać Twoich linków."
-
-#: /public/admin/admin.js
-msgid "Shared"
-msgstr "Udostępnione"
-
-#: /public/admin/admin.js
-msgid "Shared templates"
-msgstr "Udostępnione szablony"
-
-#: /public/admin/admin.js
-msgid "Restore"
-msgstr "Przywróć"
-
-#: /public/admin/admin.js
-msgid "Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why."
-msgstr "Szablony, które gracze udostępnili jako pliki z komputera, od najnowszych. Linki działają od razu, nic nie jest sprawdzane. Zdejmij link, jeśli ktoś go nadużywa: przestanie się otwierać, a autor dostanie powód."
-
-#: /public/include/template.js
-msgid "This template link is not complete. Ask for the link again."
-msgstr "Ten link do szablonu jest niepełny. Poproś o link jeszcze raz."
-
-#: /public/include/templateShare.js
-msgid "The link will open the template where it is on your canvas now, in your template style"
-msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie, w Twoim stylu szablonu"
-
-#: /public/include/templateShare.js
-msgid "This template link no longer works. Add the image again and copy a new link."
-msgstr "Ten link do szablonu już nie działa. Dodaj obrazek jeszcze raz i skopiuj nowy link."
+#~ msgid "The link will open the template where it is on your canvas now"
+#~ msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie"

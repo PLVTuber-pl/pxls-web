@@ -477,3 +477,123 @@ html.embedded #login-overlay {
 .palette-button.deselect-button:not(.active) {
     visibility: hidden;
 }
+
+/* --- Templates panel (copy link, own links) ----------------------------------- */
+.plvtuber-templates {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+.plvtuber-templates h4 {
+    margin: 0 0 4px;
+}
+.plvtuber-templates p {
+    margin: 0;
+}
+.plvtuber-template-current {
+    padding: 12px;
+    border: 1px solid var(--button-border-color, rgba(128, 128, 128, 0.35));
+    border-radius: var(--plvt-radius-sm, 8px);
+}
+.plvtuber-template-current .plvtuber-template-actions {
+    margin-top: 8px;
+}
+.plvtuber-template-mine h4 {
+    margin-bottom: 8px;
+}
+/* the one main action: copy the link to the template on the canvas */
+.plvtuber-templates .text-button.plvtuber-template-primary {
+    background: var(--plvt-accent, #535bf2);
+    border-color: var(--plvt-accent, #535bf2);
+    color: #fff;
+}
+.plvtuber-template-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.plvtuber-template-card {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid var(--button-border-color, rgba(128, 128, 128, 0.35));
+    border-radius: var(--plvt-radius-sm, 8px);
+}
+.plvtuber-template-card.on-canvas {
+    border-color: var(--plvt-accent, #535bf2);
+    box-shadow: 0 0 0 1px var(--plvt-accent, #535bf2);
+}
+.plvtuber-template-thumb {
+    flex: 0 0 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    /* checkerboard, so transparent parts show */
+    background: repeating-conic-gradient(rgba(128, 128, 128, 0.25) 0% 25%, transparent 0% 50%) 50% / 12px 12px;
+    overflow: hidden;
+}
+.plvtuber-template-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+}
+.plvtuber-template-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.plvtuber-template-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.plvtuber-template-meta,
+.plvtuber-template-reason {
+    font-size: 0.85em;
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+}
+.plvtuber-template-status {
+    align-self: flex-start;
+    font-size: 0.8em;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.18);
+}
+.plvtuber-template-status.status-hidden {
+    background: rgba(211, 47, 47, 0.18);
+}
+.plvtuber-template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+/* --- short notes at the bottom (template pasted, link copied) ----------------- */
+#plvtuber-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 120px;
+    z-index: 1000;
+    max-width: min(480px, 90vw);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(26, 26, 27, 0.92);
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, 12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#plvtuber-toast.shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

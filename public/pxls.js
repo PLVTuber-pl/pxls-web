@@ -41,6 +41,7 @@ window.App = (function() {
   const { user } = require('./include/user');
   const { nativeNotifications } = require('./include/nativeNotifications');
   const { notifications } = require('./include/notifications');
+  const { templateShare } = require('./include/templateShare');
   const { chromeOffsetWorkaround } = require('./include/chromeOffsetWorkaround');
   const { modal } = require('./include/modal');
 
@@ -59,6 +60,7 @@ window.App = (function() {
   user.init(instaban);
   nativeNotifications.init();
   notifications.init();
+  templateShare.init();
   chat.init();
   chromeOffsetWorkaround.init();
   // and here we finally go...

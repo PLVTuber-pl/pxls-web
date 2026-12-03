@@ -295,3 +295,39 @@
     align-items: center;
     gap: 6px;
 }
+
+/* PLVTuber: shared templates (take links down) */
+.admin-templates-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+.admin-templates-tabs .text-button.active {
+    background: var(--plvt-accent, #535bf2);
+    border-color: var(--plvt-accent, #535bf2);
+    color: #fff;
+}
+.admin-templates-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 6px;
+    background: repeating-conic-gradient(rgba(128, 128, 128, 0.25) 0% 25%, transparent 0% 50%) 50% / 12px 12px;
+}
+.admin-templates-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+}
+.admin-templates-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: stretch;
+}
+.admin-templates-list td {
+    vertical-align: top;
+}

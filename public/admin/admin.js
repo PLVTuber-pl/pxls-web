@@ -1006,6 +1006,158 @@
       deinit: self.deinit
     };
   })();
+  // PLVTuber: shared templates (#tpl= links). There is no review: players share as they like, and
+  // staff look through what was shared lately and take a link down when it is abused (the author
+  // is told why; ban them as for anything else).
+  const templates = (function () {
+    const TABS = [
+      { status: 'active', label: () => __('Shared') },
+      { status: 'hidden', label: () => __('Taken down') }
+    ];
+    const self = {
+      modalEl: null,
+      bodyEl: null,
+      status: 'active',
+      list: [],
+      counts: {},
+      loading: false,
+      button: function () {
+        const button = crel('button', { class: 'text-button admin-reports-button', type: 'button' },
+          crel('i', { class: 'fas fa-images' }), ' ', __('Templates'));
+        button.addEventListener('click', () => self.open());
+        return button;
+      },
+      open: function () {
+        self.bodyEl = crel('div', { class: 'admin-reports admin-templates' });
+        self.modalEl = admin.modal.buildDom(crel('h2', { class: 'modal-title' }, __('Shared templates')), self.bodyEl);
+        self.modalEl.classList.add('admin-reports-modal');
+        admin.modal.show(self.modalEl, { closeExisting: true }).on($.modal.AFTER_CLOSE, function () {
+          self.modalEl = null;
+          self.bodyEl = null;
+        });
+        self.fetch();
+      },
+      deinit: function () {
+        if (self.modalEl) admin.modal.closeAll();
+        self.modalEl = null;
+        self.bodyEl = null;
+      },
+      fail: function (xhr) {
+        admin.modal.showText(xhr.responseText || __('Something went wrong! Perhaps insufficient permissions?'), { modalOpts: { closeExisting: false } });
+      },
+      fetch: function () {
+        self.loading = true;
+        self.render();
+        $.getJSON('/admin/templates', { status: self.status }).done(function (data) {
+          self.list = data.templates || [];
+          self.counts = data.counts || {};
+        }).fail(function () {
+          self.list = null;
+        }).always(function () {
+          self.loading = false;
+          self.render();
+        });
+      },
+      formatTime: function (seconds) {
+        if (!seconds) return '';
+        return new Date(seconds * 1000).toLocaleString('pl-PL', {
+          timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      },
+      act: function (action, t, reason, button) {
+        button.disabled = true;
+        $.post('/admin/templates/' + action, { id: t.id, reason: reason || '' }).done(function () {
+          self.fetch();
+        }).fail(function (xhr) {
+          button.disabled = false;
+          self.fail(xhr);
+        });
+      },
+      takeDown: function (t, button) {
+        // a reason the author will read; one line
+        const input = crel('input', { type: 'text', class: 'admin-tokens-name', maxlength: '200', placeholder: __('Reason (the author sees it)') });
+        input.addEventListener('keydown', e => e.stopPropagation());
+        const go = crel('button', { class: 'text-button dangerous-button', type: 'submit' }, __('Take down'));
+        const form = crel('form', { class: 'admin-tokens-create' }, input, go);
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!input.value.trim()) return input.focus();
+          self.act('hide', t, input.value.trim(), go);
+        });
+        button.replaceWith(form);
+        input.focus();
+      },
+      showOnCanvas: function (t) {
+        if (!admin.template || !admin.template.usePublished) return;
+        admin.modal.closeAll();
+        admin.template.usePublished(t, {}, true);
+      },
+      row: function (t) {
+        const show = crel('button', { class: 'text-button', type: 'button' }, __('Show on canvas'));
+        show.addEventListener('click', () => self.showOnCanvas(t));
+        const actions = [show];
+        if (t.status === 'active') {
+          const hide = crel('button', { class: 'text-button dangerous-button', type: 'button' }, __('Take down'));
+          hide.addEventListener('click', () => self.takeDown(t, hide));
+          actions.push(hide);
+        } else {
+          const restore = crel('button', { class: 'text-button', type: 'button' }, __('Restore'));
+          restore.addEventListener('click', () => self.act('restore', t, '', restore));
+          actions.push(restore);
+        }
+        const shown = t.width > 0 ? t.width : t.imageWidth;
+        return crel('tr',
+          crel('td', crel('a', { href: t.image, target: '_blank', rel: 'noopener', class: 'admin-templates-thumb', title: __('Open the image') },
+            crel('img', { src: t.image, alt: '' }))),
+          crel('td',
+            crel('strong', t.title), crel('br'),
+            crel('span', { class: 'admin-reports-muted' },
+              `${t.imageWidth} × ${t.imageHeight} px, ${__('shown at')} ${shown} px, (${t.x}, ${t.y})`)),
+          crel('td', t.author, crel('br'), crel('span', { class: 'admin-reports-muted' }, self.formatTime(t.createdAt))),
+          t.status === 'hidden'
+            ? crel('td', t.reason || '', crel('br'), crel('span', { class: 'admin-reports-muted' }, (t.hiddenBy || '') + ' ' + self.formatTime(t.hiddenAt)))
+            : null,
+          crel('td', crel('div', { class: 'admin-templates-actions' }, actions)));
+      },
+      render: function () {
+        if (!self.bodyEl) return;
+        const tabs = crel('div', { class: 'admin-templates-tabs' }, TABS.map(tab => {
+          const n = self.counts[tab.status];
+          const b = crel('button', { class: 'text-button' + (tab.status === self.status ? ' active' : ''), type: 'button' },
+            tab.label() + (n ? ` (${n})` : ''));
+          b.addEventListener('click', () => {
+            self.status = tab.status;
+            self.fetch();
+          });
+          return b;
+        }));
+        let list;
+        if (self.list === null) {
+          list = crel('p', { class: 'admin-reports-muted' }, __('Could not load the templates.'));
+        } else if (!self.list.length) {
+          list = crel('p', { class: 'admin-reports-muted' }, self.loading ? __('Loading...') : __('Nothing here.'));
+        } else {
+          list = crel('table', { class: 'admin-reports-alts admin-templates-list' },
+            crel('thead', crel('tr',
+              crel('th', __('Image')),
+              crel('th', __('Template')),
+              crel('th', __('Author')),
+              self.status === 'hidden' ? crel('th', __('Taken down')) : null,
+              crel('th'))),
+            crel('tbody', self.list.map(self.row)));
+        }
+        self.bodyEl.textContent = '';
+        crel(self.bodyEl,
+          crel('p', { class: 'admin-reports-muted' }, __('Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why.')),
+          tabs,
+          list);
+      }
+    };
+    return {
+      button: self.button,
+      deinit: self.deinit
+    };
+  })();
   const panel = (function () {
     const self = {
       elements: {
@@ -1018,6 +1170,7 @@
           $('<div>').append(
             admin.user.hasPermission('reports.view') ? reports.button() : '',
             admin.user.hasPermission('reports.view') ? ipBans.button() : '',
+            admin.user.hasPermission('templates.moderate') ? templates.button() : '',
             admin.user.hasPermission('apitokens.use') ? apiTokens.button() : '',
             // first do the checkboxes
             $.map(
@@ -1171,6 +1324,7 @@
     reports.deinit();
     apiTokens.deinit();
     ipBans.deinit();
+    templates.deinit();
     panel.deinit();
     lookup.deinit();
   };

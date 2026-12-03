@@ -230,7 +230,9 @@ const user = (function() {
               user: user,
               modal: modal,
               lookup: lookup,
-              chat: chat
+              chat: chat,
+              // PLVTuber: the template review dialog shows a template on the canvas
+              template: require('./template').template
             }, admin => { self.admin = admin; });
           });
         } else if (window.deInitAdmin) {

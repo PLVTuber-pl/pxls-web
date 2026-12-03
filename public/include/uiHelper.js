@@ -425,6 +425,47 @@ const uiHelper = (function() {
         self.handleFileUrl(url);
       }, false);
 
+      // PLVTuber: Ctrl+V on the canvas sets the template: an image (copied from a page or a
+      // screenshot), an image address, or a canvas link with a template (e.g. from the gallery).
+      document.addEventListener('paste', event => {
+        const target = event.target;
+        if (target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.nodeName) || target.isContentEditable)) return;
+        const data = event.clipboardData;
+        if (!data) return;
+        const file = Array.from(data.files || []).find(f => ['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(f.type));
+        if (file) {
+          event.preventDefault();
+          const reader = new FileReader();
+          reader.onload = () => {
+            self.handleFileUrl(reader.result);
+            self.toast(__('Template pasted. To share it, use Copy link in the Templates panel.'));
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+        const text = (data.getData('text/plain') || '').trim();
+        if (!/^https?:\/\/\S+$/i.test(text)) return;
+        event.preventDefault();
+        let url;
+        try {
+          url = new URL(text);
+        } catch (e) {
+          return;
+        }
+        if (url.origin === window.location.origin) {
+          const hash = new URLSearchParams(url.hash.substring(1));
+          if (url.pathname === '/' && (hash.has('tpl') || hash.has('template'))) {
+            window.location.hash = url.hash;
+            self.toast(__('Template link opened.'));
+          } else {
+            self.toast(__('This link has no template.'));
+          }
+          return;
+        }
+        self.handleFileUrl(text);
+        self.toast(__('Template pasted.'));
+      });
+
       self.elements.dragDropExit.click(() => {
         self.elements.dragDropTarget.hide();
         self.elements.dragDrop.fadeOut(200);
@@ -826,6 +867,21 @@ const uiHelper = (function() {
      * Handles a file URL either through drag-and-drop or the file browser.
      * @param {string} url The file URL.
      */
+    /**
+     * PLVTuber: a short note at the bottom of the screen that fades by itself.
+     * @param {string} text What to say.
+     */
+    toast(text) {
+      let el = document.getElementById('plvtuber-toast');
+      if (!el) {
+        el = crel('div', { id: 'plvtuber-toast', role: 'status', 'aria-live': 'polite' });
+        document.body.appendChild(el);
+      }
+      el.textContent = text;
+      el.classList.add('shown');
+      clearTimeout(self._toastTimer);
+      self._toastTimer = setTimeout(() => el.classList.remove('shown'), 3500);
+    },
     handleFileUrl(url) {
       template.placeInView(url, { convertMode: 'nearestCustom' });
     },
@@ -905,6 +961,8 @@ const uiHelper = (function() {
     },
     prettifyRange: self.prettifyRange,
     handleFile: self.handleFile,
+    handleFileUrl: self.handleFileUrl,
+    toast: self.toast,
     animateMainBubble: self.animateMainBubble
   };
 })();

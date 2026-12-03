@@ -424,6 +424,17 @@ const board = (function() {
         }
       }
     },
+    /** PLVTuber: #tpl=CODE (a shared template), optionally moved by ox, oy, tw. */
+    openPublishedFromQuery: function() {
+      // Read the address itself: while a new hash is applied, query still holds the previous
+      // template's ox/oy for a moment.
+      const params = new URLSearchParams(window.location.hash.substring(1) + '&' + window.location.search.substring(1));
+      const num = (name) => {
+        const v = params.get(name);
+        return v == null || v === '' ? null : parseFloat(v);
+      };
+      template.loadPublished(params.get('tpl'), { x: num('ox'), y: num('oy'), width: num('tw') }, params.get('x') == null);
+    },
     init: function() {
       query = require('./query').query;
 
@@ -454,6 +465,10 @@ const board = (function() {
             break;
           case 'convert':
             template.queueUpdate({ convert: newValue });
+            break;
+          case 'tpl':
+            // PLVTuber: short link to a shared template
+            if (!nullish) self.openPublishedFromQuery();
             break;
         }
       });
@@ -536,6 +551,7 @@ const board = (function() {
             convertMode: query.get('convert')
           });
         }
+        if (query.get('tpl')) self.openPublishedFromQuery();
         let spin = parseFloat(query.get('spin'));
         if (spin) { // SPIN SPIN SPIN!!!!
           spin = 360 / (spin * 1000);

@@ -127,7 +127,10 @@ const chat = (function() {
             const isSameOrigin = location.origin && url.origin && location.origin === url.origin;
             if (isSameOrigin && !isNaN(coordsX) && !isNaN(coordsY) && board.validateCoordinates(coordsX, coordsY)) {
               const scale = parseFloat(getParam('scale'));
-              return self._makeCoordinatesElement(url.toString(), coordsX, coordsY, isNaN(scale) ? 20 : scale, getParam('template'), getParam('title'));
+              // PLVTuber: a shared template link (#tpl=CODE) counts as a template link too
+              const tpl = getParam('tpl');
+              const tmpl = getParam('template') || (tpl && /^[A-Za-z0-9]{10}$/.test(tpl) ? `#${tpl}` : null);
+              return self._makeCoordinatesElement(url.toString(), coordsX, coordsY, isNaN(scale) ? 20 : scale, tmpl, getParam('title'));
             } else {
               return self._makeLinkElement(node.url);
             }
@@ -485,7 +488,8 @@ const chat = (function() {
 
         if (decoded.includes('data:image')) {
           allowSend = false;
-          self.showHint(__('Please upload your template image to a third-party image host.'), true);
+          // PLVTuber: a file from the computer gets a link in the Templates panel
+          self.showHint(__('This is a file. Use Copy link in the Templates panel and paste the link here.'), true);
         } else if (!userCanPostLink(trimmed)) {
           if (!self.sendLinkToStaff) {
             allowSend = false;
@@ -1655,8 +1659,10 @@ const chat = (function() {
     },
     _makeCoordinatesElement: (raw, x, y, scale, template, title) => {
       let text = `(${x}, ${y}${scale != null ? `, ${scale}x` : ''})`;
-      if (template != null && template.length >= 11) { // we have a template, should probably make that known
-        let tmplName = settings.chat.links.templates.preferurls.get() !== true && title && title.trim() ? title : template;
+      // PLVTuber: "#CODE" stands for a shared template (a #tpl= link)
+      const isShared = template != null && /^#[A-Za-z0-9]{10}$/.test(template);
+      if (template != null && (template.length >= 11 || isShared)) { // we have a template, should probably make that known
+        let tmplName = (isShared || settings.chat.links.templates.preferurls.get() !== true) && title && title.trim() ? title : template;
         try {
           tmplName = decodeURIComponent(tmplName);
         } catch (e) {

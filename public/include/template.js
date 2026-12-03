@@ -2,6 +2,7 @@ const { settings } = require('./settings');
 let board;
 let query;
 let uiHelper;
+let modal;
 
 // here all the template stuff happens
 module.exports.template = (function() {
@@ -76,6 +77,8 @@ module.exports.template = (function() {
       style: undefined
     },
     options: {},
+    // PLVTuber: the shared template on the canvas ({ id, x, y, width, title }), null for any other
+    published: null,
     initCORS: function(base, param) {
       self.corsProxy.base = base;
       self.corsProxy.param = param;
@@ -95,7 +98,9 @@ module.exports.template = (function() {
         return null;
       }
 
-      if (url.protocol === 'data:' || self.corsProxy.safeHosts.some(h => url.hostname.endsWith(h))) {
+      // PLVTuber: this site's own images (shared templates) never go through the proxy; the
+      // host check alone missed them when the site runs on a port (location.host has it).
+      if (url.protocol === 'data:' || url.origin === window.location.origin || self.corsProxy.safeHosts.some(h => url.hostname.endsWith(h))) {
         // this url definitely doesn't need proxying
         return url.href;
       } else {
@@ -146,7 +151,9 @@ module.exports.template = (function() {
 
         fetch(source, {
           method: 'GET',
-          credentials: 'omit'
+          // PLVTuber: cookies only go to this site (a link staff took down still opens for its
+          // author and staff); other hosts still get none.
+          credentials: 'same-origin'
         }).then(response => {
           if (response.ok) {
             return response.blob();
@@ -262,6 +269,126 @@ module.exports.template = (function() {
       probe.onerror = () => apply(0, 0);
       probe.src = url;
     },
+    /** PLVTuber: a shared template's link code (random, 10 letters and digits). */
+    CODE_RE: /^[A-Za-z0-9]{10}$/,
+    /** PLVTuber: the image address of a shared template. */
+    publishedImageUrl: function(code) {
+      return `${window.location.origin}/templates/${code}/image`;
+    },
+    /** PLVTuber: the shared template code in an image address of ours, or null. */
+    publishedCodeOf: function(url) {
+      if (typeof url !== 'string') return null;
+      const prefix = `${window.location.origin}/templates/`;
+      if (!url.startsWith(prefix)) return null;
+      const m = /^([A-Za-z0-9]{10})\/image$/.exec(url.slice(prefix.length));
+      return m ? m[1] : null;
+    },
+    /**
+     * PLVTuber: shows a shared template where it was saved. A link may move it (ox, oy, tw).
+     * Without coordinates of its own the view jumps to the template, so a shared link always
+     * shows what it is about.
+     * @param {object} t The template as /templates gives it.
+     * @param {object} [overrides] x, y, width from the link.
+     * @param {boolean} [jump] Centre the view on the template.
+     */
+    usePublished: function(t, overrides = {}, jump = true) {
+      // A link swaps the address (the old template's params go away), which queues "no template"
+      // a moment later; this template replaces all of that.
+      if (self.queueTimer) clearTimeout(self.queueTimer);
+      self.queueTimer = 0;
+      self._queuedUpdates = {};
+      self.published = { code: t.code, x: t.x, y: t.y, width: t.width, title: t.title };
+      const opts = {
+        use: true,
+        url: self.publishedImageUrl(t.code),
+        x: overrides.x != null && !isNaN(overrides.x) ? overrides.x : t.x,
+        y: overrides.y != null && !isNaN(overrides.y) ? overrides.y : t.y,
+        width: overrides.width != null && !isNaN(overrides.width) ? overrides.width : t.width,
+        title: t.title,
+        convertMode: t.convertMode
+      };
+      self._update(opts);
+      if (jump) {
+        const w = opts.width > 0 ? opts.width : t.imageWidth;
+        const h = Math.round(w * (t.imageHeight / Math.max(1, t.imageWidth)));
+        board.centerOn(opts.x + w / 2, opts.y + h / 2);
+      }
+    },
+    /**
+     * PLVTuber: loads the shared template with this code (from a #tpl= link).
+     * @returns {Promise<boolean>} whether it loaded
+     */
+    loadPublished: function(code, overrides = {}, jump = true) {
+      if (!self.CODE_RE.test(code || '')) {
+        query.remove('tpl', true);
+        modal.showText(__('This template link is not complete. Ask for the link again.'));
+        return Promise.resolve(false);
+      }
+      return fetch(`/templates/${code}`, { credentials: 'same-origin' }).then(response => {
+        if (!response.ok) {
+          return response.text().then(text => { throw new Error(text || `HTTP ${response.status}`); });
+        }
+        return response.json();
+      }).then(t => {
+        self.usePublished(t, overrides, jump);
+        return true;
+      }).catch(error => {
+        modal.showText(__('Could not open the template:') + ' ' + error.message);
+        return false;
+      }).finally(() => {
+        // the link has done its job; the address now holds the template itself, as for any other
+        query.remove('tpl', true);
+      });
+    },
+    /**
+     * PLVTuber: a link that opens the template on the canvas now, at its current position, or
+     * null when there is none, or it is a file from this computer (that gets a link by being
+     * uploaded, see templateShare.js).
+     */
+    shareLink: function() {
+      if (!self.options.use || !self.options.url) return null;
+      const w = self.getDisplayWidth() || 1;
+      const h = self.getDisplayHeight() || 1;
+      const params = new URLSearchParams();
+      params.set('x', String(Math.round(self.options.x + w / 2)));
+      params.set('y', String(Math.round(self.options.y + h / 2)));
+      params.set('scale', String(Math.max(1, Math.min(20, Math.round(400 / Math.max(w, h))))));
+      const code = self.publishedCodeOf(self.options.url);
+      if (code) {
+        // short link: the server keeps the image, position and conversion
+        params.set('tpl', code);
+        const p = self.published && self.published.code === code ? self.published : null;
+        if (!p || p.x !== self.options.x) params.set('ox', String(self.options.x));
+        if (!p || p.y !== self.options.y) params.set('oy', String(self.options.y));
+        if (!p || p.width !== self.options.width) params.set('tw', String(self.options.width));
+      } else {
+        if (self.options.url.startsWith('data:')) return null;
+        params.set('template', self.options.url);
+        params.set('ox', String(self.options.x));
+        params.set('oy', String(self.options.y));
+        params.set('tw', String(self.options.width));
+        params.set('convert', self.options.convertMode);
+      }
+      if (self.options.title) params.set('title', self.options.title);
+      return `${window.location.origin}/#${params.toString()}`;
+    },
+    /**
+     * PLVTuber: the template image as a PNG data URL (for publishing), or null while none is
+     * loaded. Always the original image, whatever the style or width.
+     */
+    sourcePng: function() {
+      const img = self.elements.sourceImage[0];
+      if (!self.options.use || !img || !img.naturalWidth) return null;
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      try {
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return null;
+      }
+    },
     queueUpdate: function(obj) {
       obj = self.normalizeTemplateObj(obj, true);
       self._queuedUpdates = Object.assign(self._queuedUpdates, obj);
@@ -308,6 +435,7 @@ module.exports.template = (function() {
       }
 
       const newConvertMode = options.convertMode !== self.options.convertMode;
+      if (self.published && self.publishedCodeOf(options.url) !== self.published.code) self.published = null;
       const wasUsed = self.options.use === true;
 
       self.options = options;
@@ -364,6 +492,8 @@ module.exports.template = (function() {
         self.updateSettings();
       }
       document.title = uiHelper.getTitle();
+      // PLVTuber: the Templates panel follows the template on the canvas
+      $(window).trigger('pxls:template:updated');
 
       self.setPixelated(query.get('scale') >= self.getWidthRatio());
     },
@@ -417,6 +547,7 @@ module.exports.template = (function() {
       board = require('./board').board;
       query = require('./query').query;
       uiHelper = require('./uiHelper').uiHelper;
+      modal = require('./modal').modal;
       self.elements.visibles = $().add(self.elements.template).add(self.elements.sourceImage).addClass('noselect board-template');
 
       self.elements.imageErrorWarning.hide();
@@ -609,7 +740,7 @@ module.exports.template = (function() {
       self.initCORS(data.corsBase, data.corsParam);
 
       // A link with its own template wins; otherwise bring back the last one used in this browser.
-      if (!query.get('template')) {
+      if (!query.get('template') && !query.get('tpl')) {
         const saved = self.loadSaved();
         if (saved) {
           self.queueUpdate({ template: saved.url, ox: saved.x, oy: saved.y, tw: saved.width, title: saved.title || '', convert: saved.convertMode, use: true });
@@ -1028,6 +1159,11 @@ module.exports.template = (function() {
     setPixelated: self.setPixelated,
     getDisplayWidth: self.getDisplayWidth,
     getDisplayHeight: self.getDisplayHeight,
-    getWidthRatio: self.getWidthRatio
+    getWidthRatio: self.getWidthRatio,
+    usePublished: self.usePublished,
+    loadPublished: self.loadPublished,
+    publishedCodeOf: self.publishedCodeOf,
+    shareLink: self.shareLink,
+    sourcePng: self.sourcePng
   };
 })();

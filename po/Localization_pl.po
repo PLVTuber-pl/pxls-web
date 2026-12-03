@@ -3689,3 +3689,203 @@ msgstr "Złapane konta"
 #: /public/admin/admin.js
 msgid "Any account that connects from a banned IP is banned until the IP ban ends, its pixels from the last 48 hours are rolled back and a report is filed. Staff accounts are never affected. Lifting an IP ban does not unban the accounts it caught."
 msgstr "Każde konto, które połączy się z zablokowanego IP, dostaje bana do końca bana IP. Jego piksele z ostatnich 48 godzin są cofane i powstaje zgłoszenie. Konta ekipy nie są objęte. Zdjęcie bana IP nie odbanowuje kont, które złapał."
+
+#: /public/admin/admin.js
+msgid "Author"
+msgstr "Autor"
+
+#: /public/include/templateGallery.js
+msgid "Copy link"
+msgstr "Kopiuj link"
+
+#: /public/include/templateGallery.js
+msgid "Copy this link:"
+msgstr "Skopiuj ten link:"
+
+#: /public/include/templateGallery.js /public/admin/admin.js
+msgid "Could not load the templates."
+msgstr "Nie udało się wczytać szablonów."
+
+#: /public/include/template.js
+msgid "Could not open the template:"
+msgstr "Nie udało się otworzyć szablonu:"
+
+#: /public/include/templateGallery.js
+msgid "Could not read the template image."
+msgstr "Nie udało się odczytać obrazka szablonu."
+
+#: /views/index.handlebars /public/include/templateGallery.js /public/admin/admin.js
+msgid "Templates"
+msgstr "Szablony"
+
+#: /public/admin/admin.js
+msgid "Image"
+msgstr "Obrazek"
+
+#: /public/include/templateGallery.js
+msgid "Link copied. Paste it in chat, on Discord or on stream."
+msgstr "Link skopiowany. Wklej go na czacie, na Discordzie albo na streamie."
+
+#: /public/admin/admin.js
+msgid "Nothing here."
+msgstr "Nic tu nie ma."
+
+#: /public/admin/admin.js
+msgid "Open the image"
+msgstr "Otwórz obrazek"
+
+#: /public/include/templateGallery.js
+msgid "Put this template on your canvas"
+msgstr "Pokaż ten szablon na swoim płótnie"
+
+#: /public/include/templateGallery.js
+msgid "Reason:"
+msgstr "Powód:"
+
+#: /public/admin/admin.js
+msgid "Reason (the author sees it)"
+msgstr "Powód (autor go zobaczy)"
+
+#: /public/include/templateGallery.js
+msgid "Save position"
+msgstr "Zapisz pozycję"
+
+#: /public/include/templateGallery.js
+msgid "Show"
+msgstr "Pokaż"
+
+#: /public/admin/admin.js
+msgid "shown at"
+msgstr "wyświetlany w"
+
+#: /public/admin/admin.js
+msgid "Show on canvas"
+msgstr "Pokaż na płótnie"
+
+#: /public/admin/admin.js
+msgid "Take down"
+msgstr "Zdejmij"
+
+#: /public/include/templateGallery.js /public/admin/admin.js
+msgid "Taken down"
+msgstr "Zdjęty"
+
+#: /public/include/templateGallery.js
+msgid "Template link"
+msgstr "Link do szablonu"
+
+#: /public/include/uiHelper.js
+msgid "Template link opened."
+msgstr "Otwarto link do szablonu."
+
+#: /public/include/uiHelper.js
+msgid "Template pasted."
+msgstr "Szablon wklejony."
+
+#: /public/include/templateGallery.js
+msgid "There is no template on the canvas."
+msgstr "Na płótnie nie ma szablonu."
+
+#: /public/include/uiHelper.js
+msgid "This link has no template."
+msgstr "Ten link nie zawiera szablonu."
+
+#: /public/include/templateGallery.js
+msgid "Too many attempts, try again in a few minutes."
+msgstr "Za dużo prób, spróbuj za kilka minut."
+
+#: /public/include/templateGallery.js
+msgid "Your template"
+msgstr "Twój szablon"
+
+#: /public/include/uiHelper.js
+msgid "Template pasted. To share it, use Copy link in the Templates panel."
+msgstr "Szablon wklejony. Żeby go udostępnić, kliknij Kopiuj link w panelu Szablony."
+
+#: /public/include/chat.js
+msgid "This is a file. Use Copy link in the Templates panel and paste the link here."
+msgstr "To jest plik. Kliknij Kopiuj link w panelu Szablony i wklej tu link."
+
+#: /views/index.handlebars
+msgid "To share your template, use Copy link in the Templates panel (<i class=\"fas fa-images\"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template."
+msgstr "Żeby udostępnić szablon, kliknij Kopiuj link w panelu Szablony (<i class=\"fas fa-images\"></i> w lewym górnym rogu). <kbd>Ctrl</kbd>+<kbd>V</kbd> na płótnie wkleja obrazek albo link jako szablon."
+
+#: /public/include/templateShare.js
+msgid "This template is a file from your computer. Sign in to share it as a link."
+msgstr "Ten szablon to plik z Twojego komputera. Zaloguj się, żeby udostępnić go jako link."
+
+#: /public/include/templateShare.js
+msgid "Your account cannot share templates."
+msgstr "Twoje konto nie może udostępniać szablonów."
+
+#: /public/include/templateShare.js
+msgid "The image file is too big to share (at most {n} KB). Use a smaller image, e.g. pixel art at 1 pixel per square."
+msgstr "Plik obrazka jest za duży, żeby go udostępnić (najwyżej {n} KB). Użyj mniejszego obrazka, np. pixel artu w skali 1 piksel na kratkę."
+
+#: /public/include/templateShare.js
+msgid "Position saved. The link opens the template there now."
+msgstr "Pozycja zapisana. Link otwiera teraz szablon w tym miejscu."
+
+#: /public/include/templateShare.js
+msgid "Link deleted."
+msgstr "Link usunięty."
+
+#: /public/include/templateShare.js
+msgid "Delete link"
+msgstr "Usuń link"
+
+#: /public/include/templateShare.js
+msgid "Delete the link to \"{title}\"? Anyone who has it will no longer be able to open it."
+msgstr "Usunąć link do „{title}”? Nikt, kto go ma, już go nie otworzy."
+
+#: /public/include/templateShare.js
+msgid "The link will open the template where it is on your canvas now"
+msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie"
+
+#: /public/include/templateShare.js
+msgid "Taken down by moderators"
+msgstr "Zdjęty przez moderację"
+
+#: /public/include/templateShare.js
+msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
+msgstr "Wklej obrazek albo link na płótnie (Ctrl+V) albo upuść na nie obrazek. Potem skopiuj link i wyślij go innym."
+
+#: /public/include/templateShare.js
+msgid "A file from your computer: copying the link uploads it, so others can open it."
+msgstr "Plik z Twojego komputera: skopiowanie linku wysyła go na serwer, żeby inni mogli go otworzyć."
+
+#: /public/include/templateShare.js
+msgid "Copy the link and send it to others: it opens this template in the same place."
+msgstr "Skopiuj link i wyślij go innym: otworzy ten szablon w tym samym miejscu."
+
+#: /public/include/templateShare.js
+msgid "Your links"
+msgstr "Twoje linki"
+
+#: /public/include/templateShare.js
+msgid "Links to files from your computer appear here, so you can copy them again, move or delete them."
+msgstr "Tu pojawiają się linki do plików z Twojego komputera. Możesz je skopiować ponownie, przesunąć albo usunąć."
+
+#: /public/include/templateShare.js
+msgid "Could not load your links."
+msgstr "Nie udało się wczytać Twoich linków."
+
+#: /public/admin/admin.js
+msgid "Shared"
+msgstr "Udostępnione"
+
+#: /public/admin/admin.js
+msgid "Shared templates"
+msgstr "Udostępnione szablony"
+
+#: /public/admin/admin.js
+msgid "Restore"
+msgstr "Przywróć"
+
+#: /public/admin/admin.js
+msgid "Templates players shared as files from their computer, newest first. Links work at once, nothing is reviewed. Take a link down when it is abused: it stops opening and the author is told why."
+msgstr "Szablony, które gracze udostępnili jako pliki z komputera, od najnowszych. Linki działają od razu, nic nie jest sprawdzane. Zdejmij link, jeśli ktoś go nadużywa: przestanie się otwierać, a autor dostanie powód."
+
+#: /public/include/template.js
+msgid "This template link is not complete. Ask for the link again."
+msgstr "Ten link do szablonu jest niepełny. Poproś o link jeszcze raz."

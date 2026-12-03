@@ -55,6 +55,10 @@
             <i class="fas fa-bell" id="notifications-icon"></i>
             <i class="fas fa-circle ping-counter" id="notifications-ping-counter"></i>
         </button>
+        {{! PLVTuber: share the template as a link, own links, see templateShare.js }}
+        <button type="button" class="panel-trigger" data-panel="templates" title="Szablony">
+            <i class="fas fa-images"></i>
+        </button>
         {{! PLVTuber: own profile (factions, pixels, reports); shown once signed in, see user.js }}
         <a class="panel-trigger" id="profile-button" href="/profile" target="_blank" rel="noopener" title="Mój profil (frakcje)" style="display: none;">
             <i class="fas fa-user-circle"></i>
@@ -326,6 +330,8 @@
                         </label>
                     </div>
                     <p>{{{i18n 'Hold down <kbd>Ctrl</kbd> (or <kbd>Option</kbd> on mac) to drag the template around'}}}</p>
+                    {{! PLVTuber: sharing lives in the Templates panel }}
+                    <p>{{{i18n 'To share your template, use Copy link in the Templates panel (<i class="fas fa-images"></i> at the top left). <kbd>Ctrl</kbd>+<kbd>V</kbd> on the canvas pastes an image or a link as your template.'}}}</p>
                     <div data-keywords="{{{i18n 'template title;template name;tab name;tab title;title='}}}">
                         <label class="input-group">
                             <span class="label-text">{{{i18n 'Title:'}}}</span>
@@ -919,6 +925,20 @@
         <h2>
             <i class="fas fa-bell fa-is-left"></i>
             <span class="panel-title">{{{i18n 'Notifications'}}}</span>
+        </h2>
+        <div class="right">
+            <button type="button" class="panel-closer" title="{{{i18n 'Close Panel'}}}"><i class="fas fa-times"></i></button>
+        </div>
+    </header>
+    <div class="panel-body"></div>
+</aside>
+
+<aside id="templates" data-panel="templates" class="panel left">
+    <header class="panel-header">
+        <div class="left"></div>
+        <h2>
+            <i class="fas fa-images fa-is-left"></i>
+            <span class="panel-title">{{{i18n 'Templates'}}}</span>
         </h2>
         <div class="right">
             <button type="button" class="panel-closer" title="{{{i18n 'Close Panel'}}}"><i class="fas fa-times"></i></button>

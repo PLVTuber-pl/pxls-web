@@ -3492,8 +3492,8 @@ msgstr "Napisz wiadomość…"
 
 #: /views/index.handlebars
 msgid "Scroll colors left"
-msgstr "Przewiń kolory w lewo"
+msgstr "Przewiń paletę kolorów w lewo"
 
 #: /views/index.handlebars
 msgid "Scroll colors right"
-msgstr "Przewiń kolory w prawo"
+msgstr "Przewiń paletę kolorów w prawo"

@@ -2926,3 +2926,11 @@ msgstr ""
 #: /views/index.handlebars
 msgid "Write a message..."
 msgstr ""
+
+#: /views/index.handlebars
+msgid "Scroll colors left"
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Scroll colors right"
+msgstr ""

@@ -165,6 +165,31 @@ module.exports.place = (function() {
       const tip = document.getElementById('palette-tooltip');
       if (tip) tip.style.display = 'none';
     },
+    /**
+     * PLVTuber: arrows at the ends of the palette while it is wider than the screen (phones).
+     * Each shows only while there are colours that way; a tap scrolls most of a screen width.
+     * Swiping scrolls it natively.
+     */
+    initPaletteArrows: function() {
+      const palette = self.elements.palette[0];
+      const left = document.querySelector('.palette-arrow-left');
+      const right = document.querySelector('.palette-arrow-right');
+      if (!palette || !left || !right) return;
+      const update = () => {
+        const max = palette.scrollWidth - palette.clientWidth;
+        left.hidden = !(max > 2 && palette.scrollLeft > 2);
+        right.hidden = !(max > 2 && palette.scrollLeft < max - 2);
+      };
+      const scroll = (dir) => palette.scrollBy({ left: dir * Math.max(80, palette.clientWidth * 0.75), behavior: 'smooth' });
+      left.addEventListener('click', () => scroll(-1));
+      right.addEventListener('click', () => scroll(1));
+      palette.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      if (window.ResizeObserver) new ResizeObserver(update).observe(palette);
+      self.updatePaletteArrows = update;
+      update();
+    },
+    updatePaletteArrows: () => {},
     setPalette: function(palette) {
       self.palette = palette;
       if (!self.paletteTooltipBound) {
@@ -223,9 +248,11 @@ module.exports.place = (function() {
             self.switch(-1);
           })
       );
+      self.updatePaletteArrows();
     },
     togglePaletteSpecialColors: (show) => {
       self.elements.palette.find('.palette-button.palette-button-special').toggle(show);
+      self.updatePaletteArrows();
     },
     can_undo: false,
     undo: function(evt) {
@@ -238,6 +265,7 @@ module.exports.place = (function() {
     init: function() {
       board = require('./board').board;
       user = require('./user').user;
+      self.initPaletteArrows();
       self.toggleReticule(false);
       self.toggleCursor(false);
       document.body.classList.remove('undo-visible');

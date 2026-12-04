@@ -616,26 +616,35 @@ html.embedded #login-overlay {
 @media (max-width: 600px) {
     /* The top bar holds up to six buttons on the left and three on the right; with the
        logo it was ~520px wide, so on a phone the settings and chat buttons were off the
-       screen. The logo goes (the canvas has its own), buttons get a little smaller, and
-       the left group wraps to a second row when even that does not fit. */
+       screen. Now three columns: the left buttons wrap into rows, the logo stays in the
+       middle, the right buttons keep one row. */
     header.controls {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        column-gap: 6px;
         padding: 0 8px;
-        align-items: flex-start;
-    }
-    header.controls > .mid {
-        display: none;
+        align-items: start;
     }
     header.controls > .left, header.controls > .right {
         gap: 5px;
+        margin: 0;
+        min-width: 0;
     }
     header.controls > .left {
         flex-wrap: wrap;
-        flex: 1;
-        min-width: 0;
     }
     header.controls > .right {
-        flex-shrink: 0;
-        margin-left: 5px;
+        justify-content: flex-end;
+    }
+    header.controls > .mid {
+        display: flex;
+    }
+    header.controls .plvtuber-brand {
+        height: 36px;
+        padding: 0 8px;
+    }
+    header.controls .plvtuber-brand > span {
+        width: 56px;
     }
     .panel-trigger {
         width: 36px;
@@ -644,11 +653,12 @@ html.embedded #login-overlay {
     }
 
     /* The palette (55 colours) wrapped into six rows and took half of the screen. On a
-       phone it is three rows that scroll sideways, in palette order down each column. */
+       phone it is two rows that scroll sideways (finger or the arrows), in palette
+       order down each column. */
     #palette, #palette.palette-stacking {
         display: grid;
         grid-auto-flow: column;
-        grid-template-rows: repeat(3, auto);
+        grid-template-rows: repeat(2, auto);
         justify-content: start;
         overflow-x: auto;
         overflow-y: hidden;
@@ -664,7 +674,7 @@ html.embedded #login-overlay {
     }
     /* the X (deselect) is one tall cell on the left, not a gap above the first colours */
     #palette .palette-button.deselect-button {
-        grid-row: 1 / span 3;
+        grid-row: 1 / span 2;
         align-self: center;
     }
     #palette .palette-color {
@@ -675,6 +685,51 @@ html.embedded #login-overlay {
     #palette .palette-button.active > .palette-color {
         bottom: 0;
     }
+}
+
+/* the narrowest phones (320px): slightly smaller buttons, so three fit on each side */
+@media (max-width: 360px) {
+    header.controls > .left, header.controls > .right {
+        gap: 4px;
+    }
+    .panel-trigger {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Arrows over the ends of the palette, shown by place.js only while it scrolls that way. */
+#palette-scroll {
+    position: relative;
+}
+.palette-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 7;
+    width: 34px;
+    height: 34px;
+    margin-top: -17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--general-text-color);
+    background: var(--panel-background);
+    border: 1px solid var(--panel-border-color);
+    border-radius: 50%;
+    box-shadow: var(--plvt-shadow-sm);
+    cursor: pointer;
+}
+.palette-arrow[hidden] {
+    display: none;
+}
+.palette-arrow-left {
+    left: 4px;
+}
+.palette-arrow-right {
+    right: 4px;
 }
 
 /* Touch screens without a mouse: the keyboard shortcut list in Settings is no use there. */

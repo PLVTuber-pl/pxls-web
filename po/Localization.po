@@ -3090,3 +3090,11 @@ msgstr "Alert"
 #: /views/index.handlebars
 msgid "Write a message..."
 msgstr "Write a message..."
+
+#: /views/index.handlebars
+msgid "Scroll colors left"
+msgstr "Scroll colors left"
+
+#: /views/index.handlebars
+msgid "Scroll colors right"
+msgstr "Scroll colors right"

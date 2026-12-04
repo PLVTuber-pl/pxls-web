@@ -231,7 +231,9 @@ module.exports.template = (function() {
     /**
      * PLVTuber: shows a new template image centred on what the player is looking at, instead of
      * the top-left corner of the canvas (0,0), where a small image was easy to miss.
-     * The image is clamped inside the canvas, and one larger than the canvas is shrunk to fit.
+     * The image is clamped inside the canvas. Pixel art saved enlarged (every art pixel a k×k
+     * block) is placed at its real size, so each art pixel covers exactly one canvas pixel; any
+     * other image larger than the canvas is shrunk to fit.
      * @param {string} url The template image address or data: URL.
      * @param {object} [extra] More template options (e.g. convertMode).
      */
@@ -240,12 +242,18 @@ module.exports.template = (function() {
         self._update(Object.assign({ use: true, url: '' }, extra));
         return;
       }
-      const apply = (w, h) => {
+      const apply = (w, h, scale = 1) => {
         const boardW = board.getWidth();
         const boardH = board.getHeight();
+        let width = -1;
+        if (scale > 1) {
+          // enlarged pixel art: back to one canvas pixel per art pixel
+          width = w / scale;
+          w = width;
+          h = h / scale;
+        }
         // An image larger than the canvas (e.g. a photo) would cover all of it: shrink it to
         // fit, keeping its proportions. Width box / Reset in settings still give any size.
-        let width = -1;
         if (w > boardW || h > boardH) {
           const ratio = Math.min(boardW / w, boardH / h);
           width = Math.max(1, Math.floor(w * ratio));
@@ -262,12 +270,78 @@ module.exports.template = (function() {
           y: fit(centre.y, h, boardH)
         }, extra));
       };
-      const probe = new Image();
-      probe.onload = () => apply(probe.naturalWidth, probe.naturalHeight);
-      // not an image we can read (bad link, not an address): place it at the centre point and
-      // let loadImage show the error.
-      probe.onerror = () => apply(0, 0);
-      probe.src = url;
+      // Read through the same address loadImage uses (proxied when the host has no CORS), so
+      // the pixels can be checked for enlarged pixel art. If that fails, the plain image still
+      // gives the size; if that fails too, place it at the centre point and let loadImage
+      // show the error.
+      const plain = () => {
+        const probe = new Image();
+        probe.onload = () => apply(probe.naturalWidth, probe.naturalHeight);
+        probe.onerror = () => apply(0, 0);
+        probe.src = url;
+      };
+      self.cors(url).then(source => {
+        if (!source) return plain();
+        const probe = new Image();
+        probe.crossOrigin = 'anonymous';
+        probe.onload = () => apply(probe.naturalWidth, probe.naturalHeight, self.pixelScale(probe));
+        probe.onerror = plain;
+        probe.src = source;
+      }, plain);
+    },
+    /**
+     * PLVTuber: how many times pixel art was enlarged when saved: the largest k for which the
+     * image is made of k×k blocks of one colour, lined up from its top-left corner (a 10× export
+     * gives 10). 1 for anything else: photos, smoothed or JPEG-compressed images, images too big
+     * to check, or ones the browser will not let us read.
+     * @param {HTMLImageElement} img A loaded image.
+     * @returns {number}
+     */
+    pixelScale: function(img) {
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      if (w < 2 || h < 2 || w * h > 16e6) return 1;
+      let data;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        data = new Uint32Array(ctx.getImageData(0, 0, w, h).data.buffer);
+      } catch (e) {
+        return 1;
+      }
+      // fully transparent pixels count as one colour whatever their RGB
+      for (let i = 0; i < data.length; i++) {
+        if ((data[i] >>> 24) === 0) data[i] = 0;
+      }
+      const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+      // every place the colour changes must sit on a block edge, so k divides all of them
+      let k = gcd(w, h);
+      let edges = false;
+      for (let y = 0; y < h && k > 1; y++) {
+        const row = y * w;
+        for (let x = 1; x < w; x++) {
+          if (data[row + x] !== data[row + x - 1]) {
+            edges = true;
+            k = gcd(k, x);
+            if (k === 1) return 1;
+          }
+        }
+        if (y > 0) {
+          const above = row - w;
+          for (let x = 0; x < w; x++) {
+            if (data[row + x] !== data[above + x]) {
+              edges = true;
+              k = gcd(k, y);
+              break;
+            }
+          }
+        }
+      }
+      // one flat colour says nothing about pixel size
+      return edges ? k : 1;
     },
     /**
      * PLVTuber: the template style as a link carries it: the name of a built-in style
@@ -1216,6 +1290,7 @@ module.exports.template = (function() {
     normalizeTemplateObj: self.normalizeTemplateObj,
     update: self._update,
     placeInView: self.placeInView,
+    pixelScale: self.pixelScale,
     draw: self.draw,
     init: self.init,
     webinit: self.webinit,

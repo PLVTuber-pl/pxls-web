@@ -172,9 +172,11 @@ async function renderStats(req, res) {
     return;
   }
 
+  const hex = (color) => '#' + (color >>> 0 & 0xFFFFFF).toString(16).padStart(6, '0');
   const ranking = (rows) => rows.map((row, i) => ({
     ...row,
     place: i + 1,
+    factionHex: row.factionTag ? hex(row.factionColor) : null,
     pixelsFmt: plNumber.format(row.pixels),
     me: name !== '' && row.name === name
   }));
@@ -208,7 +210,7 @@ async function renderStats(req, res) {
       place: i + 1,
       pixelsFmt: plNumber.format(f.pixels),
       membersFmt: plNumber.format(f.members),
-      colorHex: '#' + (f.color >>> 0 & 0xFFFFFF).toString(16).padStart(6, '0')
+      colorHex: hex(f.color)
     })),
     colors: placedColors.map(c => ({
       ...c,

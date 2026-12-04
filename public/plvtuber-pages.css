@@ -250,5 +250,6 @@ th { color: var(--plvt-ink-soft); font-weight: 600; }
 
 /* /stats faction ranking */
 .faction-dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 6px; border: 1px solid var(--plvt-line); vertical-align: baseline; }
+.rank-faction { color: var(--plvt-muted); font-size: 0.85em; margin-left: 6px; white-space: nowrap; }
 .faction-members { color: var(--plvt-muted); font-size: 0.85em; margin-left: 4px; white-space: nowrap; }
 .faction-note { color: var(--plvt-muted); font-size: 0.85em; margin-top: 8px; }

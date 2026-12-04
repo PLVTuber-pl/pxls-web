@@ -162,7 +162,12 @@
                 <span id="legal"></span>
             </div>
             <div id="user-message" class="palette-overlay"></div>
-            <div id="palette"></div>
+            {{! PLVTuber: when the palette is wider than the screen (phones), arrows scroll it; a finger swipe works too }}
+            <div id="palette-scroll">
+                <button type="button" class="palette-arrow palette-arrow-left" hidden aria-label="{{{i18n 'Scroll colors left'}}}" title="{{{i18n 'Scroll colors left'}}}"><i class="fas fa-chevron-left"></i></button>
+                <div id="palette"></div>
+                <button type="button" class="palette-arrow palette-arrow-right" hidden aria-label="{{{i18n 'Scroll colors right'}}}" title="{{{i18n 'Scroll colors right'}}}"><i class="fas fa-chevron-right"></i></button>
+            </div>
         </div>
     </div>
 </main>
@@ -253,7 +258,7 @@
                 </div>
                 {{! Open emoji picker }}
                 <button type="button" title="{{{i18n 'Emoji'}}}" id="emojiPanelTrigger"><i class="far fa-grin"></i></button>
-                <label><textarea name="txtChatContent" id="txtChatContent" placeholder="Press ENTER to send..."></textarea></label>
+                <label><textarea name="txtChatContent" id="txtChatContent" placeholder="{{{i18n 'Write a message...'}}}"></textarea></label>
                 <div class="bottom-banner" id="bottom-banner"></div>
             </div>
         </div>

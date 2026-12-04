@@ -1062,6 +1062,8 @@ const chat = (function() {
     },
     loadHistory: async () => {
       const res = await fetch('chat/history');
+      // PLVTuber: players who are not signed in may not read the chat (403, no JSON body)
+      if (!res.ok) return;
       const history = await res.json();
       if (self.seenHistory) return;
       for (const packet of history.reverse()) {

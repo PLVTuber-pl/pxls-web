@@ -2674,7 +2674,27 @@ msgid "Reason:"
 msgstr ""
 
 #: /public/include/templateShare.js
-msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
+msgid "Choose an image from your device or paste a link to it. On a computer, Ctrl+V on the canvas or dropping an image onto it works too. Then copy the link and send it to others."
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Link to an image or a template"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Choose an image"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Choose another image"
+msgstr ""
+
+#: /public/include/templateShare.js
+msgid "Use"
+msgstr ""
+
+#: /public/include/uiHelper.js
+msgid "This is not a link to an image."
 msgstr ""
 
 #: /public/include/templateShare.js
@@ -2901,4 +2921,16 @@ msgstr ""
 
 #: /public/pxls.js
 msgid "Alert"
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Write a message..."
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Scroll colors left"
+msgstr ""
+
+#: /views/index.handlebars
+msgid "Scroll colors right"
 msgstr ""

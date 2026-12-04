@@ -274,7 +274,7 @@ msgstr "nakładki;aktywność użytkowników;pixele nie położone pixele;wyczy�
 
 #: /views/index.handlebars
 msgid "<kbd>U</kbd> to clear virginmap"
-msgstr "<kbd>U</kbd> aby wyczyścić mapę nietkniętych piksel"
+msgstr "<kbd>U</kbd> aby wyczyścić mapę nietkniętych pikseli"
 
 #: /views/index.handlebars
 msgid "next color;previous color"
@@ -298,7 +298,7 @@ msgstr "anuluj wybór"
 
 #: /views/index.handlebars
 msgid "<kbd>ESC</kbd> to deselect current pixel"
-msgstr "<kbd>ESC</kbd> aby odznaczyć akrualny piksel"
+msgstr "<kbd>ESC</kbd> aby odznaczyć aktualny piksel"
 
 #: /views/index.handlebars
 msgid "recenter;jump;center on template;guides;focus"
@@ -2601,8 +2601,28 @@ msgid "Reason:"
 msgstr "Powód:"
 
 #: /public/include/templateShare.js
-msgid "Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others."
-msgstr "Wklej obrazek albo link na płótnie (Ctrl+V) albo upuść na nie obrazek. Potem skopiuj link i wyślij go innym."
+msgid "Choose an image from your device or paste a link to it. On a computer, Ctrl+V on the canvas or dropping an image onto it works too. Then copy the link and send it to others."
+msgstr "Wybierz obrazek z urządzenia lub wklej link. Na komputerze możesz też wkleić obrazek na płótnie skrótem Ctrl+V lub przeciągnąć go na płótno. Następnie skopiuj link i wyślij go innym."
+
+#: /public/include/templateShare.js
+msgid "Link to an image or a template"
+msgstr "Link do obrazka lub szablonu"
+
+#: /public/include/templateShare.js
+msgid "Choose an image"
+msgstr "Wybierz obrazek"
+
+#: /public/include/templateShare.js
+msgid "Choose another image"
+msgstr "Wybierz inny obrazek"
+
+#: /public/include/templateShare.js
+msgid "Use"
+msgstr "Użyj"
+
+#: /public/include/uiHelper.js
+msgid "This is not a link to an image."
+msgstr "To nie jest link do obrazka."
 
 #: /public/include/templateShare.js
 msgid "A file from your computer: copying the link uploads it, so others can open it."
@@ -3465,3 +3485,15 @@ msgstr "Uwaga"
 
 #~ msgid "The link will open the template where it is on your canvas now"
 #~ msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie"
+
+#: /views/index.handlebars
+msgid "Write a message..."
+msgstr "Napisz wiadomość…"
+
+#: /views/index.handlebars
+msgid "Scroll colors left"
+msgstr "Przewiń paletę kolorów w lewo"
+
+#: /views/index.handlebars
+msgid "Scroll colors right"
+msgstr "Przewiń paletę kolorów w prawo"

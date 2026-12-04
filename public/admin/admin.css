@@ -331,3 +331,16 @@
 .admin-templates-list td {
     vertical-align: top;
 }
+
+/* PLVTuber: on a phone the MOD tab takes less of the canvas edge */
+@media (max-width: 600px) {
+    .admin {
+        left: -188px;
+    }
+    .admin > h2 {
+        font-size: 14px;
+        left: 178px;
+        top: 4px;
+    }
+}
+

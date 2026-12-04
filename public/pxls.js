@@ -48,9 +48,12 @@ window.App = (function() {
   // init progress
   query.init();
   board.init();
+  // PLVTuber: the grid before the template. template.init redraws the board, and on browsers
+  // that draw the board in script (iOS before 11, old Edge) that redraw updates the grid,
+  // which crashed on start ("reading 'fromScreen'") and left the page on "Loading...".
+  grid.init();
   template.init();
   ban.init();
-  grid.init();
   place.init();
   timer.init();
   serviceWorkerHelper.init();

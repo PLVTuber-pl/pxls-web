@@ -260,7 +260,7 @@ module.exports.templateShare = (function() {
       const has = !!(o.use && o.url);
       let note;
       if (!has) {
-        note = __('Paste an image or a link on the canvas (Ctrl+V) or drop an image onto it. Then copy the link and send it to others.');
+        note = __('Choose an image from your device or paste a link to it. On a computer, Ctrl+V on the canvas or dropping an image onto it works too. Then copy the link and send it to others.');
       } else if (o.url.startsWith('data:')) {
         note = __('A file from your computer: copying the link uploads it, so others can open it.');
       } else {
@@ -270,7 +270,47 @@ module.exports.templateShare = (function() {
         crel('h4', __('Your template') + (has && o.title ? `: ${o.title}` : '')),
         crel('p', { class: 'text-muted' }, note),
         has ? crel('div', { class: 'plvtuber-template-actions' },
-          self.button(__('Copy link'), (b) => self.copyCurrent(b), { class: 'text-button plvtuber-template-primary' })) : null);
+          self.button(__('Copy link'), (b) => self.copyCurrent(b), { class: 'text-button plvtuber-template-primary' })) : null,
+        self.sourceForm(has));
+    },
+    /**
+     * PLVTuber: sets the template without the keyboard or drag and drop (phones, tablets):
+     * an image from the device, or a link to an image or to a template.
+     * @param {boolean} has Whether a template is on the canvas already.
+     */
+    sourceForm(has) {
+      const file = crel('input', { type: 'file', accept: 'image/png, image/jpeg, image/webp, image/gif', class: 'hidden' });
+      file.addEventListener('change', () => {
+        if (!file.files || !file.files[0]) return;
+        uiHelper.handleFile(file);
+        self.afterSource();
+      });
+      const link = crel('input', {
+        type: 'url',
+        inputmode: 'url',
+        autocomplete: 'off',
+        class: 'plvtuber-template-link',
+        placeholder: __('Link to an image or a template'),
+        'aria-label': __('Link to an image or a template')
+      });
+      const form = crel('form', { class: 'plvtuber-template-source' },
+        crel('div', { class: 'plvtuber-template-actions' },
+          self.button(has ? __('Choose another image') : __('Choose an image'), () => file.click()),
+          file),
+        crel('div', { class: 'plvtuber-template-link-row' },
+          link,
+          crel('button', { class: 'text-button', type: 'submit' }, __('Use'))));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = link.value.trim();
+        if (!text) return;
+        if (uiHelper.useTemplateLink(text)) self.afterSource();
+      });
+      return form;
+    },
+    /** On a narrow screen the panel covers the canvas: close it so the new template shows. */
+    afterSource() {
+      if (window.matchMedia('(max-width: 600px)').matches) panels.close('templates');
     },
     mineList() {
       const d = self.data;

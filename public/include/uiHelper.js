@@ -446,24 +446,7 @@ const uiHelper = (function() {
         const text = (data.getData('text/plain') || '').trim();
         if (!/^https?:\/\/\S+$/i.test(text)) return;
         event.preventDefault();
-        let url;
-        try {
-          url = new URL(text);
-        } catch (e) {
-          return;
-        }
-        if (url.origin === window.location.origin) {
-          const hash = new URLSearchParams(url.hash.substring(1));
-          if (url.pathname === '/' && (hash.has('tpl') || hash.has('template'))) {
-            window.location.hash = url.hash;
-            self.toast(__('Template link opened.'));
-          } else {
-            self.toast(__('This link has no template.'));
-          }
-          return;
-        }
-        self.handleFileUrl(text);
-        self.toast(__('Template pasted.'));
+        self.useTemplateLink(text);
       });
 
       self.elements.dragDropExit.click(() => {
@@ -885,6 +868,38 @@ const uiHelper = (function() {
     handleFileUrl(url) {
       template.placeInView(url, { convertMode: 'nearestCustom' });
     },
+    /**
+     * PLVTuber: a link as the template: an image address, or a canvas link that carries a
+     * template (#tpl= or #template=). Used by Ctrl+V and by the link box in the Templates panel.
+     * @param {string} text The link.
+     * @returns {boolean} whether it was a usable link
+     */
+    useTemplateLink(text) {
+      let url;
+      try {
+        url = new URL(String(text).trim());
+      } catch (e) {
+        self.toast(__('This is not a link to an image.'));
+        return false;
+      }
+      if (!['http:', 'https:'].includes(url.protocol)) {
+        self.toast(__('This is not a link to an image.'));
+        return false;
+      }
+      if (url.origin === window.location.origin) {
+        const hash = new URLSearchParams(url.hash.substring(1));
+        if (url.pathname === '/' && (hash.has('tpl') || hash.has('template'))) {
+          window.location.hash = url.hash;
+          self.toast(__('Template link opened.'));
+          return true;
+        }
+        self.toast(__('This link has no template.'));
+        return false;
+      }
+      self.handleFileUrl(url.href);
+      self.toast(__('Template pasted.'));
+      return true;
+    },
     animateMainBubble(animations) {
       animations.forEach((animation) => {
         const animationClassName = `animate-${animation}`;
@@ -962,6 +977,7 @@ const uiHelper = (function() {
     prettifyRange: self.prettifyRange,
     handleFile: self.handleFile,
     handleFileUrl: self.handleFileUrl,
+    useTemplateLink: self.useTemplateLink,
     toast: self.toast,
     animateMainBubble: self.animateMainBubble
   };

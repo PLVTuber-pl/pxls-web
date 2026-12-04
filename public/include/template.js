@@ -660,6 +660,8 @@ module.exports.template = (function() {
       }
       let width = self.elements.template[0].width;
       let height = self.elements.template[0].height;
+      // PLVTuber: nothing to draw until the image is loaded (drawImage throws on a 0×0 canvas)
+      if (!width || !height) return;
       const scale = board.getScale();
       if (self.options.width !== -1) {
         height *= (self.options.width / width);

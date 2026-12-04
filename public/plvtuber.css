@@ -597,3 +597,84 @@ html.embedded #login-overlay {
     opacity: 1;
     transform: translate(-50%, 0);
 }
+
+/* --- Templates panel: choose an image or paste a link (works without a keyboard) --- */
+.plvtuber-template-source {
+    margin-top: 10px;
+}
+.plvtuber-template-link-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+.plvtuber-template-link-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* --- phones ---------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* The top bar holds up to six buttons on the left and three on the right; with the
+       logo it was ~520px wide, so on a phone the settings and chat buttons were off the
+       screen. The logo goes (the canvas has its own), buttons get a little smaller, and
+       the left group wraps to a second row when even that does not fit. */
+    header.controls {
+        padding: 0 8px;
+        align-items: flex-start;
+    }
+    header.controls > .mid {
+        display: none;
+    }
+    header.controls > .left, header.controls > .right {
+        gap: 5px;
+    }
+    header.controls > .left {
+        flex-wrap: wrap;
+        flex: 1;
+        min-width: 0;
+    }
+    header.controls > .right {
+        flex-shrink: 0;
+        margin-left: 5px;
+    }
+    .panel-trigger {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    /* The palette (55 colours) wrapped into six rows and took half of the screen. On a
+       phone it is three rows that scroll sideways; each column is one colour family. */
+    #palette, #palette.palette-stacking {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(3, auto);
+        justify-content: start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 6px 4px 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    #palette::-webkit-scrollbar {
+        display: none;
+    }
+    #palette .palette-button, #palette .palette-button:first-child {
+        margin: 3px;
+    }
+    #palette .palette-color {
+        min-width: 34px;
+        min-height: 34px;
+    }
+    /* raising the chosen colour would be cut off by the scroll box; the ring shows it */
+    #palette .palette-button.active > .palette-color {
+        bottom: 0;
+    }
+}
+
+/* Touch screens without a mouse: the keyboard shortcut list in Settings is no use there. */
+@media (hover: none) and (pointer: coarse) {
+    #settings article[data-id="keybinds"] {
+        display: none;
+    }
+}

@@ -3485,3 +3485,7 @@ msgstr "Uwaga"
 
 #~ msgid "The link will open the template where it is on your canvas now"
 #~ msgstr "Link będzie otwierać szablon tam, gdzie jest teraz na Twoim płótnie"
+
+#: /views/index.handlebars
+msgid "Write a message..."
+msgstr "Napisz wiadomość…"

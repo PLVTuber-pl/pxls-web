@@ -644,7 +644,7 @@ html.embedded #login-overlay {
     }
 
     /* The palette (55 colours) wrapped into six rows and took half of the screen. On a
-       phone it is three rows that scroll sideways; each column is one colour family. */
+       phone it is three rows that scroll sideways, in palette order down each column. */
     #palette, #palette.palette-stacking {
         display: grid;
         grid-auto-flow: column;
@@ -661,6 +661,11 @@ html.embedded #login-overlay {
     }
     #palette .palette-button, #palette .palette-button:first-child {
         margin: 3px;
+    }
+    /* the X (deselect) is one tall cell on the left, not a gap above the first colours */
+    #palette .palette-button.deselect-button {
+        grid-row: 1 / span 3;
+        align-self: center;
     }
     #palette .palette-color {
         min-width: 34px;

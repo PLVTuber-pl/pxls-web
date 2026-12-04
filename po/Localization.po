@@ -3086,3 +3086,7 @@ msgstr "Alert"
 
 #~ msgid "A new ${type} report has been received."
 #~ msgstr "A new ${type} report has been received."
+
+#: /views/index.handlebars
+msgid "Write a message..."
+msgstr "Write a message..."

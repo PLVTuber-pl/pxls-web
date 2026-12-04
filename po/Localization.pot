@@ -2922,3 +2922,7 @@ msgstr ""
 #: /public/pxls.js
 msgid "Alert"
 msgstr ""
+
+#: /views/index.handlebars
+msgid "Write a message..."
+msgstr ""

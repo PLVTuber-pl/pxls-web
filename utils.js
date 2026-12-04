@@ -16,9 +16,11 @@ function listFiles(dir, fileList = []) {
     if (fs.statSync(filePath).isDirectory()) {
       listFiles(filePath, fileList);
     } else {
-      filePath = filePath
-        .replace(__dirname, '')
-        .replaceAll('\\', '/');
+      // PLVTuber: strip this folder only as a leading part. A plain replace also cut "/app"
+      // out of the middle of paths in the container (WORKDIR /app), so
+      // dist/plvtuber/apple-touch-icon.png became dist/plvtuberle-touch-icon.png and 404ed.
+      if (filePath.startsWith(__dirname + path.sep)) filePath = filePath.slice(__dirname.length + 1);
+      filePath = filePath.replaceAll('\\', '/');
       fileList.push(filePath);
     }
   });

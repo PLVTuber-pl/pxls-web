@@ -37,7 +37,7 @@
                 {{#if topCanvas.length}}
                 <table class="rank">
                     {{#each topCanvas}}
-                    <tr{{#if me}} class="me"{{/if}}><td class="n">{{place}}.</td><td><a href="/profile/{{name}}">{{name}}</a>{{#if factionTag}} <span class="rank-faction" title="Frakcja"><span class="faction-dot" style="background: {{factionHex}};"></span>[{{factionTag}}]</span>{{/if}}</td><td class="c">{{pixelsFmt}}</td></tr>
+                    <tr{{#if me}} class="me"{{/if}}><td class="n">{{place}}.</td><td>{{#if factionTag}}<span class="faction-dot" style="background: {{factionHex}};"></span><b>[{{factionTag}}]</b> {{/if}}<a href="/profile/{{name}}">{{name}}</a></td><td class="c">{{pixelsFmt}}</td></tr>
                     {{/each}}
                 </table>
                 {{else}}

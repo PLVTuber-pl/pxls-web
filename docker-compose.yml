@@ -8,6 +8,12 @@ services:
         ports:
             - "127.0.0.1:4011:3000"
         restart: unless-stopped
+        # Logs outlive a deploy (json-file logs went with every recreated container).
+        # Read on the host: journalctl -t pixelki-web --since today
+        logging:
+            driver: journald
+            options:
+                tag: pixelki-web
         volumes:
             # Mount config file for easy editing
             - ./config.json5:/app/config.json5
